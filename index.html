@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="轻巧的 Mac 菜单栏监控工具。实时查看 CPU、内存和网络速度，回看 30 天本机历史。">
+<title>Gauge for Mac</title>
+<link rel="icon" type="image/png" href="/media/gauge.png">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#171719;background:#fdfdfd;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+body,button,select{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC",sans-serif}a,button,select{color:inherit;text-decoration:none;cursor:pointer}button,select{font-size:14px;background:none;border:0}a:hover{text-decoration:underline;text-underline-offset:4px}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #5184d0;outline-offset:4px}
+header,nav,.brand,.cta,footer,.langs,.modes{display:flex;align-items:center}
+header,main,footer{width:min(1120px,89vw);margin:auto}header,footer{justify-content:space-between}header{padding:27px 0 26px}.brand{gap:10px;font-weight:650;font-size:23px;letter-spacing:-.8px}.brand img{height:36px;filter:drop-shadow(0 2px 3px #0002)}nav{gap:26px;font-size:14px}.langs{background:#00000009;border-radius:24px;padding:7px 10px 7px 13px;gap:5px}.langs svg{width:17px;height:17px}select{max-width:105px}
+.hero{display:grid;grid-template-columns:44% 56%;align-items:center;gap:0;margin:25px 0 60px}
+.copy{padding-right:8%}.kicker{font-size:16px;font-weight:600;letter-spacing:-.3px;color:#66666c}h1{margin:18px 0 25px;font-size:clamp(41px,4.5vw,66px);letter-spacing:-.05em;line-height:1.15;font-weight:650;text-wrap:balance}p{margin:0;color:#626268}.intro{font-size:18px;line-height:1.8;max-width:370px;text-wrap:pretty}.cta{background:#19191c;color:white;gap:10px;font-weight:520;font-size:16px;padding:14px 26px;border-radius:40px;width:fit-content;margin:32px 0 13px;transition:background .18s}.cta:hover{background:#363639;text-decoration:none}.cta svg{width:19px;height:19px}.small{font-size:13px;color:#696971}.scene{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(140deg,#edeff2,#cbd0d6);border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:44px 12px 29px}
+#wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1}#shot{display:block;width:min(320px,80%);height:auto;aspect-ratio:364/467;filter:drop-shadow(0px 16px 28px #11162140) drop-shadow(0 4px 5px #0001)}
+.modes{padding:4px;gap:2px;border-radius:30px;background:#fafafad6;box-shadow:inset 0 0 0 1px #ffffff94,0 4px 18px #0001;backdrop-filter:blur(20px)}.modes button{padding:8px 18px;font-weight:500;border-radius:24px;font-size:13px}.modes button[aria-pressed=true]{color:#fff;background:#242427}
+.features{border-block:1px solid #0001;padding:35px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:7%}.features svg{width:26px;height:26px}h2{font-size:18px;letter-spacing:-.03em;margin:10px 0 7px}details{margin:25px 0;font-size:14px}summary{cursor:pointer;font-weight:520}details p{max-width:780px;margin-top:12px}footer{padding:16px 0 32px;font-size:13px;color:#73737b;gap:15px;flex-wrap:wrap}svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.65;fill:none}
+@media(max-width:790px){.hero{grid-template-columns:1fr;margin:18px auto 36px;gap:34px}.copy{padding:0;text-align:center}h1{font-size:clamp(42px,9vw,57px);margin:12px 0 15px}.intro{font-size:16px;max-width:355px;margin:auto}.cta{margin:21px auto 10px;padding:12px 24px}.features{grid-template-columns:1fr;gap:25px;padding:24px 0}.features svg{float:left;margin:0 15px 20px 0}.features h2{margin:0 0 4px}.features p{margin-left:41px;font-size:14px}.scene{padding:28px 6px 21px;border-radius:22px}.modes button{padding:7px 14px;font-size:12px}header{padding:19px 0}nav{gap:13px;font-size:13px}.brand img{height:30px}.brand{font-size:20px;gap:7px}.langs{padding:6px 7px}.langs select{font-size:12px}.langs svg{display:none}.kicker{font-size:14px}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><img src="/media/gauge.png" alt="">Gauge</div>
+<nav><a href="https://github.com/Elio-mi/gauge/releases" data-t="changes">版本记录</a>
+<label class="langs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><select id="lang" aria-label="Language"><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option><option value="en">English</option></select></label></nav>
+</header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="kicker">Gauge for Mac</div>
+<h1><span data-t="title">一眼看懂</span><br><span data-t="line">Mac 的状态。</span></h1>
+<p class="intro" data-t="intro">在菜单栏查看 CPU、内存和网速。遇到卡顿，回到那一分钟，看看发生了什么。</p>
+<a class="cta" id="macPlatform" href="https://github.com/Elio-mi/gauge/releases/download/v0.1.0/Gauge-v0.1.0.dmg"><svg viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg><span data-t="download">免费下载 Mac 版</span></a>
+<p class="small">macOS 26+ &nbsp;·&nbsp; Apple silicon &nbsp;·&nbsp; <span data-t="sign">未经 Apple 公证</span></p>
+</div>
+<div class="scene">
+<svg id="wave" viewBox="0 0 650 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fold" x1="0" y1="0" x2=".8" y2=".8"><stop stop-color="#fff"/><stop offset=".48" stop-color="#e2e5e9"/><stop offset="1" stop-color="#a9b0bb"/></linearGradient></defs><g id="folds" stroke="none" fill="url(#fold)"></g></svg>
+<img id="shot" src="/media/Gauge-dark.png" alt="Gauge · CPU" width="364" height="467">
+<div class="modes"><button data-mode="dark" aria-pressed="true">CPU</button><button data-mode="network" aria-pressed="false" data-t="net">网络</button><button data-mode="preferences" aria-pressed="false" data-t="settings">设置</button></div>
+</div>
+</section>
+<section class="features">
+<article><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M2 9h20M6 6.6h.01M9 6.6h.01M12 6.6h.01"/></svg><h2 data-t="one">常看的，钉在菜单栏</h2><p data-t="first">选中一项常驻显示。轻点展开面板，四条趋势同时更新。</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.4 7M3 5v6h5m4-4v5l3 2"/></svg><h2 data-t="two">回看 30 天</h2><p data-t="second">每 2 秒采样，每分钟汇总。平均值和峰值都保存在这台 Mac 上。</p></article>
+<article><svg viewBox="0 0 24 24"><path d="M5.5 9a6.5 6.5 0 1 1 13 0c0 6 2 6 2 8H3.5c0-2 2-2 2-8M10 20a2.5 2.5 0 0 0 4 0"/></svg><h2 data-t="three">持续高负载才提醒</h2><p data-t="third">自己设定 CPU 阈值和持续时间。短暂的波动，不必打断你。</p></article>
+</section>
+<details><summary data-t="help">首次安装与隐私</summary><p data-t="info">打开 DMG，将 Gauge 拖入「应用程序」。此版本采用本地签名，未经 Apple 公证，macOS 可能阻止首次打开。仅在确认下载来源后安装。应用界面为简体中文，无需登录，不上传监控记录。卸载前可在设置中打开数据文件夹，退出应用后自行移除本机历史。</p></details>
+</main>
+<footer><span>Gauge for Mac · v0.1.0<span id="win"></span></span><a href="https://github.com/Elio-mi/gauge/issues" data-t="issues">反馈问题 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s)
+const en=['Releases','Your Mac,','at a glance.','Check CPU, memory and network speed in your menu bar. When things slow down, look back at the minute it happened.','Download for Mac','Not notarized by Apple','Network','Settings','Pin what matters','Keep one metric in the menu bar. Click to see all four trends together.','30 days of history','Samples every two seconds. Minute averages and peaks stay on your Mac.','Fewer interruptions','Set a CPU threshold and duration. Brief spikes pass without an alert.','Installation and privacy','Open the DMG and drag Gauge to Applications. The app is ad hoc signed and is not notarized by Apple. macOS may block the first launch. Verify the source before installing. The app is in Simplified Chinese. No account is needed. Metrics stay on your Mac. To remove history, open the data folder from Settings and quit Gauge before deleting it.','Report an issue ↗']
+const tw=['版本記錄','一眼看懂','Mac 的狀態。','在選單列查看 CPU、記憶體與網速。遇到卡頓，回到那一分鐘看看發生了什麼。','免費下載 Mac 版','未經 Apple 公證','網路','設定','釘選至選單列','選一項常駐顯示。點開面板，四條趨勢同時更新。','回顧 30 天','每 2 秒取樣，每分鐘彙整。平均值和峰值都保存在這台 Mac 上。','持續高負載才提醒','自訂 CPU 門檻與持續時間。短暫的波動，不必打斷你。','首次安裝與隱私','打開 DMG，將 Gauge 拖入「應用程式」。此版本採用本機簽署，未經 Apple 公證，macOS 可能阻止首次開啟。請確認下載來源後再安裝。應用程式介面為簡體中文，不需登入，不上傳監控記錄。可在設定中開啟資料夾，結束應用程式後自行移除歷史記錄。','回報問題 ↗']
+const items=[...document.querySelectorAll('[data-t]')], texts={'zh-Hans':items.map(el=>el.textContent),'zh-Hant':tw,en}
+function language(code){$('#lang').value=code;document.documentElement.lang=code;items.forEach((el,i)=>el.textContent=texts[code][i]);$('#shot').alt='Gauge · '+$('[aria-pressed=true]').textContent}
+language(/^zh/i.test(navigator.language)?(/TW|HK|Hant/i.test(navigator.language)?'zh-Hant':'zh-Hans'):'en')
+$('#lang').onchange=e=>language(e.target.value)
+document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b===el));$('#shot').src='/media/Gauge-'+el.dataset.mode+'.png';$('#shot').alt='Gauge · '+el.textContent})
+for(let i=0;i<21;i++){const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d','M-80 '+(200+i*23)+' C170 '+(330+i*19)+' 325 '+(-150+i*44)+' 740 '+(-140+i*29)+' L740 800 H-80Z');$('#folds').append(p)}
+</script>
+</body></html>
