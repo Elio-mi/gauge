@@ -30,6 +30,12 @@
   --cta-ink:#ffffff;
   --spotlight:radial-gradient(60% 55% at 50% 42%,rgba(0,113,227,.14),transparent 72%);
   --card-bg:linear-gradient(180deg,#f5f5f7 0%,#eceef3 100%);
+  --closer-stage:linear-gradient(180deg,#f5f5f7 0%,#eceef3 100%);
+  --closer-pill:rgba(255,255,255,.78);
+  --closer-pill-hover:rgba(255,255,255,.94);
+  --closer-open:rgba(255,255,255,.97);
+  --closer-open-border:rgba(0,0,0,.08);
+  --closer-open-shadow:0 20px 44px -18px rgba(15,23,42,.18),0 2px 8px rgba(15,23,42,.06);
   --shadow-hero:0 36px 80px -22px rgba(15,23,42,.28),0 12px 28px -10px rgba(15,23,42,.14);
   --shadow-shot:0 26px 56px -18px rgba(15,23,42,.28),0 8px 20px -8px rgba(15,23,42,.14);
   --shell:min(1120px,88vw);
@@ -55,6 +61,12 @@
     --cta-ink:#ffffff;
     --spotlight:radial-gradient(58% 52% at 50% 40%,rgba(41,151,255,.18),rgba(139,92,246,.07) 48%,transparent 75%);
     --card-bg:linear-gradient(180deg,#151518 0%,#101013 100%);
+    --closer-stage:linear-gradient(180deg,#141417 0%,#0f0f12 100%);
+    --closer-pill:rgba(38,38,42,.74);
+    --closer-pill-hover:rgba(52,52,58,.86);
+    --closer-open:rgba(44,44,50,.88);
+    --closer-open-border:rgba(255,255,255,.16);
+    --closer-open-shadow:0 24px 52px -18px rgba(0,0,0,.68),inset 0 1px 0 rgba(255,255,255,.12);
     --shadow-hero:0 42px 92px -18px rgba(0,0,0,.9),0 12px 30px -8px rgba(0,0,0,.6),0 0 0 .5px rgba(255,255,255,.14);
     --shadow-shot:0 32px 66px -16px rgba(0,0,0,.8),0 10px 24px -8px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.13);
   }
@@ -308,59 +320,197 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;he
   border-top:1px solid var(--line);
 }
 .closer-stage{
+  position:relative;
   display:grid;
-  grid-template-columns:minmax(0,360px) minmax(0,1fr);
+  grid-template-columns:minmax(0,430px) minmax(0,1fr);
   align-items:center;
-  gap:clamp(28px,5vw,68px);
-  padding:clamp(28px,4vw,52px);
+  gap:clamp(28px,5vw,64px);
+  min-height:616px;
+  padding:clamp(32px,4.2vw,56px);
   border-radius:32px;
-  background:var(--card-bg);
+  background:var(--closer-stage);
   border:1px solid var(--line);
-}
-.closer-list{display:flex;flex-direction:column;gap:10px}
-.closer-item{
-  border-radius:20px;
-  background:var(--glass);
-  border:1px solid var(--glass-border);
-  -webkit-backdrop-filter:blur(18px);
-  backdrop-filter:blur(18px);
   overflow:hidden;
-  transition:background .2s,border-color .2s;
+  --glow:rgba(41,151,255,.22);
+  --mod-accent:#2997ff;
+}
+.closer-glow{
+  position:absolute;
+  right:-40px;
+  top:50%;
+  width:520px;
+  height:520px;
+  border-radius:50%;
+  transform:translateY(-50%);
+  background:radial-gradient(circle,var(--glow) 0%,transparent 68%);
+  filter:blur(40px);
+  pointer-events:none;
+  transition:background .55s ease,opacity .45s ease;
+}
+@media(prefers-color-scheme:light){
+  .closer-glow{opacity:.62}
+}
+.closer-sidebar{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr);
+  align-items:center;
+  gap:18px;
+}
+.closer-rail{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+.closer-step{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--ink);
+  background:var(--closer-pill);
+  border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  backdrop-filter:blur(20px) saturate(160%);
+  transition:background .18s,transform .14s,opacity .18s;
+}
+.closer-step:hover:not(:disabled){background:var(--closer-pill-hover)}
+.closer-step:active:not(:disabled){transform:scale(.93)}
+.closer-step:disabled{opacity:.3;cursor:default}
+.closer-step svg{width:15px;height:15px}
+.closer-list{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:11px;
+}
+.closer-item{
+  width:fit-content;
+  max-width:100%;
+  border-radius:28px;
+  background:var(--closer-pill);
+  border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+  overflow:hidden;
+  transition:background .22s ease,border-color .22s ease,box-shadow .28s ease,transform .22s cubic-bezier(.22,1,.36,1),border-radius .28s ease;
+}
+.closer-item:not(.is-open):hover{
+  background:var(--closer-pill-hover);
+  transform:translateX(2px);
 }
 .closer-item.is-open{
-  background:var(--paper);
-  border-color:color-mix(in srgb,var(--ink) 18%,transparent);
+  width:100%;
+  border-radius:24px;
+  background:var(--closer-open);
+  border-color:var(--closer-open-border);
+  box-shadow:var(--closer-open-shadow);
 }
 .closer-trigger{
-  width:100%;display:flex;align-items:center;gap:12px;
-  padding:14px 18px;text-align:left;font-size:15px;font-weight:600;letter-spacing:-.01em;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:12px 20px 12px 13px;
+  text-align:left;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:-.014em;
+  line-height:1.35;
+  transition:padding .24s cubic-bezier(.22,1,.36,1);
+}
+.closer-item.is-open .closer-trigger{
+  padding:20px 22px 10px 22px;
+  font-size:16px;
+  font-weight:650;
+  cursor:default;
 }
 .closer-plus{
-  width:24px;height:24px;border-radius:50%;flex:none;
-  border:1.5px solid color-mix(in srgb,var(--ink) 32%,transparent);
-  display:grid;place-items:center;font-size:15px;line-height:1;
-  transition:transform .24s ease,background .2s,color .2s,border-color .2s;
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  flex:none;
+  border:1.5px solid color-mix(in srgb,var(--ink) 26%,transparent);
+  display:grid;
+  place-items:center;
+  color:var(--ink);
+  transition:width .24s cubic-bezier(.22,1,.36,1),height .24s cubic-bezier(.22,1,.36,1),background .24s ease,border-color .24s ease,transform .26s cubic-bezier(.22,1,.36,1);
+}
+.closer-plus svg{
+  width:12px;
+  height:12px;
+  stroke-width:2.1;
+  transition:opacity .18s ease,transform .24s ease;
 }
 .closer-item.is-open .closer-plus{
-  transform:rotate(45deg);
-  background:var(--ink);color:var(--paper);border-color:var(--ink);
+  width:9px;
+  height:9px;
+  border-color:transparent;
+  background:var(--mod-accent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--mod-accent) 20%,transparent);
+}
+.closer-item.is-open .closer-plus svg{
+  opacity:0;
+  transform:scale(.4);
 }
 .closer-body{
-  display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.22,1,.36,1);
+  display:grid;
+  grid-template-rows:0fr;
+  transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1);
 }
 .closer-item.is-open .closer-body{grid-template-rows:1fr}
 .closer-body>div{overflow:hidden}
 .closer-body p{
-  padding:0 18px 16px 54px;font-size:14px;line-height:1.65;color:var(--dim);
+  padding:0 22px 20px 22px;
+  font-size:14.2px;
+  line-height:1.68;
+  color:var(--dim);
+  opacity:0;
+  transform:translateY(4px);
+  transition:opacity .26s ease .08s,transform .3s cubic-bezier(.22,1,.36,1) .06s;
+}
+.closer-item.is-open .closer-body p{
+  opacity:1;
+  transform:none;
 }
 .closer-preview{
-  position:relative;display:flex;justify-content:center;align-items:center;min-height:460px;
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  height:516px;
+}
+.closer-frame{
+  position:relative;
+  width:min(368px,100%);
+  height:488px;
 }
 .closer-shot{
-  display:block;width:min(360px,100%);height:auto;border-radius:22px;box-shadow:var(--shadow-hero);
-  transition:opacity .26s ease,transform .32s cubic-bezier(.22,1,.36,1);
+  position:absolute;
+  inset:0;
+  margin:auto;
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  border-radius:22px;
+  box-shadow:var(--shadow-hero);
+  opacity:0;
+  transform:translate3d(0,14px,0) scale(.965);
+  pointer-events:none;
+  transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .46s cubic-bezier(.22,1,.36,1);
+  will-change:opacity,transform;
 }
-.closer-shot.is-swapping{opacity:0;transform:scale(.97)}
+.closer-shot.is-active{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+  pointer-events:auto;
+}
 
 /* Section 3: Apple Big-Number Metrics Band */
 .stats-band{
@@ -418,8 +568,13 @@ footer{
 
 /* Responsive */
 @media(max-width:960px){
-  .closer-stage{grid-template-columns:1fr;gap:28px}
-  .closer-preview{min-height:0;order:-1}
+  .closer-stage{grid-template-columns:1fr;gap:28px;min-height:0}
+  .closer-glow{right:50%;top:180px;transform:translate(50%,-50%);width:420px;height:420px}
+  .closer-sidebar{grid-template-columns:1fr}
+  .closer-rail{display:none}
+  .closer-item{width:100%}
+  .closer-preview{order:-1;height:clamp(340px,78vw,450px)}
+  .closer-frame{width:min(320px,100%);height:100%}
   .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px),(prefers-reduced-motion:reduce){
@@ -595,51 +750,69 @@ footer{
       <p data-t="closerSub">点开任意一项，查看对应模块的真实界面与细节</p>
     </div>
 
-    <div class="closer-stage reveal">
-      <div class="closer-list" id="closerList">
-        <div class="closer-item is-open" data-img="/media/Gauge-system.png?v=022r5">
-          <button type="button" class="closer-trigger" aria-expanded="true">
-            <span class="closer-plus" aria-hidden="true">+</span>
-            <span data-t="c1Title">CPU 与内存明细</span>
+    <div class="closer-stage reveal" id="closerStage">
+      <div class="closer-glow" aria-hidden="true"></div>
+      <div class="closer-sidebar">
+        <div class="closer-rail">
+          <button type="button" class="closer-step" id="closerPrev" aria-label="上一项" disabled>
+            <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
           </button>
-          <div class="closer-body"><div><p data-t="c1Desc">按核心区分 P/E 核负载，实时跟踪应用、联动、压缩、缓存与页面换入换出，并直达主要占用进程。</p></div></div>
+          <button type="button" class="closer-step" id="closerNext" aria-label="下一项">
+            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
         </div>
 
-        <div class="closer-item" data-img="/media/Gauge-sensors.png?v=022r5">
-          <button type="button" class="closer-trigger" aria-expanded="false">
-            <span class="closer-plus" aria-hidden="true">+</span>
-            <span data-t="c2Title">温度、风扇与整机功耗</span>
-          </button>
-          <div class="closer-body"><div><p data-t="c2Desc">只读监测 CPU 热点、GPU、NAND 闪存与电池温度，查看风扇转速、整机功耗与 DC 输入电压，不改动任何系统权限。</p></div></div>
-        </div>
+        <div class="closer-list" id="closerList">
+          <div class="closer-item is-open" data-idx="0" data-glow="rgba(41,151,255,.24)" data-accent="#2997ff">
+            <button type="button" class="closer-trigger" aria-expanded="true">
+              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+              <span data-t="c1Title">CPU 与内存明细</span>
+            </button>
+            <div class="closer-body"><div><p data-t="c1Desc">按核心区分 P/E 核负载，实时跟踪应用、联动、压缩、缓存与页面换入换出，并直达主要占用进程。</p></div></div>
+          </div>
 
-        <div class="closer-item" data-img="/media/Gauge-links.png?v=022r5">
-          <button type="button" class="closer-trigger" aria-expanded="false">
-            <span class="closer-plus" aria-hidden="true">+</span>
-            <span data-t="c3Title">Wi-Fi 射频与网络状态</span>
-          </button>
-          <div class="closer-body"><div><p data-t="c3Desc">查看 Wi-Fi 信号强度、协商速率、信噪比、频段信道与 VPN 状态，按需开启延迟探测与公网/本机 IP。</p></div></div>
-        </div>
+          <div class="closer-item" data-idx="1" data-glow="rgba(255,159,10,.22)" data-accent="#ff9f0a">
+            <button type="button" class="closer-trigger" aria-expanded="false">
+              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+              <span data-t="c2Title">温度、风扇与整机功耗</span>
+            </button>
+            <div class="closer-body"><div><p data-t="c2Desc">只读监测 CPU 热点、GPU、NAND 闪存与电池温度，查看风扇转速、整机功耗与 DC 输入电压，不改动任何系统权限。</p></div></div>
+          </div>
 
-        <div class="closer-item" data-img="/media/Gauge-clocks.png?v=022r5">
-          <button type="button" class="closer-trigger" aria-expanded="false">
-            <span class="closer-plus" aria-hidden="true">+</span>
-            <span data-t="c4Title">世界时钟与月历</span>
-          </button>
-          <div class="closer-body"><div><p data-t="c4Desc">支持多城市时间对照与滑块换算，显示月相、日出日落时间、带周数月历及系统近期日程。</p></div></div>
-        </div>
+          <div class="closer-item" data-idx="2" data-glow="rgba(48,209,88,.2)" data-accent="#30d158">
+            <button type="button" class="closer-trigger" aria-expanded="false">
+              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+              <span data-t="c3Title">Wi-Fi 射频与网络状态</span>
+            </button>
+            <div class="closer-body"><div><p data-t="c3Desc">查看 Wi-Fi 信号强度、协商速率、信噪比、频段信道与 VPN 状态，按需开启延迟探测与公网/本机 IP。</p></div></div>
+          </div>
 
-        <div class="closer-item" data-img="/media/Gauge-preferences.png?v=022r5">
-          <button type="button" class="closer-trigger" aria-expanded="false">
-            <span class="closer-plus" aria-hidden="true">+</span>
-            <span data-t="c5Title">状态栏模块与提醒规则</span>
-          </button>
-          <div class="closer-body"><div><p data-t="c5Desc">7 项状态栏模块可任意开关与排序，支持招牌/极简、多彩/单色与紧凑一体条/独立图标，并可配置 5 类持续提醒。</p></div></div>
+          <div class="closer-item" data-idx="3" data-glow="rgba(94,92,230,.24)" data-accent="#5e5ce6">
+            <button type="button" class="closer-trigger" aria-expanded="false">
+              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+              <span data-t="c4Title">世界时钟与月历</span>
+            </button>
+            <div class="closer-body"><div><p data-t="c4Desc">支持多城市时间对照与滑块换算，显示月相、日出日落时间、带周数月历及系统近期日程。</p></div></div>
+          </div>
+
+          <div class="closer-item" data-idx="4" data-glow="rgba(100,210,255,.22)" data-accent="#64d2ff">
+            <button type="button" class="closer-trigger" aria-expanded="false">
+              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
+              <span data-t="c5Title">状态栏模块与提醒规则</span>
+            </button>
+            <div class="closer-body"><div><p data-t="c5Desc">7 项状态栏模块可任意开关与排序，支持招牌/极简、多彩/单色与紧凑一体条/独立图标，并可配置 5 类持续提醒。</p></div></div>
+          </div>
         </div>
       </div>
 
       <div class="closer-preview">
-        <img class="closer-shot" id="closerShot" src="/media/Gauge-system.png?v=022r5" alt="Gauge 功能详情预览" width="772" height="1040" loading="lazy">
+        <div class="closer-frame" id="closerFrame">
+          <img class="closer-shot is-active" src="/media/Gauge-system.png?v=022r5" alt="Gauge 系统与内存详情" width="772" height="1040" loading="lazy">
+          <img class="closer-shot" src="/media/Gauge-sensors.png?v=022r5" alt="Gauge 温度、风扇与整机功耗" width="772" height="924" loading="lazy">
+          <img class="closer-shot" src="/media/Gauge-links.png?v=022r5" alt="Gauge Wi-Fi 射频与网络状态" width="772" height="1032" loading="lazy">
+          <img class="closer-shot" src="/media/Gauge-clocks.png?v=022r5" alt="Gauge 世界时钟与月历" width="772" height="976" loading="lazy">
+          <img class="closer-shot" src="/media/Gauge-preferences.png?v=022r5" alt="Gauge 状态栏模块与提醒规则" width="772" height="1040" loading="lazy">
+        </div>
       </div>
     </div>
   </section>
@@ -1041,29 +1214,46 @@ reelWindow.addEventListener("scroll", () => {
 }, { passive: true });
 
 /* ======================== APPLE-STYLE "CLOSER LOOK" EXPLORER ======================== */
+const closerStage = $("closerStage");
 const closerItems = [...document.querySelectorAll("#closerList .closer-item")];
-const closerShot = $("closerShot");
-let swapTimer = null;
-closerItems.forEach(item => {
-  const btn = item.querySelector(".closer-trigger");
-  btn.addEventListener("click", () => {
-    if (item.classList.contains("is-open")) return;
-    closerItems.forEach(other => {
-      const open = other === item;
-      other.classList.toggle("is-open", open);
-      other.querySelector(".closer-trigger").setAttribute("aria-expanded", String(open));
-    });
-    const nextSrc = item.dataset.img;
-    if (nextSrc && closerShot.getAttribute("src") !== nextSrc) {
-      clearTimeout(swapTimer);
-      closerShot.classList.add("is-swapping");
-      swapTimer = setTimeout(() => {
-        closerShot.src = nextSrc;
-        closerShot.onload = () => closerShot.classList.remove("is-swapping");
-        setTimeout(() => closerShot.classList.remove("is-swapping"), 180);
-      }, 150);
-    }
+const closerShots = [...document.querySelectorAll("#closerFrame .closer-shot")];
+const closerPrev = $("closerPrev");
+const closerNext = $("closerNext");
+let closerIndex = 0;
+
+function selectCloser(idx) {
+  const clamped = Math.max(0, Math.min(closerItems.length - 1, idx));
+  closerIndex = clamped;
+  closerItems.forEach((item, i) => {
+    const open = i === clamped;
+    item.classList.toggle("is-open", open);
+    item.querySelector(".closer-trigger").setAttribute("aria-expanded", String(open));
   });
+  closerShots.forEach((img, i) => img.classList.toggle("is-active", i === clamped));
+  const active = closerItems[clamped];
+  if (active && closerStage) {
+    if (active.dataset.glow) closerStage.style.setProperty("--glow", active.dataset.glow);
+    if (active.dataset.accent) closerStage.style.setProperty("--mod-accent", active.dataset.accent);
+  }
+  closerPrev.disabled = clamped <= 0;
+  closerNext.disabled = clamped >= closerItems.length - 1;
+}
+
+closerItems.forEach((item, i) => {
+  item.querySelector(".closer-trigger").addEventListener("click", () => selectCloser(i));
+});
+closerPrev.addEventListener("click", () => selectCloser(closerIndex - 1));
+closerNext.addEventListener("click", () => selectCloser(closerIndex + 1));
+$("closerList").addEventListener("keydown", e => {
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    selectCloser(closerIndex + 1);
+    closerItems[closerIndex].querySelector(".closer-trigger").focus();
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    selectCloser(closerIndex - 1);
+    closerItems[closerIndex].querySelector(".closer-trigger").focus();
+  }
 });
 
 /* ======================== SCROLL REVEAL ======================== */
@@ -1148,6 +1338,7 @@ window.addEventListener("blur", () => closeLanguages(false));
 
 renderLanguage(lang);
 setActiveSlideUI(0);
+selectCloser(0);
 updateHeroMotion();
 updateReelOnScroll();
 </script>
