@@ -5,60 +5,58 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="轻巧的 Mac 菜单栏系统监控工具。实时查看 CPU、内存、GPU、温度风扇、网络状态与世界时钟，回看 30 天本机历史。">
 <title>Gauge for Mac · 一眼看懂 Mac 的状态</title>
-<link rel="icon" type="image/png" href="/media/gauge.png?v=022r4">
+<link rel="icon" type="image/png" href="/media/gauge.png?v=022r5">
 <style>
 *{box-sizing:border-box}
 :root{
   color-scheme:light dark;
   scrollbar-gutter:stable;
-  --paper:#fafbfe;
-  --mist:#f2f4f8;
-  --card:rgba(255,255,255,.82);
-  --card-border:rgba(15,23,42,.08);
-  --stage:radial-gradient(120% 90% at 15% 0%,rgba(59,130,246,.12),transparent 52%),radial-gradient(100% 85% at 88% 12%,rgba(139,92,246,.10),transparent 50%),linear-gradient(180deg,#eef1f7 0%,#e4e8f0 100%);
-  --stage-hero:radial-gradient(90% 80% at 22% 16%,rgba(56,139,255,.20),transparent 56%),radial-gradient(85% 75% at 78% 22%,rgba(168,85,247,.15),transparent 54%),radial-gradient(70% 60% at 50% 95%,rgba(20,184,166,.12),transparent 60%),linear-gradient(165deg,#eef2f8 0%,#dfe5f0 55%,#d5dde9 100%);
-  --stage-line:rgba(15,23,42,.085);
-  --ink:#121318;
-  --dim:#565a66;
-  --muted:#7d8290;
-  --line:rgba(15,23,42,.085);
-  --pill-bg:rgba(15,23,42,.05);
-  --pill-hover:rgba(15,23,42,.09);
-  --menu-bg:rgba(255,255,255,.95);
-  --cta-bg:#121318;
-  --cta-ink:#ffffff;
-  --cta-hover:#2c2f38;
-  --menubar-bg:rgba(255,255,255,.78);
-  --menubar-line:rgba(15,23,42,.09);
-  --menubar-ink:#16171d;
+  --paper:#ffffff;
+  --surface:#f5f5f7;
+  --surface-2:#ebedf2;
+  --ink:#1d1d1f;
+  --dim:#6e6e73;
+  --muted:#86868b;
+  --line:rgba(0,0,0,.09);
+  --pill-bg:rgba(0,0,0,.055);
+  --pill-hover:rgba(0,0,0,.1);
+  --glass:rgba(245,245,247,.76);
+  --glass-border:rgba(0,0,0,.08);
+  --menu-bg:rgba(255,255,255,.94);
   --accent:#0071e3;
-  --shadow-shot:0 26px 56px -18px rgba(14,18,28,.30),0 8px 20px -6px rgba(14,18,28,.14);
-  --shell:min(1080px,89vw);
+  --accent-hover:#0077ed;
+  --cta-bg:#0071e3;
+  --cta-hover:#0077ed;
+  --cta-ink:#ffffff;
+  --spotlight:radial-gradient(60% 55% at 50% 42%,rgba(0,113,227,.14),transparent 72%);
+  --card-bg:linear-gradient(180deg,#f5f5f7 0%,#eceef3 100%);
+  --shadow-hero:0 36px 80px -22px rgba(15,23,42,.28),0 12px 28px -10px rgba(15,23,42,.14);
+  --shadow-shot:0 26px 56px -18px rgba(15,23,42,.28),0 8px 20px -8px rgba(15,23,42,.14);
+  --shell:min(1120px,88vw);
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --paper:#0a0b0e;
-    --mist:#14161b;
-    --card:rgba(24,26,32,.76);
-    --card-border:rgba(255,255,255,.09);
-    --stage:radial-gradient(110% 85% at 18% 0%,rgba(59,130,246,.14),transparent 54%),radial-gradient(90% 80% at 86% 14%,rgba(168,85,247,.12),transparent 52%),linear-gradient(180deg,#161820 0%,#101218 100%);
-    --stage-hero:radial-gradient(85% 75% at 22% 16%,rgba(59,130,246,.24),transparent 58%),radial-gradient(80% 70% at 80% 24%,rgba(168,85,247,.19),transparent 56%),radial-gradient(70% 60% at 50% 96%,rgba(20,184,166,.15),transparent 60%),linear-gradient(165deg,#181b24 0%,#11131a 56%,#0d0e13 100%);
-    --stage-line:rgba(255,255,255,.1);
-    --ink:#f5f6fa;
-    --dim:#a2a6b3;
-    --muted:#777b88;
-    --line:rgba(255,255,255,.09);
-    --pill-bg:rgba(255,255,255,.075);
-    --pill-hover:rgba(255,255,255,.13);
-    --menu-bg:rgba(24,26,32,.95);
-    --cta-bg:#f5f6fa;
-    --cta-ink:#0e1015;
-    --cta-hover:#e2e5ee;
-    --menubar-bg:rgba(22,24,30,.74);
-    --menubar-line:rgba(255,255,255,.11);
-    --menubar-ink:#f2f4f8;
-    --accent:#3898ff;
-    --shadow-shot:0 32px 66px -16px rgba(0,0,0,.74),0 8px 24px -6px rgba(0,0,0,.48),0 0 0 .5px rgba(255,255,255,.13);
+    --paper:#000000;
+    --surface:#101012;
+    --surface-2:#1c1c1f;
+    --ink:#f5f5f7;
+    --dim:#a1a1a6;
+    --muted:#86868b;
+    --line:rgba(255,255,255,.11);
+    --pill-bg:rgba(255,255,255,.09);
+    --pill-hover:rgba(255,255,255,.15);
+    --glass:rgba(28,28,31,.72);
+    --glass-border:rgba(255,255,255,.14);
+    --menu-bg:rgba(28,28,32,.96);
+    --accent:#2997ff;
+    --accent-hover:#45a5ff;
+    --cta-bg:#0071e3;
+    --cta-hover:#1482f0;
+    --cta-ink:#ffffff;
+    --spotlight:radial-gradient(58% 52% at 50% 40%,rgba(41,151,255,.18),rgba(139,92,246,.07) 48%,transparent 75%);
+    --card-bg:linear-gradient(180deg,#151518 0%,#101013 100%);
+    --shadow-hero:0 42px 92px -18px rgba(0,0,0,.9),0 12px 30px -8px rgba(0,0,0,.6),0 0 0 .5px rgba(255,255,255,.14);
+    --shadow-shot:0 32px 66px -16px rgba(0,0,0,.8),0 10px 24px -8px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.13);
   }
 }
 html{scroll-behavior:smooth}
@@ -66,7 +64,7 @@ body{
   margin:0;
   background:var(--paper);
   color:var(--ink);
-  font:15px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","PingFang TC",sans-serif;
+  font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","PingFang TC",sans-serif;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
@@ -74,388 +72,165 @@ button,a{color:inherit;font:inherit;border:0;background:none;padding:0;text-deco
 button{appearance:none}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 h1,h2,h3,p,figure{margin:0}
 .shell{width:var(--shell);margin-inline:auto}
 
-/* Sticky Header */
-.topbar{
+/* Apple-style Sticky Local Nav */
+.localnav{
   position:sticky;
   top:0;
-  z-index:40;
-  background:color-mix(in srgb,var(--paper) 78%,transparent);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);
-  backdrop-filter:blur(22px) saturate(160%);
+  z-index:50;
+  background:color-mix(in srgb,var(--paper) 74%,transparent);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);
+  backdrop-filter:blur(22px) saturate(180%);
   border-bottom:1px solid var(--line);
 }
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
-.brand{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:680;letter-spacing:-.035em}
-.brand img{width:30px;height:30px;border-radius:8px;filter:drop-shadow(0 2px 5px rgba(0,0,0,.16))}
-.nav{display:flex;align-items:center;gap:22px;font-size:14px;font-weight:500}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:19px;font-weight:650;letter-spacing:-.025em}
+.brand img{width:26px;height:26px;border-radius:7px}
+.nav{display:flex;align-items:center;gap:22px;font-size:12.5px;font-weight:450}
 .nav a{color:var(--dim);transition:color .16s}
 .nav a:hover{color:var(--ink)}
+.nav-cta{
+  padding:5px 13px;border-radius:999px;background:var(--cta-bg);color:var(--cta-ink)!important;
+  font-size:12px;font-weight:560;transition:background .16s;
+}
+.nav-cta:hover{background:var(--cta-hover)}
 
 /* Locale dropdown */
-.locale{position:relative;z-index:20;font-size:13.5px;font-weight:520}
+.locale{position:relative;z-index:20;font-size:12.5px;font-weight:500}
 #lang{
-  display:grid;grid-template-columns:15px auto 12px;align-items:center;gap:6px;
-  height:34px;padding:0 12px;border-radius:999px;background:var(--pill-bg);border:1px solid var(--line);
-  transition:background .16s;
+  display:grid;grid-template-columns:14px auto 11px;align-items:center;gap:5px;
+  height:30px;padding:0 10px;border-radius:999px;background:var(--pill-bg);transition:background .16s;
 }
-#lang svg{width:15px;height:15px}
-#lang svg:last-child{width:12px;height:12px;color:var(--dim);transition:transform .18s}
+#lang svg{width:14px;height:14px}
+#lang svg:last-child{width:11px;height:11px;color:var(--dim);transition:transform .18s}
 #lang[aria-expanded=true]{background:var(--pill-hover)}
 #lang[aria-expanded=true] svg:last-child{transform:scaleY(-1)}
-#language{white-space:nowrap;line-height:20px}
+#language{white-space:nowrap}
 #languages{
-  position:absolute;right:0;top:calc(100% + 8px);width:min(168px,86vw);padding:5px;
+  position:absolute;right:0;top:calc(100% + 8px);width:154px;padding:5px;
   background:var(--menu-bg);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
-  border:1px solid var(--line);border-radius:16px;
-  box-shadow:0 16px 38px rgba(10,16,28,.2),0 2px 6px rgba(10,16,28,.08);
+  border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 16px 38px rgba(0,0,0,.24);
 }
 #languages button{
-  display:flex;align-items:center;justify-content:space-between;width:100%;height:36px;padding:0 12px;
-  border-radius:10px;font-size:13.5px;font-weight:450;transition:background .14s;
+  display:flex;align-items:center;justify-content:space-between;width:100%;height:34px;padding:0 11px;
+  border-radius:9px;font-size:13px;transition:background .14s;
 }
 #languages button[aria-checked=true]{font-weight:600;background:var(--pill-bg)}
 #languages button[aria-checked=true]::after{
-  content:"";width:5px;height:10px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translate(-2px,-1px) rotate(45deg);
+  content:"";width:5px;height:9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translate(-2px,-1px) rotate(45deg);
 }
 @media(hover:hover){
   #lang:hover{background:var(--pill-hover)}
   #languages button:hover{background:var(--pill-bg)}
 }
 
-/* Hero */
-.hero{padding:clamp(34px,4.8vw,60px) 0 clamp(44px,5.5vw,76px);text-align:center}
-.eyebrow{
-  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:580;color:var(--dim);
-  padding:5px 14px;border-radius:999px;background:var(--pill-bg);border:1px solid var(--line);
+/* Cinematic Apple Pro Hero */
+.hero{
+  position:relative;
+  padding:clamp(68px,10vw,126px) 0 clamp(64px,8vw,112px);
+  text-align:center;
+  background:var(--spotlight);
+  overflow:clip;
 }
-.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
 .hero h1{
-  margin:20px auto 16px;max-width:820px;font-size:clamp(36px,5.5vw,64px);font-weight:700;
-  letter-spacing:-.048em;line-height:1.08;text-wrap:balance;
+  margin:0 auto 18px;
+  max-width:860px;
+  font-size:clamp(44px,6.8vw,80px);
+  font-weight:700;
+  letter-spacing:-.045em;
+  line-height:1.05;
+  text-wrap:balance;
 }
 .hero .lead{
-  margin:0 auto;max-width:560px;font-size:clamp(16px,1.65vw,18.5px);line-height:1.65;color:var(--dim);text-wrap:pretty;
+  margin:0 auto;
+  max-width:560px;
+  font-size:clamp(17px,1.9vw,21px);
+  font-weight:450;
+  line-height:1.52;
+  color:var(--dim);
+  text-wrap:pretty;
 }
-.actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;margin:28px auto 14px}
+.actions{
+  display:flex;align-items:center;justify-content:center;
+  margin:34px auto 0;
+}
 .cta{
-  display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:999px;
-  background:var(--cta-bg);color:var(--cta-ink);font-size:15px;font-weight:580;letter-spacing:-.01em;
-  box-shadow:0 10px 24px -10px rgba(0,0,0,.35);transition:background .16s,transform .16s;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:14px 28px;border-radius:999px;
+  background:var(--cta-bg);color:var(--cta-ink);
+  font-size:16px;font-weight:560;letter-spacing:-.01em;
+  transition:background .16s,transform .16s;
 }
 .cta:hover{background:var(--cta-hover)}
 .cta:active{transform:scale(.98)}
 .cta svg{width:18px;height:18px}
-.ghost{
-  display:inline-flex;align-items:center;gap:5px;padding:12px 19px;border-radius:999px;
-  color:var(--dim);font-size:14px;font-weight:530;background:var(--pill-bg);border:1px solid var(--line);
-  transition:background .16s,color .16s;
-}
-.ghost:hover{background:var(--pill-hover);color:var(--ink)}
-.meta{font-size:13px;color:var(--muted)}
 
-/* Interactive Hero Demo Stage */
-.hero-stage{
-  margin:clamp(32px,4.4vw,48px) auto 0;
-  max-width:920px;
-  border-radius:30px;
-  background:var(--stage-hero);
-  border:1px solid var(--stage-line);
-  overflow:hidden;
-  box-shadow:0 24px 60px -28px rgba(10,16,32,.26),inset 0 1px 0 rgba(255,255,255,.45);
+/* Floating Borderless Hero Product Shot */
+.hero-visual{
+  margin:clamp(48px,6vw,78px) auto 0;
+  display:flex;justify-content:center;
 }
-@media(prefers-color-scheme:dark){
-  .hero-stage{box-shadow:0 32px 72px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08)}
-}
-.menubar{
-  display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 16px;
-  background:var(--menubar-bg);border-bottom:1px solid var(--menubar-line);
-  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
-  font-size:12px;font-weight:560;color:var(--menubar-ink);user-select:none;
-}
-.mb-left,.mb-right{display:flex;align-items:center;gap:14px}
-.mb-left .apple{width:12px;height:14px;fill:currentColor;stroke:none}
-.mb-left span{opacity:.82}
-.mb-left strong{font-weight:660;opacity:1}
-
-/* Live Interactive Menu Bar Strip */
-.mb-strip{
-  display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:8px;
-  background:rgba(128,136,154,.15);font-variant-numeric:tabular-nums;line-height:1;
-}
-.mb-btn{
-  display:inline-flex;align-items:center;padding:3px 5px;border-radius:6px;transition:background .14s;
-}
-.mb-btn:hover{background:rgba(128,136,154,.22)}
-.mb-mod{display:inline-flex;flex-direction:column;gap:2.5px;min-width:46px}
-.mb-mod-top{display:flex;justify-content:space-between;align-items:baseline;gap:5px}
-.mb-lbl{font-size:8px;font-weight:680;opacity:.62;letter-spacing:.02em}
-.mb-val{font-size:9.5px;font-weight:660}
-.mb-track{height:3.5px;border-radius:99px;background:rgba(128,136,154,.28);overflow:hidden;display:flex}
-.mb-fill-u{background:#3898ff;transition:width .4s ease}
-.mb-fill-s{background:#ff5c66;transition:width .4s ease}
-.mb-fill-m{background:#2dd47a;transition:width .4s ease}
-.mb-div{width:1px;height:10px;background:currentColor;opacity:.18;border-radius:1px}
-.mb-net{display:flex;flex-direction:column;gap:1.5px;min-width:34px;font-size:8.5px;font-weight:650}
-.mb-net-row{display:flex;justify-content:space-between;align-items:center;gap:5px}
-.tri-d{width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid #22d3aa}
-.tri-u{width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-bottom:4px solid #ff923c}
-.mb-min{display:none;align-items:center;gap:5px;font-size:10.5px;font-weight:600}
-.mb-min-dot{width:5.5px;height:5.5px;border-radius:50%;display:inline-block}
-.mb-strip.is-minimal .mb-sig{display:none}
-.mb-strip.is-minimal .mb-min{display:inline-flex}
-.mb-strip.is-mono .mb-fill-u,.mb-strip.is-mono .mb-fill-s,.mb-strip.is-mono .mb-fill-m,.mb-strip.is-mono .mb-min-dot{background:currentColor!important}
-.mb-strip.is-mono .tri-d{border-top-color:currentColor}
-.mb-strip.is-mono .tri-u{border-bottom-color:currentColor}
-.mb-sys{display:inline-flex;align-items:center;gap:10px;opacity:.75;font-variant-numeric:tabular-nums}
-.mb-sys svg{width:13px;height:13px;stroke-width:1.7}
-
-.hero-stage-body{
-  display:flex;flex-direction:column;align-items:center;
-  padding:clamp(24px,3.6vw,38px) 16px clamp(24px,3.2vw,34px);
-}
-.demo-hint{
-  display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:12.5px;color:var(--dim);
-  padding:5px 13px;border-radius:999px;background:rgba(128,136,154,.14);
-}
-.demo-controls{
-  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:16px;
-}
-.mini-switch{
-  display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
-  background:rgba(128,136,154,.16);border:1px solid var(--stage-line);
-}
-.mini-switch button{
-  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:560;color:var(--dim);transition:background .16s,color .16s;
-}
-.mini-switch button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.12)}
-
-/* Interactive Gauge Panel Demo */
-.g-panel{
-  --gp-bg:rgba(24,25,30,.86);
-  --gp-border:rgba(255,255,255,.16);
-  --gp-ink:#f5f6fa;
-  --gp-sub:rgba(245,246,250,.60);
-  --gp-muted:rgba(245,246,250,.44);
-  --gp-card:rgba(255,255,255,.055);
-  --gp-card-line:rgba(255,255,255,.11);
-  --gp-track:rgba(255,255,255,.10);
-  --gp-dock:rgba(0,0,0,.32);
-  --gp-dock-line:rgba(255,255,255,.15);
-  --gp-lens:rgba(255,255,255,.15);
-  --gp-lens-line:rgba(255,255,255,.28);
-  --gp-active:#3898ff;
-  --gp-pill:rgba(255,255,255,.08);
-  width:min(386px,100%);
+.hero-shot{
+  display:block;
+  width:min(386px,84vw);
+  height:auto;
   border-radius:22px;
-  background:var(--gp-bg);
-  color:var(--gp-ink);
-  border:1px solid var(--gp-border);
-  -webkit-backdrop-filter:blur(32px) saturate(170%);
-  backdrop-filter:blur(32px) saturate(170%);
-  box-shadow:0 32px 68px -18px rgba(0,0,0,.55),0 10px 24px -8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14);
-  padding:10px;
-  text-align:left;
-  font-variant-numeric:tabular-nums;
-  user-select:none;
-  transition:background .25s ease,border-color .25s ease;
+  box-shadow:var(--shadow-hero);
+  will-change:transform;
+  transition:transform .25s ease-out;
 }
-.g-panel.is-light{
-  --gp-bg:rgba(242,244,248,.84);
-  --gp-border:rgba(255,255,255,.85);
-  --gp-ink:#14151a;
-  --gp-sub:rgba(20,21,26,.58);
-  --gp-muted:rgba(20,21,26,.42);
-  --gp-card:rgba(255,255,255,.68);
-  --gp-card-line:rgba(15,23,42,.08);
-  --gp-track:rgba(15,23,42,.09);
-  --gp-dock:rgba(15,23,42,.06);
-  --gp-dock-line:rgba(15,23,42,.09);
-  --gp-lens:#ffffff;
-  --gp-lens-line:rgba(15,23,42,.08);
-  --gp-active:#0071e3;
-  --gp-pill:rgba(15,23,42,.07);
-  box-shadow:0 26px 56px -16px rgba(14,18,28,.24),0 8px 20px -6px rgba(14,18,28,.12),inset 0 1px 0 rgba(255,255,255,.9);
+.hero-shot-light{display:none}
+@media(prefers-color-scheme:light){
+  .hero-shot-dark{display:none}
+  .hero-shot-light{display:block}
 }
 
-/* Capsule Tab Bar with Elastic Sliding Lens */
-.g-tabs{
-  position:relative;display:grid;grid-template-columns:repeat(7,1fr);align-items:center;
-  height:40px;padding:3px;border-radius:999px;background:var(--gp-dock);border:1px solid var(--gp-dock-line);
-  margin-bottom:8px;touch-action:none;
+/* Section Heading (Apple Pro rhythm) */
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  margin-bottom:clamp(26px,3.6vw,44px);
 }
-.g-lens{
-  position:absolute;top:3px;left:3px;height:32px;border-radius:999px;
-  background:var(--gp-lens);border:1px solid var(--gp-lens-line);
-  box-shadow:0 3px 10px rgba(0,0,0,.18);
-  transition:transform .34s cubic-bezier(.22,1.25,.36,1),background .2s;
-  pointer-events:none;will-change:transform;
+.section-head h2{
+  font-size:clamp(30px,4.2vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.08;
 }
-.g-tabs.is-morph .g-lens{
-  box-shadow:0 6px 16px rgba(0,0,0,.26),inset 0 1px 0 rgba(255,255,255,.45);
+.section-head p{
+  font-size:clamp(15px,1.4vw,18px);color:var(--dim);max-width:460px;line-height:1.5;
 }
-.g-tab{
-  position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5px;
-  height:32px;color:var(--gp-ink);opacity:.78;font-size:9px;font-weight:560;transition:color .18s,opacity .18s,transform .18s;
-}
-.g-tab svg{width:12px;height:12px;stroke-width:1.85}
-.g-tab.is-active{color:var(--gp-active);opacity:1;font-weight:660}
-.g-tab:hover{opacity:1}
 
-.g-viewport{position:relative;min-height:392px;transition:min-height .24s ease}
-.g-card{
-  background:var(--gp-card);border:1px solid var(--gp-card-line);border-radius:12px;padding:11px;
-}
-.g-card+.g-card{margin-top:8px}
-.g-card-tint-cpu{background:linear-gradient(145deg,rgba(56,152,255,.14),var(--gp-card) 58%)}
-.g-card-tint-mem{background:linear-gradient(145deg,rgba(168,85,247,.14),var(--gp-card) 58%)}
-.g-card-tint-net{background:linear-gradient(145deg,rgba(34,211,170,.14),var(--gp-card) 58%)}
-.g-card-tint-up{background:linear-gradient(145deg,rgba(255,146,60,.14),var(--gp-card) 58%)}
-.g-card-tint-bat{background:linear-gradient(145deg,rgba(45,212,122,.15),var(--gp-card) 58%)}
-.g-card-tint-gpu{background:linear-gradient(145deg,rgba(99,102,241,.14),var(--gp-card) 58%)}
-.g-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.g-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.g-eyebrow{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:var(--gp-sub)}
-.g-dot{width:6px;height:6px;border-radius:50%;display:inline-block}
-.g-big{font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:2px}
-.g-peak-lbl{font-size:10px;color:var(--gp-sub);text-align:right}
-.g-peak-val{font-size:13px;font-weight:650;text-align:right}
-.g-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--gp-sub);margin-top:4px}
-.g-legend span{display:inline-flex;align-items:center;gap:4px}
-.g-chart-wrap{margin-top:8px}
-.g-chart{width:100%;height:78px;display:block;overflow:visible}
-.g-stamps{display:flex;justify-content:space-between;font-size:9.5px;color:var(--gp-muted);margin-top:2px}
-
-.g-pills{
-  display:grid;gap:2px;padding:2.5px;border-radius:999px;background:var(--gp-track);margin-top:8px;
-}
-.g-pills button{
-  height:22px;border-radius:999px;font-size:10.5px;font-weight:560;color:var(--gp-sub);transition:background .18s,color .18s;
-}
-.g-pills button.is-active{background:var(--gp-lens);color:var(--gp-ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
-
-.g-grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.g-tile{
-  display:flex;flex-direction:column;gap:5px;padding:9.5px 10.5px;border-radius:12px;text-align:left;
-  background:var(--gp-card);border:1px solid var(--gp-card-line);transition:border-color .16s,background .16s,transform .14s;
-}
-.g-tile:active{transform:scale(.98)}
-.g-tile.is-selected{border-color:var(--tile-tint,#3898ff);background:linear-gradient(145deg,color-mix(in srgb,var(--tile-tint,#3898ff) 18%,transparent),var(--gp-card) 68%)}
-.g-tile-val{font-size:18px;font-weight:680;letter-spacing:-.02em;line-height:1.15}
-.g-tile-sub{font-size:9.5px;color:var(--gp-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.g-bar{height:5px;border-radius:99px;background:var(--gp-track);overflow:hidden;display:flex;gap:1px}
-.g-bar>i{display:block;height:100%;transition:width .35s ease}
-.g-pulse{display:grid;grid-template-columns:repeat(10,1fr);align-items:end;gap:2.5px;height:16px}
-.g-pulse i{display:block;border-radius:2px;transition:height .35s ease}
-.g-badge{font-size:9px;font-weight:650;padding:1.5px 6px;border-radius:99px}
-.g-badge-ok{background:rgba(45,212,122,.18);color:#2dd47a}
-.g-badge-blue{background:rgba(56,152,255,.18);color:#3898ff}
-.g-badge-teal{background:rgba(34,211,170,.18);color:#22d3aa}
-.g-badge-indigo{background:rgba(99,102,241,.2);color:#818cf8}
-
-/* Equalizer & Donut */
-.g-cores{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;margin:8px 0 6px}
-.g-core{display:flex;flex-direction:column;align-items:center;gap:3px}
-.g-core-track{width:100%;height:34px;border-radius:99px;background:var(--gp-track);display:flex;align-items:flex-end;overflow:hidden}
-.g-core-fill{width:100%;border-radius:99px;background:#3898ff;transition:height .35s ease}
-.g-core span{font-size:8.5px;color:var(--gp-muted)}
-.g-kv{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;padding:2px 0}
-.g-kv span:first-child{color:var(--gp-sub)}
-.g-kv span:last-child{font-weight:600}
-.g-ring-wrap{display:flex;align-items:center;gap:10px;margin-top:6px}
-.g-ring{width:54px;height:54px;flex:none}
-.g-proc{display:flex;flex-direction:column;gap:7px;margin-top:6px}
-.g-proc-row{display:flex;flex-direction:column;gap:3px}
-.g-proc-top{display:flex;justify-content:space-between;font-size:11.5px}
-.g-proc-top span:last-child{font-weight:620}
-.g-slider{width:100%;accent-color:var(--gp-active);cursor:pointer}
-.g-cal{display:grid;grid-template-columns:24px repeat(7,1fr);gap:2px;margin-top:8px;text-align:center;font-size:11px}
-.g-cal-hd{font-size:9.5px;color:var(--gp-muted);padding-bottom:3px}
-.g-cal-wk{font-size:8.5px;color:var(--gp-muted);display:grid;place-items:center}
-.g-cal-day{height:22px;border-radius:7px;display:grid;place-items:center;color:var(--gp-ink);transition:background .14s}
-.g-cal-day.is-dim{opacity:.36}
-.g-cal-day.is-today{background:var(--gp-active);color:#fff;font-weight:650}
-.g-toggle{
-  width:32px;height:18px;border-radius:99px;background:var(--gp-track);position:relative;transition:background .18s;
-}
-.g-toggle::after{
-  content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .18s;
-}
-.g-toggle.is-on{background:#22c55e}
-.g-toggle.is-on::after{transform:translateX(14px)}
-
-/* Panel Footer */
-.g-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:8px;padding-top:2px}
-.g-status{
-  display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:99px;
-  background:var(--gp-pill);font-size:10px;color:var(--gp-sub);
-}
-.g-live-dot{width:5.5px;height:5.5px;border-radius:50%;background:#22c55e;animation:gpPulse 2s ease-in-out infinite}
-.g-live-dot.is-paused{background:#f59e0b;animation:none}
-@keyframes gpPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.85)}}
-.g-foot-right{display:flex;align-items:center;gap:5px}
-.g-foot-pill{
-  padding:4px 9px;border-radius:99px;background:var(--gp-pill);font-size:10px;font-weight:600;color:var(--gp-sub);
-}
-.g-foot-pill:hover{color:var(--gp-ink)}
-.g-foot-icon{
-  width:24px;height:24px;border-radius:50%;background:var(--gp-pill);display:grid;place-items:center;color:var(--gp-sub);
-}
-.g-foot-icon:hover{color:var(--gp-ink)}
-.g-foot-icon svg{width:11px;height:11px}
-
-/* Quick Pillar Strip */
-.pillar-strip{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
-  padding-bottom:clamp(44px,6vw,72px);
-}
-.pillar{padding:18px;border-radius:20px;background:var(--card);border:1px solid var(--card-border);text-align:left}
-.pillar-kicker{font-size:11.5px;font-weight:620;color:var(--accent);margin-bottom:5px}
-.pillar h3{font-size:16px;font-weight:660;letter-spacing:-.02em;margin-bottom:5px}
-.pillar p{font-size:13.5px;line-height:1.58;color:var(--dim)}
-
-/* Apple-style Scroll-Driven Horizontal Feature Reel */
-.reel-section{
+/* Section 1: Apple "Highlights" Scroll-Driven Horizontal Gallery */
+.highlights-reel{
+  background:var(--surface);
   border-top:1px solid var(--line);
   position:relative;
 }
 .reel-track{
   position:relative;
-  height:360vh;
+  height:380vh;
 }
 .reel-sticky{
   position:sticky;
-  top:62px;
-  height:calc(100vh - 62px);
-  min-height:580px;
-  max-height:860px;
+  top:52px;
+  height:calc(100vh - 52px);
+  min-height:600px;
+  max-height:900px;
   display:flex;
   flex-direction:column;
   justify-content:center;
   overflow:hidden;
-  padding:clamp(20px,3vh,36px) 0;
+  padding:clamp(24px,3.5vh,44px) 0;
 }
-.reel-head{
+.reel-top{
   display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
-  margin-bottom:clamp(18px,2.8vh,30px);
+  margin-bottom:clamp(20px,3vh,34px);
 }
-.reel-head h2{
-  font-size:clamp(26px,3.2vw,40px);font-weight:690;letter-spacing:-.042em;line-height:1.12;
+.reel-top h2{
+  font-size:clamp(28px,3.8vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.08;
 }
-.reel-head p{font-size:14.5px;color:var(--dim);margin-top:6px}
-.reel-arrows{display:flex;align-items:center;gap:8px;flex:none}
-.reel-arrow{
-  width:38px;height:38px;border-radius:50%;background:var(--pill-bg);border:1px solid var(--line);
-  display:grid;place-items:center;color:var(--ink);transition:background .16s,opacity .16s,transform .14s;
-}
-.reel-arrow:hover:not(:disabled){background:var(--pill-hover)}
-.reel-arrow:active:not(:disabled){transform:scale(.94)}
-.reel-arrow:disabled{opacity:.35;cursor:default}
-.reel-arrow svg{width:16px;height:16px}
-
+.reel-top p{font-size:15px;color:var(--dim);margin-top:6px}
 .reel-window{overflow:visible;width:100%}
 .reel-rail{
   display:flex;
@@ -463,66 +238,161 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;he
   will-change:transform;
 }
 .reel-card{
-  flex:0 0 min(860px,84vw);
+  flex:0 0 min(920px,84vw);
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,350px);
+  grid-template-columns:minmax(0,1fr) minmax(0,340px);
   align-items:center;
-  gap:clamp(24px,4vw,52px);
-  padding:clamp(24px,3.4vw,42px);
-  border-radius:30px;
-  background:var(--stage);
-  border:1px solid var(--stage-line);
-  transition:opacity .3s ease,transform .3s ease;
+  gap:clamp(24px,4vw,56px);
+  padding:clamp(28px,3.8vw,48px);
+  border-radius:28px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  transition:opacity .35s ease,transform .35s ease;
 }
-.reel-card:not(.is-current){opacity:.55;transform:scale(.975)}
-.reel-tag{
-  display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:620;color:var(--accent);
-  padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,transparent);margin-bottom:14px;
+.reel-card:not(.is-current){opacity:.48;transform:scale(.972)}
+.reel-kicker{
+  font-size:13px;font-weight:620;color:var(--accent);letter-spacing:-.01em;margin-bottom:10px;
 }
 .reel-card h3{
-  font-size:clamp(22px,2.5vw,32px);font-weight:680;letter-spacing:-.038em;line-height:1.18;text-wrap:balance;
+  font-size:clamp(24px,2.8vw,36px);font-weight:680;letter-spacing:-.035em;line-height:1.15;text-wrap:balance;
 }
 .reel-card p{
-  margin-top:12px;font-size:15px;line-height:1.7;color:var(--dim);text-wrap:pretty;
-}
-.points{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.points li{
-  font-size:12.5px;font-weight:520;color:var(--dim);padding:5px 11px;border-radius:999px;
-  background:var(--card);border:1px solid var(--card-border);
+  margin-top:14px;font-size:15.5px;line-height:1.68;color:var(--dim);text-wrap:pretty;max-width:440px;
 }
 .reel-shot-wrap{display:flex;justify-content:center}
 .reel-shot{
-  display:block;width:min(300px,100%);height:auto;border-radius:20px;box-shadow:var(--shadow-shot);
+  display:block;width:min(310px,100%);height:auto;border-radius:20px;box-shadow:var(--shadow-shot);
 }
-.reel-dots{
-  display:flex;align-items:center;justify-content:center;gap:8px;margin-top:clamp(18px,2.6vh,28px);
+
+/* Apple Floating Frosted Pill Controller */
+.reel-controls{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  margin-top:clamp(20px,3vh,32px);
+}
+.reel-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  height:44px;padding:0 18px;border-radius:999px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  backdrop-filter:blur(20px) saturate(160%);
 }
 .reel-dot{
-  height:8px;width:8px;border-radius:999px;background:var(--line);
-  transition:width .26s cubic-bezier(.22,1,.36,1),background .2s;
+  position:relative;height:8px;width:8px;border-radius:999px;
+  background:color-mix(in srgb,var(--ink) 28%,transparent);
+  overflow:hidden;transition:width .32s cubic-bezier(.22,1,.36,1),background .2s;
 }
-.reel-dot.is-active{width:28px;background:var(--ink)}
+.reel-dot.is-active{
+  width:40px;
+  background:color-mix(in srgb,var(--ink) 22%,transparent);
+}
+.reel-dot-fill{
+  position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:var(--ink);
+}
+.reel-dot.is-active .reel-dot-fill{width:100%}
+.reel-round{
+  width:44px;height:44px;border-radius:50%;
+  display:grid;place-items:center;color:var(--ink);
+  background:var(--glass);border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
+  transition:background .16s,transform .14s,opacity .16s;
+}
+.reel-round:hover:not(:disabled){background:var(--pill-hover)}
+.reel-round:active:not(:disabled){transform:scale(.94)}
+.reel-round:disabled{opacity:.35;cursor:default}
+.reel-round svg{width:16px;height:16px}
 
-/* Highlights strip */
-.highlights{
-  border-top:1px solid var(--line);padding:clamp(44px,5.5vw,72px) 0;
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,44px);
+/* Section 2: Apple "Closer Look" Expandable + Pill Explorer */
+.closer{
+  padding:clamp(72px,9vw,128px) 0;
+  border-top:1px solid var(--line);
 }
-.hl svg{width:22px;height:22px;color:var(--accent);margin-bottom:12px}
-.hl h3{font-size:17px;font-weight:650;letter-spacing:-.025em;margin-bottom:6px}
-.hl p{font-size:14.5px;line-height:1.68;color:var(--dim)}
+.closer-stage{
+  display:grid;
+  grid-template-columns:minmax(0,360px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(28px,5vw,68px);
+  padding:clamp(28px,4vw,52px);
+  border-radius:32px;
+  background:var(--card-bg);
+  border:1px solid var(--line);
+}
+.closer-list{display:flex;flex-direction:column;gap:10px}
+.closer-item{
+  border-radius:20px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  -webkit-backdrop-filter:blur(18px);
+  backdrop-filter:blur(18px);
+  overflow:hidden;
+  transition:background .2s,border-color .2s;
+}
+.closer-item.is-open{
+  background:var(--paper);
+  border-color:color-mix(in srgb,var(--ink) 18%,transparent);
+}
+.closer-trigger{
+  width:100%;display:flex;align-items:center;gap:12px;
+  padding:14px 18px;text-align:left;font-size:15px;font-weight:600;letter-spacing:-.01em;
+}
+.closer-plus{
+  width:24px;height:24px;border-radius:50%;flex:none;
+  border:1.5px solid color-mix(in srgb,var(--ink) 32%,transparent);
+  display:grid;place-items:center;font-size:15px;line-height:1;
+  transition:transform .24s ease,background .2s,color .2s,border-color .2s;
+}
+.closer-item.is-open .closer-plus{
+  transform:rotate(45deg);
+  background:var(--ink);color:var(--paper);border-color:var(--ink);
+}
+.closer-body{
+  display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s cubic-bezier(.22,1,.36,1);
+}
+.closer-item.is-open .closer-body{grid-template-rows:1fr}
+.closer-body>div{overflow:hidden}
+.closer-body p{
+  padding:0 18px 16px 54px;font-size:14px;line-height:1.65;color:var(--dim);
+}
+.closer-preview{
+  position:relative;display:flex;justify-content:center;align-items:center;min-height:460px;
+}
+.closer-shot{
+  display:block;width:min(360px,100%);height:auto;border-radius:22px;box-shadow:var(--shadow-hero);
+  transition:opacity .26s ease,transform .32s cubic-bezier(.22,1,.36,1);
+}
+.closer-shot.is-swapping{opacity:0;transform:scale(.97)}
+
+/* Section 3: Apple Big-Number Metrics Band */
+.stats-band{
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  padding:clamp(64px,8vw,108px) 0;
+}
+.stats-grid{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px);
+}
+.stat{
+  padding-top:18px;border-top:1px solid var(--line);
+}
+.stat-num{
+  font-size:clamp(34px,4.2vw,54px);font-weight:700;letter-spacing:-.04em;line-height:1.05;
+  background:linear-gradient(135deg,var(--ink) 40%,var(--dim));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat-label{font-size:15px;font-weight:600;margin-top:8px}
+.stat-desc{font-size:13.5px;color:var(--dim);margin-top:4px;line-height:1.55}
 
 /* FAQ */
 .faq{
-  border-top:1px solid var(--line);padding:clamp(44px,6vw,76px) 0 clamp(44px,5.5vw,68px);
+  border-top:1px solid var(--line);padding:clamp(56px,7vw,92px) 0;
   max-width:780px;margin-inline:auto;
 }
-.faq h2{font-size:clamp(24px,2.8vw,32px);font-weight:680;letter-spacing:-.04em;margin-bottom:20px}
+.faq h2{font-size:clamp(26px,3.2vw,38px);font-weight:700;letter-spacing:-.038em;margin-bottom:24px}
 .answers{border-bottom:1px solid var(--line)}
 .answers details{border-top:1px solid var(--line)}
 .answers summary{
   list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:18px 0;font-size:clamp(15px,1.3vw,16.5px);font-weight:560;cursor:pointer;
+  padding:20px 0;font-size:clamp(15.5px,1.4vw,17px);font-weight:560;cursor:pointer;
 }
 .answers summary::-webkit-details-marker{display:none}
 .answers summary::after{
@@ -531,64 +401,62 @@ header{display:flex;align-items:center;justify-content:space-between;gap:16px;he
   color:var(--dim);transition:transform .2s ease;
 }
 .answers details[open] summary::after{transform:rotate(45deg)}
-.answers p{color:var(--dim);font-size:14.5px;line-height:1.75;padding-bottom:18px;max-width:64ch}
+.answers p{color:var(--dim);font-size:14.5px;line-height:1.75;padding-bottom:20px;max-width:64ch}
 
 /* Footer */
 footer{
-  border-top:1px solid var(--line);padding:24px 0 40px;display:flex;align-items:center;
+  border-top:1px solid var(--line);padding:26px 0 42px;display:flex;align-items:center;
   justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);
 }
 .foot-links{display:flex;align-items:center;gap:20px}
 .foot-links a{transition:color .16s}
 .foot-links a:hover{color:var(--ink)}
 
-/* Responsive: Mobile & Reduced Motion fallback to clean horizontal scroll-snap */
+/* Scroll Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.reveal.is-in{opacity:1;transform:none}
+
+/* Responsive */
 @media(max-width:960px){
-  .pillar-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .closer-stage{grid-template-columns:1fr;gap:28px}
+  .closer-preview{min-height:0;order:-1}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:860px),(prefers-reduced-motion:reduce){
   .reel-track{height:auto!important}
-  .reel-sticky{position:relative;top:0;height:auto;min-height:0;max-height:none;padding:44px 0}
+  .reel-sticky{position:relative;top:0;height:auto;min-height:0;max-height:none;padding:56px 0}
   .reel-window{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
   .reel-window::-webkit-scrollbar{display:none}
   .reel-rail{transform:none!important;gap:16px}
-  .reel-card{flex:0 0 88vw;grid-template-columns:1fr;scroll-snap-align:center;opacity:1!important;transform:none!important;gap:22px}
-  .reel-shot{width:min(310px,100%)}
-  .highlights{grid-template-columns:1fr;gap:28px}
+  .reel-card{flex:0 0 88vw;grid-template-columns:1fr;scroll-snap-align:center;opacity:1!important;transform:none!important;gap:24px}
+  .reel-shot{width:min(300px,100%)}
 }
 @media(max-width:640px){
-  header{height:58px}
-  .brand{font-size:18px;gap:8px}
-  .brand img{width:28px;height:28px}
-  .nav{gap:14px}
+  .nav{gap:12px}
   .nav .hide-sm{display:none}
-  .pillar-strip{grid-template-columns:1fr}
-  .hero-stage{border-radius:22px}
-  .menubar{padding:0 10px;height:34px;font-size:11px}
-  .mb-left .mb-menu,.mb-sys{display:none}
-}
-@media(max-width:380px){
-  .mb-net,.mb-div-net{display:none}
-  .cta{padding:12px 22px;font-size:14.5px}
+  .stats-grid{grid-template-columns:1fr}
+  .closer-stage{padding:20px;border-radius:24px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
-<div class="topbar">
+<div class="localnav">
   <header class="shell">
     <a class="brand" href="/">
-      <img src="/media/gauge.png?v=022r4" alt="" width="30" height="30">
+      <img src="/media/gauge.png?v=022r5" alt="" width="26" height="26">
       <span>Gauge</span>
     </a>
     <nav class="nav" aria-label="导航">
-      <a class="hide-sm" href="#demo" data-t="navDemo">在线体验</a>
-      <a class="hide-sm" href="#features" data-t="navFeatures">功能介绍</a>
+      <a class="hide-sm" href="#highlights" data-t="navHighlights">亮点</a>
+      <a class="hide-sm" href="#closer" data-t="navCloser">深入了解</a>
       <a class="hide-sm" href="#faq" data-t="navFaq">常见问题</a>
-      <a href="https://github.com/Elio-mi/gauge/releases" data-t="navReleases">版本记录</a>
+      <a class="hide-sm" href="https://github.com/Elio-mi/gauge/releases" data-t="navReleases">版本记录</a>
+      <a class="nav-cta" href="#macPlatform" data-t="navDownload">下载</a>
       <div class="locale">
         <button id="lang" type="button" aria-haspopup="menu" aria-controls="languages" aria-expanded="false">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>
@@ -606,163 +474,33 @@ footer{
 </div>
 
 <main>
-  <section class="hero shell">
-    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Gauge for Mac</span></div>
-    <h1><span data-t="heroTitle1">一眼看懂</span><br><span data-t="heroTitle2">Mac 的状态。</span></h1>
-    <p class="lead" data-t="heroLead">轻巧的 Mac 菜单栏系统监控。直接在下方交互 Demo 中体验各项功能，再决定是否下载。</p>
-    <div class="actions">
-      <a class="cta" id="macPlatform" href="https://github.com/Elio-mi/gauge/releases/download/v0.2.2/Gauge-v0.2.2.dmg">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-        <span data-t="download">免费下载 Mac 版</span>
-      </a>
-      <a class="ghost" href="https://github.com/Elio-mi/gauge/releases" data-t="allReleases">查看版本记录</a>
-    </div>
-    <p class="meta">macOS 26+ &nbsp;·&nbsp; Apple silicon &nbsp;·&nbsp; <span data-t="signNote">本地签名，未经 Apple 公证</span></p>
-
-    <!-- Live Interactive Gauge Demo -->
-    <div class="hero-stage" id="demo">
-      <div class="menubar">
-        <div class="mb-left">
-          <svg class="apple" aria-hidden="true" viewBox="0 0 16 19"><path d="M13.2 10.1c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.6-1.3-.1-2.5.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1.1 8.6.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7 1.3 0 1.7.7 2.8.7 1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.4 1.2-2.5-.1 0-2.5-1-2.5-3.5ZM11.1 3.9c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2Z"/></svg>
-          <strong>Finder</strong>
-          <span class="mb-menu">File</span>
-          <span class="mb-menu">Edit</span>
-          <span class="mb-menu">View</span>
-        </div>
-        <div class="mb-right">
-          <div class="mb-strip" id="mbStrip">
-            <button type="button" class="mb-btn" data-jump="trends" data-metric="cpu" title="CPU">
-              <span class="mb-mod mb-sig">
-                <span class="mb-mod-top"><span class="mb-lbl">CPU</span><span class="mb-val" id="mbCpuVal">14%</span></span>
-                <span class="mb-track"><span class="mb-fill-u" id="mbCpuU" style="width:10%"></span><span class="mb-fill-s" id="mbCpuS" style="width:4%"></span></span>
-              </span>
-              <span class="mb-min"><span class="mb-min-dot" style="background:#3898ff"></span><span id="mbCpuMin">14%</span></span>
-            </button>
-            <span class="mb-div"></span>
-            <button type="button" class="mb-btn" data-jump="system" title="RAM">
-              <span class="mb-mod mb-sig">
-                <span class="mb-mod-top"><span class="mb-lbl">RAM</span><span class="mb-val" id="mbMemVal">68%</span></span>
-                <span class="mb-track"><span class="mb-fill-m" id="mbMemBar" style="width:68%"></span></span>
-              </span>
-              <span class="mb-min"><span class="mb-min-dot" style="background:#2dd47a"></span><span id="mbMemMin">68%</span></span>
-            </button>
-            <span class="mb-div mb-div-net"></span>
-            <button type="button" class="mb-btn mb-div-net" data-jump="network" title="Network">
-              <span class="mb-net mb-sig">
-                <span class="mb-net-row"><span class="tri-d"></span><span id="mbDownVal">24K</span></span>
-                <span class="mb-net-row"><span class="tri-u"></span><span id="mbUpVal">9K</span></span>
-              </span>
-              <span class="mb-min" style="font-size:9px;line-height:1.05;text-align:right"><span id="mbNetMin">↓ 24K<br>↑ 9K</span></span>
-            </button>
-          </div>
-          <div class="mb-sys">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5.5 5.5 0 0 1 7 0M12 19.5h.01"/></svg>
-            <span id="mbClock">23:56</span>
-          </div>
-        </div>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="shell">
+      <h1><span data-t="heroTitle1">一眼看懂</span><br><span data-t="heroTitle2">Mac 的状态。</span></h1>
+      <p class="lead" data-t="heroLead">轻巧的 Mac 菜单栏系统监控。实时查看 CPU、内存、温度风扇、网络状态与 30 天本机历史。</p>
+      <div class="actions">
+        <a class="cta" id="macPlatform" href="https://github.com/Elio-mi/gauge/releases/download/v0.2.2/Gauge-v0.2.2.dmg">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+          <span data-t="download">免费下载 Mac 版</span>
+        </a>
       </div>
-
-      <div class="hero-stage-body">
-        <div class="g-panel" id="demoPanel" aria-label="Gauge 交互体验 Demo">
-          <div class="g-tabs" id="demoTabs" role="tablist">
-            <div class="g-lens" id="demoLens"></div>
-            <button type="button" class="g-tab is-active" data-tab="trends" role="tab" aria-selected="true">
-              <svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 3 7-8"/></svg><span data-t="tabTrends">趋势</span>
-            </button>
-            <button type="button" class="g-tab" data-tab="system" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span data-t="tabSystem">系统</span>
-            </button>
-            <button type="button" class="g-tab" data-tab="power" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg><span data-t="tabPower">电源</span>
-            </button>
-            <button type="button" class="g-tab" data-tab="sensors" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg><span data-t="tabSensors">传感</span>
-            </button>
-            <button type="button" class="g-tab" data-tab="processes" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><span data-t="tabProcesses">进程</span>
-            </button>
-            <button type="button" class="g-tab" data-tab="network" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg><span data-t="tabNetwork">网络</span>
-            </button>
-            <button type="button" class="g-tab" data-tab="clocks" role="tab" aria-selected="false">
-              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="tabClocks">时钟</span>
-            </button>
-          </div>
-
-          <div class="g-viewport" id="demoBody"></div>
-
-          <div class="g-foot">
-            <div class="g-status">
-              <span class="g-live-dot" id="demoDot"></span>
-              <span id="demoStatusText" data-t="demoLive">交互模拟 · 2s</span>
-            </div>
-            <div class="g-foot-right">
-              <button type="button" class="g-foot-pill" id="demoGroupBtn" data-t="btnHardware">硬件</button>
-              <button type="button" class="g-foot-icon" id="demoPauseBtn" aria-label="暂停/继续" title="暂停 / 继续">
-                <svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
-              </button>
-              <button type="button" class="g-foot-icon" id="demoThemeBtn" aria-label="切换深浅色" title="切换深浅色">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="demo-controls">
-          <div class="mini-switch" role="group" aria-label="状态栏样式">
-            <button type="button" id="barSig" aria-pressed="true" data-t="barSignature">招牌状态栏</button>
-            <button type="button" id="barMin" aria-pressed="false" data-t="barMinimal">极简状态栏</button>
-          </div>
-          <div class="mini-switch" role="group" aria-label="状态栏色彩">
-            <button type="button" id="barColor" aria-pressed="true" data-t="barColor">多彩</button>
-            <button type="button" id="barMono" aria-pressed="false" data-t="barMono">单色</button>
-          </div>
-        </div>
-        <div class="demo-hint" data-t="demoHint">可直接在上方点击或拖动顶栏切页、点选指标、切换 °C/°F 与滑动换算时区</div>
+      <div class="hero-visual">
+        <img class="hero-shot hero-shot-dark" id="heroShotDark" src="/media/Gauge-dark.png?v=022r5" alt="Gauge 实时系统监控面板" width="772" height="1032" fetchpriority="high">
+        <img class="hero-shot hero-shot-light" id="heroShotLight" src="/media/Gauge-light.png?v=022r5" alt="Gauge 实时系统监控面板" width="772" height="1032" fetchpriority="high">
       </div>
     </div>
   </section>
 
-  <section class="pillar-strip shell" aria-label="核心特性">
-    <div class="pillar">
-      <div class="pillar-kicker" data-t="p1Kicker">菜单栏</div>
-      <h3 data-t="p1Title">7 项模块自由组合</h3>
-      <p data-t="p1Desc">CPU、内存、网速、磁盘、温度、电池与时钟按需开关排序，支持招牌与极简两种样式。</p>
-    </div>
-    <div class="pillar">
-      <div class="pillar-kicker" data-t="p2Kicker">系统与硬件</div>
-      <h3 data-t="p2Title">性能与能耗一目了然</h3>
-      <p data-t="p2Desc">覆盖逐核负载、内存压力、GPU 显存、磁盘读写、电池健康与蓝牙外设电量。</p>
-    </div>
-    <div class="pillar">
-      <div class="pillar-kicker" data-t="p3Kicker">传感与网络</div>
-      <h3 data-t="p3Title">温度、风扇与 Wi-Fi</h3>
-      <p data-t="p3Desc">只读监测各区温度、风扇转速、整机功耗，以及 Wi-Fi 信号强度、信道与延迟。</p>
-    </div>
-    <div class="pillar">
-      <div class="pillar-kicker" data-t="p4Kicker">隐私与性能</div>
-      <h3 data-t="p4Title">纯本机零上传</h3>
-      <p data-t="p4Desc">原生 Swift 编写，关闭面板自动暂停绘图；30 天历史存本机 SQLite 并支持导出 CSV。</p>
-    </div>
-  </section>
-
-  <!-- Apple-style Scroll-Driven Horizontal Feature Showcase -->
-  <section class="reel-section" id="features" aria-label="功能介绍">
+  <!-- Apple-style "Get the Highlights" Scroll-Driven Horizontal Gallery -->
+  <section class="highlights-reel" id="highlights" aria-label="亮点一览">
     <div class="reel-track" id="reelTrack">
       <div class="reel-sticky">
         <div class="shell">
-          <div class="reel-head">
+          <div class="reel-top">
             <div>
-              <h2 data-t="reelTitle">每一项指标，各就各位。</h2>
-              <p data-t="reelSub">向下滚动，逐一浏览 Gauge 的各个功能模块</p>
-            </div>
-            <div class="reel-arrows">
-              <button type="button" class="reel-arrow" id="reelPrev" aria-label="上一项">
-                <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <button type="button" class="reel-arrow" id="reelNext" aria-label="下一项">
-                <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
-              </button>
+              <h2 data-t="reelTitle">亮点一览。</h2>
+              <p data-t="reelSub">向下滚动，横向浏览 Gauge 的每一项核心能力</p>
             </div>
           </div>
 
@@ -770,110 +508,171 @@ footer{
             <div class="reel-rail" id="reelRail">
               <article class="reel-card is-current">
                 <div>
-                  <span class="reel-tag" data-t="s1Tag">系统与内存</span>
-                  <h3 data-t="s1Title">逐核负载与内存压力，清晰呈现</h3>
-                  <p data-t="s1Desc">实时展开每颗性能核与能效核的占用情况，并排查看平均负载与已开机时长。下方直接呈现内存分布、内存压力、交换空间及 GPU 占用与显存状态。</p>
-                  <ul class="points">
-                    <li data-t="s1P1">P/E 核逐核负载</li>
-                    <li data-t="s1P2">内存压力与压缩</li>
-                    <li data-t="s1P3">GPU 显存与温控</li>
-                  </ul>
+                  <div class="reel-kicker" data-t="s0Tag">实时趋势</div>
+                  <h3 data-t="s0Title">八项核心指标，实时曲线与 30 天回看。</h3>
+                  <p data-t="s0Desc">同屏追踪 CPU、内存、下载、上传以及 GPU、电池与磁盘读写，一键切换实时、1 小时、24 小时、7 天与 30 天，随时导出 CSV。</p>
                 </div>
                 <div class="reel-shot-wrap">
-                  <img class="reel-shot" src="/media/Gauge-system.png?v=022r4" alt="Gauge 系统与内存详情" width="772" height="1040" loading="lazy">
+                  <img class="reel-shot" src="/media/Gauge-dark.png?v=022r5" alt="Gauge 实时趋势面板" width="772" height="1032" loading="lazy">
                 </div>
               </article>
 
               <article class="reel-card">
                 <div>
-                  <span class="reel-tag" data-t="s2Tag">传感、风扇与功耗</span>
-                  <h3 data-t="s2Title">芯片温度、风扇转速与整机功耗</h3>
-                  <p data-t="s2Desc">通过只读 AppleSMC 与系统 HID 服务实时读取 CPU 热点、GPU 集群、NAND 闪存与电池温度，同步查看双风扇转速与整机功耗（W），一键切换 °C / °F。</p>
-                  <ul class="points">
-                    <li data-t="s2P1">多路温区监测</li>
-                    <li data-t="s2P2">只读风扇 RPM</li>
-                    <li data-t="s2P3">整机功耗与 DC 输入</li>
-                  </ul>
+                  <div class="reel-kicker" data-t="s1Tag">系统与内存</div>
+                  <h3 data-t="s1Title">逐核负载与内存压力，清晰呈现。</h3>
+                  <p data-t="s1Desc">展开每颗性能核与能效核的实时占用，并排查看平均负载、开机时长、内存分布、交换空间与 GPU 显存状态。</p>
                 </div>
                 <div class="reel-shot-wrap">
-                  <img class="reel-shot" src="/media/Gauge-sensors.png?v=022r4" alt="Gauge 实时温度传感器、风扇与功耗" width="772" height="924" loading="lazy">
+                  <img class="reel-shot" src="/media/Gauge-system.png?v=022r5" alt="Gauge 系统与内存详情" width="772" height="1040" loading="lazy">
                 </div>
               </article>
 
               <article class="reel-card">
                 <div>
-                  <span class="reel-tag" data-t="s3Tag">网络与无线</span>
-                  <h3 data-t="s3Title">实时网速、Wi-Fi 信号与延迟探测</h3>
-                  <p data-t="s3Desc">实时呈现上传下载速率与会话累计流量，自动识别 Wi-Fi 代际、信号强度、协商速率、信噪比、频段与 VPN 状态；支持按需延迟探测、公网 IP 查询与按进程网速排行。</p>
-                  <ul class="points">
-                    <li data-t="s3P1">Wi-Fi 信号与信噪比</li>
-                    <li data-t="s3P2">VPN 与延迟探测</li>
-                    <li data-t="s3P3">IP 隐私默认隐藏</li>
-                  </ul>
+                  <div class="reel-kicker" data-t="s2Tag">传感、风扇与功耗</div>
+                  <h3 data-t="s2Title">芯片温度、风扇转速与整机功耗。</h3>
+                  <p data-t="s2Desc">通过只读 AppleSMC 与系统 HID 服务实时读取 CPU、GPU、闪存与电池温度，同步查看双风扇 RPM 与整机功耗（W），支持 °C / °F 切换。</p>
                 </div>
                 <div class="reel-shot-wrap">
-                  <img class="reel-shot" src="/media/Gauge-links.png?v=022r4" alt="Gauge 网络射频、延迟与分网卡流量" width="772" height="1032" loading="lazy">
+                  <img class="reel-shot" src="/media/Gauge-sensors.png?v=022r5" alt="Gauge 温度传感器、风扇与功耗" width="772" height="924" loading="lazy">
                 </div>
               </article>
 
               <article class="reel-card">
                 <div>
-                  <span class="reel-tag" data-t="s4Tag">世界时钟与日历</span>
-                  <h3 data-t="s4Title">跨时区换算、月相日出与月历</h3>
-                  <p data-t="s4Desc">拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，同时查看月相与日出日落时间。内置带周数的月历，支持快速回到今天及按需连接系统近期日程。</p>
-                  <ul class="points">
-                    <li data-t="s4P1">多城市时差换算</li>
-                    <li data-t="s4P2">月相与日出日落</li>
-                    <li data-t="s4P3">带周数月历与日程</li>
-                  </ul>
+                  <div class="reel-kicker" data-t="s3Tag">网络与无线</div>
+                  <h3 data-t="s3Title">实时网速、Wi-Fi 信号与延迟探测。</h3>
+                  <p data-t="s3Desc">实时呈现上传下载速率与会话累计流量，识别 Wi-Fi 代际、信号强度、信噪比、频段与 VPN 状态，支持按需延迟探测与按进程网速排行。</p>
                 </div>
                 <div class="reel-shot-wrap">
-                  <img class="reel-shot" src="/media/Gauge-clocks.png?v=022r4" alt="Gauge 世界时钟、天文信息与月历" width="772" height="976" loading="lazy">
+                  <img class="reel-shot" src="/media/Gauge-links.png?v=022r5" alt="Gauge 网络与无线射频" width="772" height="1032" loading="lazy">
                 </div>
               </article>
 
               <article class="reel-card">
                 <div>
-                  <span class="reel-tag" data-t="s5Tag">状态栏与提醒</span>
-                  <h3 data-t="s5Title">自定义状态栏排布与持续异常提醒</h3>
-                  <p data-t="s5Desc">随时预览并调整顶部状态栏，自由切换招牌 / 极简样式、紧凑一体条 / 独立图标，点选开关并调整 7 项模块顺序。支持五类独立阈值提醒，持续超限才通知。</p>
-                  <ul class="points">
-                    <li data-t="s5P1">7 模块开关与排序</li>
-                    <li data-t="s5P2">1 / 2 / 4 秒采样间隔</li>
-                    <li data-t="s5P3">五类独立持续提醒</li>
-                  </ul>
+                  <div class="reel-kicker" data-t="s4Tag">世界时钟与日历</div>
+                  <h3 data-t="s4Title">滑块换算全球时区，内置月相与月历。</h3>
+                  <p data-t="s4Desc">拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，同屏查看月相、日出日落、带周数月历与按需连接的系统日程。</p>
                 </div>
                 <div class="reel-shot-wrap">
-                  <img class="reel-shot" src="/media/Gauge-preferences.png?v=022r4" alt="Gauge 偏好设置、状态栏预览与提醒规则" width="772" height="1040" loading="lazy">
+                  <img class="reel-shot" src="/media/Gauge-clocks.png?v=022r5" alt="Gauge 世界时钟与月历" width="772" height="976" loading="lazy">
+                </div>
+              </article>
+
+              <article class="reel-card">
+                <div>
+                  <div class="reel-kicker" data-t="s5Tag">状态栏与提醒</div>
+                  <h3 data-t="s5Title">状态栏自由排布，持续异常才提醒。</h3>
+                  <p data-t="s5Desc">实时预览并调整顶部状态栏，自由开关排序 7 项模块，支持招牌 / 极简样式、紧凑一体条 / 独立图标，以及五类独立持续阈值提醒。</p>
+                </div>
+                <div class="reel-shot-wrap">
+                  <img class="reel-shot" src="/media/Gauge-preferences.png?v=022r5" alt="Gauge 偏好设置与状态栏定制" width="772" height="1040" loading="lazy">
                 </div>
               </article>
             </div>
           </div>
 
-          <div class="reel-dots" id="reelDots" role="tablist" aria-label="功能切换"></div>
+          <div class="reel-controls">
+            <button type="button" class="reel-round" id="reelPrev" aria-label="上一项">
+              <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+            </button>
+            <div class="reel-pill" id="reelDots" role="tablist" aria-label="亮点切换"></div>
+            <button type="button" class="reel-round" id="reelNext" aria-label="下一项">
+              <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="highlights shell" aria-label="更多特性">
-    <article class="hl">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h12M4 18h8"/></svg>
-      <h3 data-t="h1Title">按需进程排行</h3>
-      <p data-t="h1Desc">Mac 突然卡顿时，切到「进程」页即可按 CPU、内存、磁盘读写或实时网速定位占用前十的应用；只在打开该页时扫描，平时零后台负担。</p>
-    </article>
-    <article class="hl">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-2v6l4 2"/></svg>
-      <h3 data-t="h2Title">30 天本机历史与 CSV 导出</h3>
-      <p data-t="h2Desc">CPU、内存、GPU、电池、上传、下载、磁盘读写共八项指标按分钟汇总保存在本机 SQLite，随时回看 1 时 / 24 时 / 7 天 / 30 天均值与峰值，一键导出 CSV。</p>
-    </article>
-    <article class="hl">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="6" width="16" height="12" rx="3"/><path d="M21 10v4M7 10h6"/></svg>
-      <h3 data-t="h3Title">电源健康与蓝牙外设电量</h3>
-      <p data-t="h3Desc">在「电源」页查看电池充放电功率、适配器瓦数、循环次数、设计容量对比与电池健康度，同时支持读取上报电量的蓝牙外设。</p>
-    </article>
+  <!-- Apple-style "Take a Closer Look" Expandable Feature Explorer -->
+  <section class="closer shell" id="closer" aria-label="深入了解">
+    <div class="section-head reveal">
+      <h2 data-t="closerTitle">深入了解。</h2>
+      <p data-t="closerSub">点开任意一项，查看对应模块的真实界面与细节</p>
+    </div>
+
+    <div class="closer-stage reveal">
+      <div class="closer-list" id="closerList">
+        <div class="closer-item is-open" data-img="/media/Gauge-system.png?v=022r5">
+          <button type="button" class="closer-trigger" aria-expanded="true">
+            <span class="closer-plus" aria-hidden="true">+</span>
+            <span data-t="c1Title">CPU 与内存明细</span>
+          </button>
+          <div class="closer-body"><div><p data-t="c1Desc">按核心区分 P/E 核负载，实时跟踪应用、联动、压缩、缓存与页面换入换出，并直达主要占用进程。</p></div></div>
+        </div>
+
+        <div class="closer-item" data-img="/media/Gauge-sensors.png?v=022r5">
+          <button type="button" class="closer-trigger" aria-expanded="false">
+            <span class="closer-plus" aria-hidden="true">+</span>
+            <span data-t="c2Title">温度、风扇与整机功耗</span>
+          </button>
+          <div class="closer-body"><div><p data-t="c2Desc">只读监测 CPU 热点、GPU、NAND 闪存与电池温度，查看风扇转速、整机功耗与 DC 输入电压，不改动任何系统权限。</p></div></div>
+        </div>
+
+        <div class="closer-item" data-img="/media/Gauge-links.png?v=022r5">
+          <button type="button" class="closer-trigger" aria-expanded="false">
+            <span class="closer-plus" aria-hidden="true">+</span>
+            <span data-t="c3Title">Wi-Fi 射频与网络状态</span>
+          </button>
+          <div class="closer-body"><div><p data-t="c3Desc">查看 Wi-Fi 信号强度、协商速率、信噪比、频段信道与 VPN 状态，按需开启延迟探测与公网/本机 IP。</p></div></div>
+        </div>
+
+        <div class="closer-item" data-img="/media/Gauge-clocks.png?v=022r5">
+          <button type="button" class="closer-trigger" aria-expanded="false">
+            <span class="closer-plus" aria-hidden="true">+</span>
+            <span data-t="c4Title">世界时钟与月历</span>
+          </button>
+          <div class="closer-body"><div><p data-t="c4Desc">支持多城市时间对照与滑块换算，显示月相、日出日落时间、带周数月历及系统近期日程。</p></div></div>
+        </div>
+
+        <div class="closer-item" data-img="/media/Gauge-preferences.png?v=022r5">
+          <button type="button" class="closer-trigger" aria-expanded="false">
+            <span class="closer-plus" aria-hidden="true">+</span>
+            <span data-t="c5Title">状态栏模块与提醒规则</span>
+          </button>
+          <div class="closer-body"><div><p data-t="c5Desc">7 项状态栏模块可任意开关与排序，支持招牌/极简、多彩/单色与紧凑一体条/独立图标，并可配置 5 类持续提醒。</p></div></div>
+        </div>
+      </div>
+
+      <div class="closer-preview">
+        <img class="closer-shot" id="closerShot" src="/media/Gauge-system.png?v=022r5" alt="Gauge 功能详情预览" width="772" height="1040" loading="lazy">
+      </div>
+    </div>
   </section>
 
+  <!-- Apple-style Big-Number Spec Strip -->
+  <section class="stats-band" aria-label="核心规格">
+    <div class="shell">
+      <div class="stats-grid reveal">
+        <div class="stat">
+          <div class="stat-num">7</div>
+          <div class="stat-label" data-t="st1Label">状态栏模块</div>
+          <div class="stat-desc" data-t="st1Desc">CPU、内存、网速、磁盘、温度、电池与时钟自由组合。</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-t="st2Num">30 天</div>
+          <div class="stat-label" data-t="st2Label">本机历史留存</div>
+          <div class="stat-desc" data-t="st2Desc">八项核心指标按分钟汇总保存在本机 SQLite，支持 CSV 导出。</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">1s</div>
+          <div class="stat-label" data-t="st3Label">按需轻量采样</div>
+          <div class="stat-desc" data-t="st3Desc">支持 1 / 2 / 4 秒间隔，关闭面板自动停止图表绘制。</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">0</div>
+          <div class="stat-label" data-t="st4Label">云端上传与账号</div>
+          <div class="stat-desc" data-t="st4Desc">纯本机原生 Swift 运行，无需登录，无任何遥测数据。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
   <section class="faq shell" id="faq" aria-labelledby="faqHeading">
     <h2 id="faqHeading" data-t="faqTitle">常见问题</h2>
     <div class="answers" id="answers"></div>
@@ -895,82 +694,56 @@ const copy = {
     pageTitle: "Gauge for Mac · 一眼看懂 Mac 的状态",
     desc: "轻巧的 Mac 菜单栏系统监控工具。实时查看 CPU、内存、GPU、温度风扇、网络状态与世界时钟，回看 30 天本机历史。",
     langLabel: "语言",
-    navDemo: "在线体验",
-    navFeatures: "功能介绍",
+    navHighlights: "亮点",
+    navCloser: "深入了解",
     navFaq: "常见问题",
     navReleases: "版本记录",
+    navDownload: "下载",
     heroTitle1: "一眼看懂",
     heroTitle2: "Mac 的状态。",
-    heroLead: "轻巧的 Mac 菜单栏系统监控。直接在下方交互 Demo 中体验各项功能，再决定是否下载。",
+    heroLead: "轻巧的 Mac 菜单栏系统监控。实时查看 CPU、内存、温度风扇、网络状态与 30 天本机历史。",
     download: "免费下载 Mac 版",
-    allReleases: "查看版本记录",
-    signNote: "本地签名，未经 Apple 公证",
-    barSignature: "招牌状态栏",
-    barMinimal: "极简状态栏",
-    barColor: "多彩",
-    barMono: "单色",
-    demoHint: "可直接在上方点击或拖动顶栏切页、点选指标、切换 °C/°F 与滑动换算时区",
-    demoLive: "交互模拟 · 2s",
-    demoPaused: "已暂停模拟",
-    btnHardware: "硬件",
-    btnCommon: "常用",
-    tabTrends: "趋势",
-    tabSystem: "系统",
-    tabPower: "电源",
-    tabSensors: "传感",
-    tabProcesses: "进程",
-    tabNetwork: "网络",
-    tabClocks: "时钟",
-    p1Kicker: "菜单栏",
-    p1Title: "7 项模块自由组合",
-    p1Desc: "CPU、内存、网速、磁盘、温度、电池与时钟按需开关排序，支持招牌与极简两种样式。",
-    p2Kicker: "系统与硬件",
-    p2Title: "性能与能耗一目了然",
-    p2Desc: "覆盖逐核负载、内存压力、GPU 显存、磁盘读写、电池健康与蓝牙外设电量。",
-    p3Kicker: "传感与网络",
-    p3Title: "温度、风扇与 Wi-Fi",
-    p3Desc: "只读监测各区温度、风扇转速、整机功耗，以及 Wi-Fi 信号强度、信道与延迟。",
-    p4Kicker: "隐私与性能",
-    p4Title: "纯本机零上传",
-    p4Desc: "原生 Swift 编写，关闭面板自动暂停绘图；30 天历史存本机 SQLite 并支持导出 CSV。",
-    reelTitle: "每一项指标，各就各位。",
-    reelSub: "向下滚动，逐一浏览 Gauge 的各个功能模块",
+    reelTitle: "亮点一览。",
+    reelSub: "向下滚动，横向浏览 Gauge 的每一项核心能力",
+    s0Tag: "实时趋势",
+    s0Title: "八项核心指标，实时曲线与 30 天回看。",
+    s0Desc: "同屏追踪 CPU、内存、下载、上传以及 GPU、电池与磁盘读写，一键切换实时、1 小时、24 小时、7 天与 30 天，随时导出 CSV。",
     s1Tag: "系统与内存",
-    s1Title: "逐核负载与内存压力，清晰呈现",
-    s1Desc: "实时展开每颗性能核与能效核的占用情况，并排查看平均负载与已开机时长。下方直接呈现内存分布、内存压力、交换空间及 GPU 占用与显存状态。",
-    s1P1: "P/E 核逐核负载",
-    s1P2: "内存压力与压缩",
-    s1P3: "GPU 显存与温控",
+    s1Title: "逐核负载与内存压力，清晰呈现。",
+    s1Desc: "展开每颗性能核与能效核的实时占用，并排查看平均负载、开机时长、内存分布、交换空间与 GPU 显存状态。",
     s2Tag: "传感、风扇与功耗",
-    s2Title: "芯片温度、风扇转速与整机功耗",
-    s2Desc: "通过只读 AppleSMC 与系统 HID 服务实时读取 CPU 热点、GPU 集群、NAND 闪存与电池温度，同步查看双风扇转速与整机功耗（W），一键切换 °C / °F。",
-    s2P1: "多路温区监测",
-    s2P2: "只读风扇 RPM",
-    s2P3: "整机功耗与 DC 输入",
+    s2Title: "芯片温度、风扇转速与整机功耗。",
+    s2Desc: "通过只读 AppleSMC 与系统 HID 服务实时读取 CPU、GPU、闪存与电池温度，同步查看双风扇 RPM 与整机功耗（W），支持 °C / °F 切换。",
     s3Tag: "网络与无线",
-    s3Title: "实时网速、Wi-Fi 信号与延迟探测",
-    s3Desc: "实时呈现上传下载速率与会话累计流量，自动识别 Wi-Fi 代际、信号强度、协商速率、信噪比、频段与 VPN 状态；支持按需延迟探测、公网 IP 查询与按进程网速排行。",
-    s3P1: "Wi-Fi 信号与信噪比",
-    s3P2: "VPN 与延迟探测",
-    s3P3: "IP 隐私默认隐藏",
+    s3Title: "实时网速、Wi-Fi 信号与延迟探测。",
+    s3Desc: "实时呈现上传下载速率与会话累计流量，识别 Wi-Fi 代际、信号强度、信噪比、频段与 VPN 状态，支持按需延迟探测与按进程网速排行。",
     s4Tag: "世界时钟与日历",
-    s4Title: "跨时区换算、月相日出与月历",
-    s4Desc: "拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，同时查看月相与日出日落时间。内置带周数的月历，支持快速回到今天及按需连接系统近期日程。",
-    s4P1: "多城市时差换算",
-    s4P2: "月相与日出日落",
-    s4P3: "带周数月历与日程",
+    s4Title: "滑块换算全球时区，内置月相与月历。",
+    s4Desc: "拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，同屏查看月相、日出日落、带周数月历与按需连接的系统日程。",
     s5Tag: "状态栏与提醒",
-    s5Title: "自定义状态栏排布与持续异常提醒",
-    s5Desc: "随时预览并调整顶部状态栏，自由切换招牌 / 极简样式、紧凑一体条 / 独立图标，点选开关并调整 7 项模块顺序。支持五类独立阈值提醒，持续超限才通知。",
-    s5P1: "7 模块开关与排序",
-    s5P2: "1 / 2 / 4 秒采样间隔",
-    s5P3: "五类独立持续提醒",
-    h1Title: "按需进程排行",
-    h1Desc: "Mac 突然卡顿时，切到「进程」页即可按 CPU、内存、磁盘读写或实时网速定位占用前十的应用；只在打开该页时扫描，平时零后台负担。",
-    h2Title: "30 天本机历史与 CSV 导出",
-    h2Desc: "CPU、内存、GPU、电池、上传、下载、磁盘读写共八项指标按分钟汇总保存在本机 SQLite，随时回看 1 时 / 24 时 / 7 天 / 30 天均值与峰值，一键导出 CSV。",
-    h3Title: "电源健康与蓝牙外设电量",
-    h3Desc: "在「电源」页查看电池充放电功率、适配器瓦数、循环次数、设计容量对比与电池健康度，同时支持读取上报电量的蓝牙外设。",
+    s5Title: "状态栏自由排布，持续异常才提醒。",
+    s5Desc: "实时预览并调整顶部状态栏，自由开关排序 7 项模块，支持招牌 / 极简样式、紧凑一体条 / 独立图标，以及五类独立持续阈值提醒。",
+    closerTitle: "深入了解。",
+    closerSub: "点开任意一项，查看对应模块的真实界面与细节",
+    c1Title: "CPU 与内存明细",
+    c1Desc: "按核心区分 P/E 核负载，实时跟踪应用、联动、压缩、缓存与页面换入换出，并直达主要占用进程。",
+    c2Title: "温度、风扇与整机功耗",
+    c2Desc: "只读监测 CPU 热点、GPU、NAND 闪存与电池温度，查看风扇转速、整机功耗与 DC 输入电压，不改动任何系统权限。",
+    c3Title: "Wi-Fi 射频与网络状态",
+    c3Desc: "查看 Wi-Fi 信号强度、协商速率、信噪比、频段信道与 VPN 状态，按需开启延迟探测与公网/本机 IP。",
+    c4Title: "世界时钟与月历",
+    c4Desc: "支持多城市时间对照与滑块换算，显示月相、日出日落时间、带周数月历及系统近期日程。",
+    c5Title: "状态栏模块与提醒规则",
+    c5Desc: "7 项状态栏模块可任意开关与排序，支持招牌/极简、多彩/单色与紧凑一体条/独立图标，并可配置 5 类持续提醒。",
+    st1Label: "状态栏模块",
+    st1Desc: "CPU、内存、网速、磁盘、温度、电池与时钟自由组合。",
+    st2Num: "30 天",
+    st2Label: "本机历史留存",
+    st2Desc: "八项核心指标按分钟汇总保存在本机 SQLite，支持 CSV 导出。",
+    st3Label: "按需轻量采样",
+    st3Desc: "支持 1 / 2 / 4 秒间隔，关闭面板自动停止图表绘制。",
+    st4Label: "云端上传与账号",
+    st4Desc: "纯本机原生 Swift 运行，无需登录，无任何遥测数据。",
     faqTitle: "常见问题",
     footReleases: "版本记录",
     issues: "反馈问题 ↗",
@@ -997,82 +770,56 @@ const copy = {
     pageTitle: "Gauge for Mac · 一眼看懂 Mac 的狀態",
     desc: "輕巧的 Mac 選單列系統監控工具。即時查看 CPU、記憶體、GPU、溫度風扇、網路狀態與世界時鐘，回顧 30 天本機歷史。",
     langLabel: "語言",
-    navDemo: "線上體驗",
-    navFeatures: "功能介紹",
+    navHighlights: "亮點",
+    navCloser: "深入了解",
     navFaq: "常見問題",
     navReleases: "版本記錄",
+    navDownload: "下載",
     heroTitle1: "一眼看懂",
     heroTitle2: "Mac 的狀態。",
-    heroLead: "輕巧的 Mac 選單列系統監控。直接在下方互動 Demo 中體驗各項功能，再決定是否下載。",
+    heroLead: "輕巧的 Mac 選單列系統監控。即時查看 CPU、記憶體、溫度風扇、網路狀態與 30 天本機歷史。",
     download: "免費下載 Mac 版",
-    allReleases: "查看版本記錄",
-    signNote: "本機簽署，未經 Apple 公證",
-    barSignature: "招牌狀態列",
-    barMinimal: "極簡狀態列",
-    barColor: "多彩",
-    barMono: "單色",
-    demoHint: "可直接在上方點擊或拖動頂欄切頁、點選指標、切換 °C/°F 與滑動換算時區",
-    demoLive: "互動模擬 · 2s",
-    demoPaused: "已暫停模擬",
-    btnHardware: "硬體",
-    btnCommon: "常用",
-    tabTrends: "趨勢",
-    tabSystem: "系統",
-    tabPower: "電源",
-    tabSensors: "感測",
-    tabProcesses: "程序",
-    tabNetwork: "網路",
-    tabClocks: "時鐘",
-    p1Kicker: "選單列",
-    p1Title: "7 項模組自由組合",
-    p1Desc: "CPU、記憶體、網速、磁碟、溫度、電池與時鐘按需開關排序，支援招牌與極簡兩種樣式。",
-    p2Kicker: "系統與硬體",
-    p2Title: "效能與能耗一目了然",
-    p2Desc: "涵蓋各核心負載、記憶體壓力、GPU 顯存、磁碟讀寫、電池健康與藍牙外設電量。",
-    p3Kicker: "感測與網路",
-    p3Title: "溫度、風扇與 Wi-Fi",
-    p3Desc: "唯讀監測各區溫度、風扇轉速、整機功耗，以及 Wi-Fi 訊號強度、頻道與延遲。",
-    p4Kicker: "隱私與效能",
-    p4Title: "純本機零上傳",
-    p4Desc: "原生 Swift 編寫，關閉面板自動暫停繪圖；30 天歷史存本機 SQLite 並支援匯出 CSV。",
-    reelTitle: "每一項指標，各就各位。",
-    reelSub: "向下捲動，逐一瀏覽 Gauge 的各個功能模組",
+    reelTitle: "亮點一覽。",
+    reelSub: "向下捲動，橫向瀏覽 Gauge 的每一項核心能力",
+    s0Tag: "即時趨勢",
+    s0Title: "八項核心指標，即時曲線與 30 天回顧。",
+    s0Desc: "同頁追蹤 CPU、記憶體、下載、上傳以及 GPU、電池與磁碟讀寫，一鍵切換即時、1 小時、24 小時、7 天與 30 天，隨時匯出 CSV。",
     s1Tag: "系統與記憶體",
-    s1Title: "各核心負載與記憶體壓力，清晰呈現",
-    s1Desc: "即時展開每顆效能核心與節能核心的占用情況，並列查看平均負載與開機時長。下方直接呈現記憶體分佈、記憶體壓力、交換空間及 GPU 占用與顯存狀態。",
-    s1P1: "P/E 核心負載",
-    s1P2: "記憶體壓力與壓縮",
-    s1P3: "GPU 顯存與溫控",
+    s1Title: "各核心負載與記憶體壓力，清晰呈現。",
+    s1Desc: "展開每顆效能核心與節能核心的即時占用，並列查看平均負載、開機時長、記憶體分佈、交換空間與 GPU 顯存狀態。",
     s2Tag: "感測、風扇與功耗",
-    s2Title: "晶片溫度、風扇轉速與整機功耗",
-    s2Desc: "透過唯讀 AppleSMC 與系統 HID 服務即時讀取 CPU 熱點、GPU 叢集、NAND 閃存與電池溫度，同步查看雙風扇轉速與整機功耗（W），一鍵切換 °C / °F。",
-    s2P1: "多路溫區監測",
-    s2P2: "唯讀風扇 RPM",
-    s2P3: "整機功耗與 DC 輸入",
+    s2Title: "晶片溫度、風扇轉速與整機功耗。",
+    s2Desc: "透過唯讀 AppleSMC 與系統 HID 服務即時讀取 CPU、GPU、閃存與電池溫度，同步查看雙風扇 RPM 與整機功耗（W），支援 °C / °F 切換。",
     s3Tag: "網路與無線",
-    s3Title: "即時網速、Wi-Fi 訊號與延遲探測",
-    s3Desc: "即時呈現上傳下載速率與工作階段累計流量，自動辨識 Wi-Fi 世代、訊號強度、協商速率、信噪比、頻段與 VPN 狀態；支援按需延遲探測、公網 IP 查詢與分程序網速排行。",
-    s3P1: "Wi-Fi 訊號與信噪比",
-    s3P2: "VPN 與延遲探測",
-    s3P3: "IP 隱私預設隱藏",
+    s3Title: "即時網速、Wi-Fi 訊號與延遲探測。",
+    s3Desc: "即時呈現上傳下載速率與工作階段累計流量，辨識 Wi-Fi 世代、訊號強度、信噪比、頻段與 VPN 狀態，支援按需延遲探測與分程序網速排行。",
     s4Tag: "世界時鐘與日曆",
-    s4Title: "跨時區換算、月相日出與月曆",
-    s4Desc: "拖動時間滑塊即可即時換算上海、倫敦、紐約等多地時間，同時查看月相與日出日落時間。內建帶週數的月曆，支援快速回到今天及按需連接系統近期行程。",
-    s4P1: "多城市時差換算",
-    s4P2: "月相與日出日落",
-    s4P3: "帶週數月曆與行程",
+    s4Title: "滑塊換算全球時區，內建月相與月曆。",
+    s4Desc: "拖動時間滑塊即可即時換算上海、倫敦、紐約等多地時間，同頁查看月相、日出日落、帶週數月曆與按需連接的系統行程。",
     s5Tag: "狀態列與提醒",
-    s5Title: "自訂狀態列排布與持續異常提醒",
-    s5Desc: "隨時預覽並調整頂部狀態列，自由切換招牌 / 極簡樣式、緊湊一體條 / 獨立圖示，點選開關並調整 7 項模組順序。支援五類獨立門檻提醒，持續超限才通知。",
-    s5P1: "7 模組開關與排序",
-    s5P2: "1 / 2 / 4 秒採樣間隔",
-    s5P3: "五類獨立持續提醒",
-    h1Title: "按需程序排行",
-    h1Desc: "Mac 突然卡頓時，切到「程序」頁即可依 CPU、記憶體、磁碟讀寫或即時網速找出占用前十的應用；只在開啟該頁時掃描，平時零背景負擔。",
-    h2Title: "30 天本機歷史與 CSV 匯出",
-    h2Desc: "CPU、記憶體、GPU、電池、上傳、下載、磁碟讀寫共八項指標按分鐘彙整保存在本機 SQLite，隨時回顧 1 時 / 24 時 / 7 天 / 30 天均值與峰值，一鍵匯出 CSV。",
-    h3Title: "電源健康與藍牙外設電量",
-    h3Desc: "在「電源」頁查看電池充放電功率、變壓器瓦數、循環次數、設計容量對比與電池健康度，同時支援讀取回報電量的藍牙外設。",
+    s5Title: "狀態列自由排布，持續異常才提醒。",
+    s5Desc: "即時預覽並調整頂部狀態列，自由開關排序 7 項模組，支援招牌 / 極簡樣式、緊湊一體條 / 獨立圖示，以及五類獨立持續門檻提醒。",
+    closerTitle: "深入了解。",
+    closerSub: "點開任意一項，查看對應模組的真實介面與細節",
+    c1Title: "CPU 與記憶體明細",
+    c1Desc: "依核心區分 P/E 核負載，即時追蹤應用、聯動、壓縮、快取與頁面換入換出，並直達主要占用程序。",
+    c2Title: "溫度、風扇與整機功耗",
+    c2Desc: "唯讀監測 CPU 熱點、GPU、NAND 閃存與電池溫度，查看風扇轉速、整機功耗與 DC 輸入電壓，不更動任何系統權限。",
+    c3Title: "Wi-Fi 射頻與網路狀態",
+    c3Desc: "查看 Wi-Fi 訊號強度、協商速率、信噪比、頻段頻道與 VPN 狀態，按需開啟延遲探測與公網/本機 IP。",
+    c4Title: "世界時鐘與月曆",
+    c4Desc: "支援多城市時間對照與滑塊換算，顯示月相、日出日落時間、帶週數月曆及系統近期行程。",
+    c5Title: "狀態列模組與提醒規則",
+    c5Desc: "7 項狀態列模組可任意開關與排序，支援招牌/極簡、多彩/單色與緊湊一體條/獨立圖示，並可設定 5 類持續提醒。",
+    st1Label: "狀態列模組",
+    st1Desc: "CPU、記憶體、網速、磁碟、溫度、電池與時鐘自由組合。",
+    st2Num: "30 天",
+    st2Label: "本機歷史留存",
+    st2Desc: "八項核心指標按分鐘彙整保存在本機 SQLite，支援 CSV 匯出。",
+    st3Label: "按需輕量採樣",
+    st3Desc: "支援 1 / 2 / 4 秒間隔，關閉面板自動停止圖表繪製。",
+    st4Label: "雲端上傳與帳號",
+    st4Desc: "純本機原生 Swift 執行，不需登入，無任何遙測資料。",
     faqTitle: "常見問題",
     footReleases: "版本記錄",
     issues: "回報問題 ↗",
@@ -1099,82 +846,56 @@ const copy = {
     pageTitle: "Gauge for Mac · Your Mac, at a glance",
     desc: "A lightweight macOS menu bar system monitor. Check live CPU, memory, GPU, thermal sensors, fan RPM, system watts, Wi-Fi RF, world clocks, and 30 days of local history.",
     langLabel: "Language",
-    navDemo: "Live Demo",
-    navFeatures: "Features",
+    navHighlights: "Highlights",
+    navCloser: "Closer Look",
     navFaq: "FAQ",
     navReleases: "Releases",
+    navDownload: "Download",
     heroTitle1: "Your Mac,",
     heroTitle2: "at a glance.",
-    heroLead: "A lightweight system monitor for the Mac menu bar. Try the interactive demo right below before you download.",
+    heroLead: "A lightweight system monitor for the Mac menu bar. Check live CPU, memory, thermals, network status, and 30 days of local history anytime.",
     download: "Download for Mac",
-    allReleases: "Release notes",
-    signNote: "Ad hoc signed · Not notarized by Apple",
-    barSignature: "Signature Bar",
-    barMinimal: "Minimal Bar",
-    barColor: "Color",
-    barMono: "Mono",
-    demoHint: "Click or drag the tab bar above, pick metrics, toggle °C/°F, or scrub world clocks",
-    demoLive: "Live Demo · 2s",
-    demoPaused: "Demo Paused",
-    btnHardware: "Hardware",
-    btnCommon: "Common",
-    tabTrends: "Trends",
-    tabSystem: "System",
-    tabPower: "Power",
-    tabSensors: "Sensors",
-    tabProcesses: "Apps",
-    tabNetwork: "Network",
-    tabClocks: "Clocks",
-    p1Kicker: "Menu Bar",
-    p1Title: "7 Modular Indicators",
-    p1Desc: "Toggle and reorder CPU, RAM, network, disk, thermals, battery, and clock in Signature or Minimal style.",
-    p2Kicker: "System & Hardware",
-    p2Title: "Performance & Power",
-    p2Desc: "Per-core CPU load, memory pressure, GPU VRAM, disk throughput, battery health, and Bluetooth battery levels.",
-    p3Kicker: "Sensors & Network",
-    p3Title: "Thermals, Fans & Wi-Fi",
-    p3Desc: "Read-only AppleSMC temperatures, fan RPM, live system watts, plus Wi-Fi RSSI, channel, and TCP latency.",
-    p4Kicker: "Private & Native",
-    p4Title: "100% Local & Zero Telemetry",
-    p4Desc: "Native Swift. Pauses rendering when hidden and stores 30 days in local SQLite with CSV export.",
-    reelTitle: "Every metric, right in place.",
-    reelSub: "Scroll down to explore each module horizontally",
+    reelTitle: "Get the highlights.",
+    reelSub: "Scroll down to glide through every module horizontally",
+    s0Tag: "Live Trends",
+    s0Title: "Eight metrics. Live curves and 30-day history.",
+    s0Desc: "Track CPU, memory, download, upload, GPU, battery, and disk I/O together. Switch between Live, 1h, 24h, 7d, and 30d and export CSV anytime.",
     s1Tag: "System & Memory",
-    s1Title: "Per-core load and memory pressure, made clear",
-    s1Desc: "Watch every P-core and E-core in real time alongside load averages and uptime. Below, check memory breakdown, pressure level, swap, GPU utilization, and VRAM.",
-    s1P1: "Per-core P/E load",
-    s1P2: "Memory pressure & compression",
-    s1P3: "GPU VRAM & thermals",
+    s1Title: "Per-core load and memory pressure, made clear.",
+    s1Desc: "Inspect every P-core and E-core alongside load averages, uptime, memory breakdown, swap, and GPU VRAM.",
     s2Tag: "Sensors, Fans & Power",
-    s2Title: "Chip temperatures, fan RPM, and live watts",
-    s2Desc: "Reads CPU hotspot, GPU cluster, NAND flash, and battery temperatures via read-only AppleSMC and HID services—alongside fan RPM, live system power draw, and °C/°F switching.",
-    s2P1: "Multi-zone thermals",
-    s2P2: "Read-only fan RPM",
-    s2P3: "System & DC input watts",
+    s2Title: "Chip temperatures, fan RPM, and live watts.",
+    s2Desc: "Reads CPU hotspot, GPU cluster, NAND flash, and battery temperatures via read-only AppleSMC and HID services—plus fan RPM, live system watts, and °C/°F switching.",
     s3Tag: "Network & Wi-Fi",
-    s3Title: "Live throughput, Wi-Fi signal, and latency",
-    s3Desc: "Track live upload/download speeds and session totals alongside Wi-Fi generation, RSSI, link rate, SNR, channel width, and VPN status—plus on-demand latency probing and IP lookup.",
-    s3P1: "Wi-Fi signal & SNR",
-    s3P2: "VPN & latency probe",
-    s3P3: "Local IP hidden by default",
+    s3Title: "Live throughput, Wi-Fi signal, and latency.",
+    s3Desc: "Monitor live speeds and session totals alongside Wi-Fi generation, RSSI, SNR, channel width, and VPN detection—plus on-demand latency probing and per-app speed.",
     s4Tag: "World Clocks & Calendar",
-    s4Title: "Time-zone conversion, solar times, and calendar",
-    s4Desc: "Scrub the time slider to convert across Shanghai, London, New York, and more—with moon phase, sunrise/sunset, a week-numbered monthly calendar, and optional upcoming events.",
-    s4P1: "Timezone slider",
-    s4P2: "Moon phase & solar times",
-    s4P3: "Monthly calendar & events",
+    s4Title: "Time-zone slider, moon phase, and calendar.",
+    s4Desc: "Scrub the time slider to convert across Shanghai, London, New York, and more—with solar times, a week-numbered monthly calendar, and optional upcoming events.",
     s5Tag: "Menu Bar & Alerts",
-    s5Title: "Customizable menu bar and sustained alerts",
-    s5Desc: "Preview and customize the menu bar in real time—Signature or Minimal style, Compact Strip or Separate Icons, 7 toggleable modules—plus 5 sustained threshold alert rules.",
-    s5P1: "7 reorderable modules",
-    s5P2: "1s / 2s / 4s polling",
-    s5P3: "5 sustained alert rules",
-    h1Title: "On-demand top processes",
-    h1Desc: "When your Mac slows down, jump to Processes to rank the top 10 apps by CPU, memory, disk I/O, or live bandwidth—sampled only while the tab is open.",
-    h2Title: "30-day local history & CSV",
-    h2Desc: "Eight metrics—CPU, memory, GPU, battery, upload, download, and disk read/write—are rolled up per minute in local SQLite across 1h, 24h, 7d, and 30d windows.",
-    h3Title: "Battery health & Bluetooth power",
-    h3Desc: "Inspect live charge wattage, adapter rating, cycle count, full-charge vs. design capacity, and battery health alongside Bluetooth peripheral levels.",
+    s5Title: "Your menu bar, your rules.",
+    s5Desc: "Preview and customize the menu bar in real time—7 toggleable modules, Signature or Minimal styles, Compact Strip or Separate Icons, and 5 sustained alert rules.",
+    closerTitle: "Take a closer look.",
+    closerSub: "Expand any item to inspect the real view and details",
+    c1Title: "CPU & memory breakdown",
+    c1Desc: "Separate P-core and E-core load, track app, wired, compressed, cached memory, page-ins/outs, and jump straight to top processes.",
+    c2Title: "Thermals, fans & watts",
+    c2Desc: "Read-only CPU hotspot, GPU, NAND, and battery temperatures alongside dual fan RPM, system watts, and DC input—with zero elevated permissions.",
+    c3Title: "Wi-Fi RF & network health",
+    c3Desc: "See signal strength, link rate, SNR, channel width, and VPN status, with on-demand latency probing and local/public IP.",
+    c4Title: "World clocks & calendar",
+    c4Desc: "Compare global cities with an interactive offset slider, moon phase, sunrise/sunset, week-numbered calendar, and system events.",
+    c5Title: "Menu bar & sustained alerts",
+    c5Desc: "Toggle and reorder 7 menu bar modules in Signature or Minimal mode, and get alerted only when thresholds last.",
+    st1Label: "Menu bar modules",
+    st1Desc: "Mix and reorder CPU, RAM, network, disk, thermals, battery, and clock.",
+    st2Num: "30d",
+    st2Label: "Local history",
+    st2Desc: "Eight core metrics rolled up per minute in local SQLite with CSV export.",
+    st3Label: "Lightweight polling",
+    st3Desc: "Choose 1s, 2s, or 4s intervals; hidden charts pause rendering automatically.",
+    st4Label: "Cloud uploads",
+    st4Desc: "Pure native Swift. No account, no sync, zero telemetry.",
     faqTitle: "Frequently asked questions",
     footReleases: "Releases",
     issues: "Report an issue ↗",
@@ -1219,645 +940,15 @@ function detectLanguage() {
 }
 let lang = detectLanguage();
 
-/* ======================== LIVE INTERACTIVE GAUGE DEMO ======================== */
-const TABS = ["trends", "system", "power", "sensors", "processes", "network", "clocks"];
-const demo = {
-  tab: "trends",
-  metric: "cpu",
-  group: "common",
-  period: "live",
-  paused: false,
-  light: window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches,
-  fahrenheit: false,
-  procSort: "cpu",
-  pingOn: true,
-  showIP: false,
-  clockOffset: 0,
-  cpuSeries: [12, 16, 14, 19, 15, 11, 13, 18, 15, 12, 14, 16],
-  sysSeries: [4, 5, 4, 6, 5, 3, 4, 5, 4, 3, 4, 5],
-  memSeries: [66, 66, 67, 67, 68, 68, 69, 68, 68, 67, 68, 68],
-  downSeries: [18, 42, 26, 64, 31, 15, 29, 48, 22, 19, 34, 24],
-  upSeries: [8, 14, 11, 22, 9, 6, 12, 18, 10, 7, 13, 9],
-  gpuSeries: [6, 11, 9, 18, 14, 8, 10, 15, 9, 7, 12, 10],
-  batSeries: [100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
-  readSeries: [1.2, 3.8, 0.9, 6.4, 2.1, 0.6, 1.8, 4.5, 1.1, 0.8, 2.4, 1.6],
-  writeSeries: [0.4, 1.2, 0.5, 2.8, 0.9, 0.3, 0.7, 1.6, 0.5, 0.4, 0.9, 0.6],
-  cores: [28, 18, 14, 11, 9, 8, 12, 10, 16, 12, 8, 7],
-  rxTotalKB: 428,
-  txTotalKB: 186,
-  tempCpu: 66.4,
-  tempGpu: 48.2,
-  tempNand: 31.0,
-  tempBat: 27.6,
-  watts: 12.4,
-  latency: 18
-};
-
-const demoPanel = $("demoPanel");
-const demoTabs = $("demoTabs");
-const demoLens = $("demoLens");
-const demoBody = $("demoBody");
-const demoGroupBtn = $("demoGroupBtn");
-const demoPauseBtn = $("demoPauseBtn");
-const demoThemeBtn = $("demoThemeBtn");
-const demoDot = $("demoDot");
-const demoStatusText = $("demoStatusText");
-const tabButtons = [...demoTabs.querySelectorAll(".g-tab")];
-
-function syncPanelTheme() {
-  demoPanel.classList.toggle("is-light", demo.light);
-}
-
-function positionLens(dragX, morph) {
-  const rect = demoTabs.getBoundingClientRect();
-  const inset = 3;
-  const innerW = Math.max(1, rect.width - inset * 2);
-  const slotW = innerW / TABS.length;
-  const idx = TABS.indexOf(demo.tab);
-  let x = idx * slotW;
-  if (typeof dragX === "number") {
-    x = Math.max(-slotW * 0.12, Math.min(innerW - slotW + slotW * 0.12, dragX - inset - slotW / 2));
-  }
-  demoLens.style.width = slotW + "px";
-  demoLens.style.transform = `translate3d(${x}px,0,0) scale(${morph ? "1.08,1.06" : "1,1"})`;
-  demoTabs.classList.toggle("is-morph", Boolean(morph));
-  tabButtons.forEach((btn, i) => {
-    const active = i === idx;
-    btn.classList.toggle("is-active", active);
-    btn.setAttribute("aria-selected", String(active));
-  });
-}
-
-let morphTimer = null;
-function setTab(nextTab, fromDrag = false) {
-  if (!TABS.includes(nextTab)) return;
-  const changed = demo.tab !== nextTab;
-  demo.tab = nextTab;
-  if (!fromDrag && changed) {
-    clearTimeout(morphTimer);
-    positionLens(undefined, true);
-    morphTimer = setTimeout(() => positionLens(undefined, false), 190);
-  } else {
-    positionLens(undefined, fromDrag);
-  }
-  demoGroupBtn.hidden = demo.tab !== "trends";
-  renderDemo();
-}
-
-/* Click + Pointer Drag-to-Scrub on the Demo Tab Bar */
-let tabDragging = false;
-let dragMoved = false;
-let dragStartX = 0;
-demoTabs.addEventListener("pointerdown", e => {
-  if (e.button !== 0 && e.pointerType === "mouse") return;
-  tabDragging = true;
-  dragMoved = false;
-  dragStartX = e.clientX;
-  demoTabs.setPointerCapture(e.pointerId);
-  positionLens(undefined, true);
-});
-demoTabs.addEventListener("pointermove", e => {
-  if (!tabDragging) return;
-  const rect = demoTabs.getBoundingClientRect();
-  const relX = e.clientX - rect.left;
-  if (Math.abs(e.clientX - dragStartX) > 4) dragMoved = true;
-  if (dragMoved) {
-    const slotW = (rect.width - 6) / TABS.length;
-    const idx = Math.max(0, Math.min(TABS.length - 1, Math.floor((relX - 3) / slotW)));
-    if (TABS[idx] !== demo.tab) {
-      demo.tab = TABS[idx];
-      demoGroupBtn.hidden = demo.tab !== "trends";
-      renderDemo();
-    }
-    positionLens(relX, true);
-  }
-});
-function endTabDrag(e) {
-  if (!tabDragging) return;
-  tabDragging = false;
-  const rect = demoTabs.getBoundingClientRect();
-  const relX = e.clientX - rect.left;
-  const slotW = (rect.width - 6) / TABS.length;
-  const idx = Math.max(0, Math.min(TABS.length - 1, Math.floor((relX - 3) / slotW)));
-  if (!dragMoved) setTab(TABS[idx], false);
-  else {
-    demo.tab = TABS[idx];
-    positionLens(undefined, false);
-    renderDemo();
-  }
-}
-demoTabs.addEventListener("pointerup", endTabDrag);
-demoTabs.addEventListener("pointercancel", () => { tabDragging = false; positionLens(undefined, false); });
-
-/* Menu bar buttons jump directly to corresponding demo tabs */
-document.querySelectorAll(".mb-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    if (btn.dataset.metric) {
-      demo.group = "common";
-      demo.metric = btn.dataset.metric;
-    }
-    setTab(btn.dataset.jump);
-  });
-});
-
-const barSig = $("barSig");
-const barMin = $("barMin");
-const barColor = $("barColor");
-const barMono = $("barMono");
-const mbStrip = $("mbStrip");
-barSig.addEventListener("click", () => {
-  barSig.setAttribute("aria-pressed", "true");
-  barMin.setAttribute("aria-pressed", "false");
-  mbStrip.classList.remove("is-minimal");
-});
-barMin.addEventListener("click", () => {
-  barSig.setAttribute("aria-pressed", "false");
-  barMin.setAttribute("aria-pressed", "true");
-  mbStrip.classList.add("is-minimal");
-});
-barColor.addEventListener("click", () => {
-  barColor.setAttribute("aria-pressed", "true");
-  barMono.setAttribute("aria-pressed", "false");
-  mbStrip.classList.remove("is-mono");
-});
-barMono.addEventListener("click", () => {
-  barColor.setAttribute("aria-pressed", "false");
-  barMono.setAttribute("aria-pressed", "true");
-  mbStrip.classList.add("is-mono");
-});
-
-demoGroupBtn.addEventListener("click", () => {
-  demo.group = demo.group === "common" ? "hardware" : "common";
-  demo.metric = demo.group === "common" ? "cpu" : "gpu";
-  demoGroupBtn.textContent = demo.group === "common" ? copy[lang].btnHardware : copy[lang].btnCommon;
-  renderDemo();
-});
-demoPauseBtn.addEventListener("click", () => {
-  demo.paused = !demo.paused;
-  demoDot.classList.toggle("is-paused", demo.paused);
-  demoStatusText.textContent = demo.paused ? copy[lang].demoPaused : copy[lang].demoLive;
-  demoPauseBtn.innerHTML = demo.paused
-    ? '<svg viewBox="0 0 24 24"><polygon points="8,5 19,12 8,19" fill="currentColor" stroke="none"/></svg>'
-    : '<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>';
-});
-demoThemeBtn.addEventListener("click", () => {
-  demo.light = !demo.light;
-  syncPanelTheme();
-});
-
-function fmtTemp(c) {
-  return demo.fahrenheit ? (c * 9 / 5 + 32).toFixed(1) + "°F" : c.toFixed(1) + "°C";
-}
-function fmtRateKB(kb) {
-  return kb >= 1024 ? (kb / 1024).toFixed(1) + " MB/s" : kb.toFixed(1) + " KB/s";
-}
-function fmtCompactKB(kb) {
-  return kb >= 1024 ? (kb / 1024).toFixed(1) + "M" : Math.round(kb) + "K";
-}
-
-function buildCurveSVG(values, maxVal, color, secondValues, secondColor, isDashed) {
-  const w = 304, h = 70;
-  const pts = values.map((v, i) => [
-    (i / (values.length - 1)) * w,
-    h - Math.max(0.03, Math.min(1, v / maxVal)) * (h - 8) - 4
-  ]);
-  let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-  for (let i = 1; i < pts.length; i++) {
-    const cx = ((pts[i - 1][0] + pts[i][0]) / 2).toFixed(1);
-    d += ` Q ${pts[i - 1][0].toFixed(1)} ${pts[i - 1][1].toFixed(1)}, ${cx} ${((pts[i - 1][1] + pts[i][1]) / 2).toFixed(1)}`;
-  }
-  const last = pts[pts.length - 1];
-  d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
-  const area = `${d} L ${w} ${h} L 0 ${h} Z`;
-  let secondSvg = "";
-  if (secondValues) {
-    const pts2 = secondValues.map((v, i) => [
-      (i / (secondValues.length - 1)) * w,
-      h - Math.max(0.02, Math.min(1, v / maxVal)) * (h - 8) - 4
-    ]);
-    let d2 = `M ${pts2[0][0].toFixed(1)} ${pts2[0][1].toFixed(1)}`;
-    for (let i = 1; i < pts2.length; i++) d2 += ` L ${pts2[i][0].toFixed(1)} ${pts2[i][1].toFixed(1)}`;
-    if (isDashed) {
-      secondSvg = `<path d="${d2}" fill="none" stroke="${secondColor}" stroke-width="1.4" stroke-dasharray="3 2.5" opacity=".75"/>`;
-    } else {
-      secondSvg = `<path d="${d2} L ${w} ${h} L 0 ${h} Z" fill="${secondColor}" opacity=".26"/>`;
-    }
-  }
-  return `<svg class="g-chart" viewBox="0 0 344 74" aria-hidden="true">
-    <defs><linearGradient id="gFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${color}" stop-opacity=".34"/><stop offset="100%" stop-color="${color}" stop-opacity=".02"/></linearGradient></defs>
-    <line x1="0" y1="4" x2="304" y2="4" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="2 3"/>
-    <line x1="0" y1="37" x2="304" y2="37" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="2 3"/>
-    <line x1="0" y1="70" x2="304" y2="70" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="2 3"/>
-    <path d="${area}" fill="url(#gFill)"/>
-    ${secondSvg}
-    <path d="${d}" fill="none" stroke="${color}" stroke-width="2" stroke-linecap="round"/>
-    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="5" fill="${color}" opacity=".26"/>
-    <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="2.6" fill="${color}"/>
-    <text x="344" y="8" text-anchor="end" font-size="9.5" fill="currentColor" opacity=".52">${maxVal === 100 || maxVal === 40 ? maxVal + "%" : maxVal + (demo.metric === "read" || demo.metric === "write" ? " MB/s" : " KB/s")}</text>
-    <text x="344" y="40" text-anchor="end" font-size="9.5" fill="currentColor" opacity=".52">${maxVal === 100 || maxVal === 40 ? (maxVal / 2) + "%" : (maxVal / 2) + (demo.metric === "read" || demo.metric === "write" ? " MB/s" : " KB/s")}</text>
-    <text x="344" y="72" text-anchor="end" font-size="9.5" fill="currentColor" opacity=".52">${maxVal === 100 || maxVal === 40 ? "0%" : "0"}</text>
-  </svg>`;
-}
-
-function pulseBarsHTML(arr, color) {
-  const slice = arr.slice(-10);
-  const mx = Math.max(1, ...slice);
-  return '<div class="g-pulse">' + slice.map(v => {
-    const r = Math.max(0.16, Math.min(1, v / mx));
-    return `<i style="height:${Math.round(r * 16)}px;background:${color};opacity:${(0.35 + r * 0.65).toFixed(2)}"></i>`;
-  }).join("") + "</div>";
-}
-
-function renderDemo() {
-  const en = lang === "en";
-  const now = new Date();
-  const tNow = now.toTimeString().slice(0, 8);
-  const tStart = new Date(now.getTime() - 22000).toTimeString().slice(0, 8);
-  $("mbClock").textContent = now.toTimeString().slice(0, 5);
-
-  const curCpu = demo.cpuSeries[demo.cpuSeries.length - 1];
-  const curSys = demo.sysSeries[demo.sysSeries.length - 1];
-  const curUser = Math.max(1, curCpu - curSys);
-  const curMem = demo.memSeries[demo.memSeries.length - 1];
-  const curDown = demo.downSeries[demo.downSeries.length - 1];
-  const curUp = demo.upSeries[demo.upSeries.length - 1];
-  const curGpu = demo.gpuSeries[demo.gpuSeries.length - 1];
-  const curRead = demo.readSeries[demo.readSeries.length - 1];
-  const curWrite = demo.writeSeries[demo.writeSeries.length - 1];
-
-  $("mbCpuVal").textContent = curCpu + "%";
-  $("mbCpuMin").textContent = curCpu + "%";
-  $("mbCpuU").style.width = curUser + "%";
-  $("mbCpuS").style.width = curSys + "%";
-  $("mbMemVal").textContent = curMem + "%";
-  $("mbMemMin").textContent = curMem + "%";
-  $("mbMemBar").style.width = curMem + "%";
-  $("mbDownVal").textContent = fmtCompactKB(curDown);
-  $("mbUpVal").textContent = fmtCompactKB(curUp);
-  $("mbNetMin").innerHTML = `↓ ${fmtCompactKB(curDown)}<br>↑ ${fmtCompactKB(curUp)}`;
-
-  if (demo.tab === "trends") {
-    const metaMap = {
-      cpu: { cap: en ? "CPU Usage" : "CPU 使用率", val: curCpu + "%", peak: Math.max(...demo.cpuSeries) + "%", color: "#3898ff", tint: "g-card-tint-cpu", arr: demo.cpuSeries, max: 40, sec: demo.sysSeries, secC: "#ff5c66", dashed: false,
-        leg: `<span><i class="g-dot" style="background:#3898ff"></i>${en ? "User" : "用户"} ${curUser}%</span><span><i class="g-dot" style="background:#ff5c66"></i>${en ? "System" : "系统"} ${curSys}%</span><span><i class="g-dot" style="background:#888"></i>${en ? "Idle" : "空闲"} ${100 - curCpu}%</span>` },
-      memory: { cap: en ? "Memory Usage" : "内存使用率", val: curMem + "%", peak: Math.max(...demo.memSeries) + "%", color: "#a855f7", tint: "g-card-tint-mem", arr: demo.memSeries, max: 100,
-        leg: `<span><i class="g-dot" style="background:#a855f7"></i>${en ? "App" : "应用"} 33%</span><span><i class="g-dot" style="background:#3898ff"></i>${en ? "Wired" : "联动"} 16%</span><span><i class="g-dot" style="background:#f59e0b"></i>${en ? "Compressed" : "压缩"} 19%</span>` },
-      download: { cap: en ? "Download" : "下载速度", val: fmtRateKB(curDown), peak: fmtRateKB(Math.max(...demo.downSeries)), color: "#22d3aa", tint: "g-card-tint-net", arr: demo.downSeries, max: 80, sec: demo.upSeries, secC: "#ff923c", dashed: true,
-        leg: `<span><i class="g-dot" style="background:#22d3aa"></i>↓ ${fmtRateKB(curDown)}</span><span><i class="g-dot" style="background:#ff923c"></i>↑ ${fmtRateKB(curUp)}</span>` },
-      upload: { cap: en ? "Upload" : "上传速度", val: fmtRateKB(curUp), peak: fmtRateKB(Math.max(...demo.upSeries)), color: "#ff923c", tint: "g-card-tint-up", arr: demo.upSeries, max: 40, sec: demo.downSeries, secC: "#22d3aa", dashed: true,
-        leg: `<span><i class="g-dot" style="background:#22d3aa"></i>↓ ${fmtRateKB(curDown)}</span><span><i class="g-dot" style="background:#ff923c"></i>↑ ${fmtRateKB(curUp)}</span>` },
-      gpu: { cap: en ? "GPU Usage" : "GPU 使用率", val: curGpu + "%", peak: Math.max(...demo.gpuSeries) + "%", color: "#6366f1", tint: "g-card-tint-gpu", arr: demo.gpuSeries, max: 40,
-        leg: `<span><i class="g-dot" style="background:#6366f1"></i>${en ? "Renderer" : "渲染"} ${curGpu}%</span><span><i class="g-dot" style="background:#818cf8"></i>VRAM 1.24 GB</span>` },
-      battery: { cap: en ? "Battery" : "电池电量", val: "100%", peak: "100%", color: "#2dd47a", tint: "g-card-tint-bat", arr: demo.batSeries, max: 100,
-        leg: `<span>${en ? "Charged · 0.0 W" : "已充满 · 0.0 W"}</span>` },
-      read: { cap: en ? "Disk Read" : "磁盘读取", val: curRead.toFixed(1) + " MB/s", peak: Math.max(...demo.readSeries).toFixed(1) + " MB/s", color: "#38bdf8", tint: "g-card-tint-cpu", arr: demo.readSeries, max: 10, sec: demo.writeSeries, secC: "#fb7185", dashed: true,
-        leg: `<span><i class="g-dot" style="background:#38bdf8"></i>${en ? "Read" : "读取"} ${curRead.toFixed(1)} MB/s</span><span><i class="g-dot" style="background:#fb7185"></i>${en ? "Write" : "写入"} ${curWrite.toFixed(1)} MB/s</span>` },
-      write: { cap: en ? "Disk Write" : "磁盘写入", val: curWrite.toFixed(1) + " MB/s", peak: Math.max(...demo.writeSeries).toFixed(1) + " MB/s", color: "#fb7185", tint: "g-card-tint-up", arr: demo.writeSeries, max: 10, sec: demo.readSeries, secC: "#38bdf8", dashed: true,
-        leg: `<span><i class="g-dot" style="background:#38bdf8"></i>${en ? "Read" : "读取"} ${curRead.toFixed(1)} MB/s</span><span><i class="g-dot" style="background:#fb7185"></i>${en ? "Write" : "写入"} ${curWrite.toFixed(1)} MB/s</span>` }
-    };
-    const m = metaMap[demo.metric] || metaMap.cpu;
-    const periods = [
-      ["live", en ? "Live" : "实时"],
-      ["hour", en ? "1h" : "1 时"],
-      ["day", en ? "24h" : "24 时"],
-      ["week", en ? "7d" : "7 天"],
-      ["month", en ? "30d" : "30 天"]
-    ];
-    const usedGB = (24 * curMem / 100).toFixed(1);
-    const freeGB = (24 - Number(usedGB)).toFixed(1);
-    const tiles = demo.group === "common" ? `
-      <button type="button" class="g-tile ${demo.metric === "cpu" ? "is-selected" : ""}" style="--tile-tint:#3898ff" data-m="cpu">
-        <div class="g-row"><span class="g-eyebrow">CPU</span><span class="g-peak-lbl">${en ? "Peak" : "峰值"} ${Math.max(...demo.cpuSeries)}%</span></div>
-        <div class="g-tile-val">${curCpu}%</div>
-        <div class="g-bar"><i style="width:${curUser}%;background:#3898ff"></i><i style="width:${curSys}%;background:#ff5c66"></i></div>
-        <div class="g-tile-sub">${en ? `User ${curUser}% · Sys ${curSys}%` : `用户 ${curUser}% · 系统 ${curSys}%`}</div>
-      </button>
-      <button type="button" class="g-tile ${demo.metric === "memory" ? "is-selected" : ""}" style="--tile-tint:#a855f7" data-m="memory">
-        <div class="g-row"><span class="g-eyebrow">${en ? "Memory" : "内存"}</span><span class="g-badge g-badge-ok">${en ? "Normal" : "正常"}</span></div>
-        <div class="g-tile-val">${curMem}%</div>
-        <div class="g-bar"><i style="width:33%;background:#a855f7"></i><i style="width:16%;background:#3898ff"></i><i style="width:19%;background:#f59e0b"></i></div>
-        <div class="g-tile-sub">${usedGB} / 24 GB · ${en ? "Free" : "可用"} ${freeGB}G</div>
-      </button>
-      <button type="button" class="g-tile ${demo.metric === "download" ? "is-selected" : ""}" style="--tile-tint:#22d3aa" data-m="download">
-        <div class="g-row"><span class="g-eyebrow">↓ ${en ? "Down" : "下载"}</span><span class="g-peak-lbl">${en ? "Peak" : "峰值"} ${fmtCompactKB(Math.max(...demo.downSeries))}</span></div>
-        <div class="g-tile-val">${fmtRateKB(curDown)}</div>
-        ${pulseBarsHTML(demo.downSeries, "#22d3aa")}
-        <div class="g-tile-sub">${en ? "Session" : "本次会话已收"} ${demo.rxTotalKB} KB</div>
-      </button>
-      <button type="button" class="g-tile ${demo.metric === "upload" ? "is-selected" : ""}" style="--tile-tint:#ff923c" data-m="upload">
-        <div class="g-row"><span class="g-eyebrow">↑ ${en ? "Up" : "上传"}</span><span class="g-peak-lbl">${en ? "Peak" : "峰值"} ${fmtCompactKB(Math.max(...demo.upSeries))}</span></div>
-        <div class="g-tile-val">${fmtRateKB(curUp)}</div>
-        ${pulseBarsHTML(demo.upSeries, "#ff923c")}
-        <div class="g-tile-sub">${en ? "Session" : "本次会话已发"} ${demo.txTotalKB} KB</div>
-      </button>` : `
-      <button type="button" class="g-tile ${demo.metric === "gpu" ? "is-selected" : ""}" style="--tile-tint:#6366f1" data-m="gpu">
-        <div class="g-row"><span class="g-eyebrow">GPU</span><span class="g-peak-lbl">${en ? "Peak" : "峰值"} ${Math.max(...demo.gpuSeries)}%</span></div>
-        <div class="g-tile-val">${curGpu}%</div>
-        <div class="g-bar"><i style="width:${curGpu}%;background:#6366f1"></i></div>
-        <div class="g-tile-sub">${en ? "VRAM" : "显存占用"} 1.24 GB</div>
-      </button>
-      <button type="button" class="g-tile ${demo.metric === "battery" ? "is-selected" : ""}" style="--tile-tint:#2dd47a" data-m="battery">
-        <div class="g-row"><span class="g-eyebrow">${en ? "Battery" : "电池"}</span><span class="g-badge g-badge-ok">100%</span></div>
-        <div class="g-tile-val">100%</div>
-        <div class="g-bar"><i style="width:100%;background:#2dd47a"></i></div>
-        <div class="g-tile-sub">${en ? "Charged · 0.0 W" : "已充满 · 0.0 W"}</div>
-      </button>
-      <button type="button" class="g-tile ${demo.metric === "read" ? "is-selected" : ""}" style="--tile-tint:#38bdf8" data-m="read">
-        <div class="g-row"><span class="g-eyebrow">${en ? "Read" : "读取"}</span><span class="g-peak-lbl">${en ? "Peak" : "峰值"} ${Math.max(...demo.readSeries).toFixed(1)}M</span></div>
-        <div class="g-tile-val">${curRead.toFixed(1)} MB/s</div>
-        ${pulseBarsHTML(demo.readSeries, "#38bdf8")}
-        <div class="g-tile-sub">${en ? "Live disk read" : "实时磁盘读取吞吐"}</div>
-      </button>
-      <button type="button" class="g-tile ${demo.metric === "write" ? "is-selected" : ""}" style="--tile-tint:#fb7185" data-m="write">
-        <div class="g-row"><span class="g-eyebrow">${en ? "Write" : "写入"}</span><span class="g-peak-lbl">${en ? "Peak" : "峰值"} ${Math.max(...demo.writeSeries).toFixed(1)}M</span></div>
-        <div class="g-tile-val">${curWrite.toFixed(1)} MB/s</div>
-        ${pulseBarsHTML(demo.writeSeries, "#fb7185")}
-        <div class="g-tile-sub">${en ? "Live disk write" : "实时磁盘写入吞吐"}</div>
-      </button>`;
-    demoBody.innerHTML = `
-      <div class="g-card ${m.tint}">
-        <div class="g-top">
-          <div>
-            <div class="g-eyebrow"><i class="g-dot" style="background:${m.color}"></i>${m.cap}</div>
-            <div class="g-big">${m.val}</div>
-          </div>
-          <div>
-            <div class="g-peak-lbl">${en ? "Window Peak" : "窗口峰值"}</div>
-            <div class="g-peak-val">${m.peak}</div>
-          </div>
-        </div>
-        <div class="g-legend">${m.leg}</div>
-        <div class="g-chart-wrap">
-          ${buildCurveSVG(m.arr, m.max, m.color, m.sec, m.secC, m.dashed)}
-          <div class="g-stamps"><span>${demo.period === "live" ? tStart : demo.period === "hour" ? "-60m" : demo.period === "day" ? "-24h" : demo.period === "week" ? "-7d" : "-30d"}</span><span>${tNow}</span></div>
-        </div>
-        <div class="g-pills" style="grid-template-columns:repeat(5,1fr)">
-          ${periods.map(([k, lbl]) => `<button type="button" data-p="${k}" class="${demo.period === k ? "is-active" : ""}">${lbl}</button>`).join("")}
-        </div>
-      </div>
-      <div class="g-grid2">${tiles}</div>`;
-    demoBody.querySelectorAll("[data-m]").forEach(el => el.addEventListener("click", () => { demo.metric = el.dataset.m; renderDemo(); }));
-    demoBody.querySelectorAll("[data-p]").forEach(el => el.addEventListener("click", () => { demo.period = el.dataset.p; renderDemo(); }));
-  } else if (demo.tab === "system") {
-    const usedGB = (24 * curMem / 100).toFixed(2);
-    const freeGB = (24 - Number(usedGB)).toFixed(2);
-    demoBody.innerHTML = `
-      <div class="g-card g-card-tint-cpu">
-        <div class="g-top">
-          <div>
-            <div class="g-eyebrow">Apple M4 Pro</div>
-            <div class="g-big">${curCpu}%</div>
-          </div>
-          <div style="text-align:right">
-            <span class="g-badge g-badge-blue">8P + 4E · 12${en ? " Cores" : "核"}</span>
-            <div class="g-legend" style="justify-content:flex-end;margin-top:6px">
-              <span><i class="g-dot" style="background:#3898ff"></i>${en ? "User" : "用户"} ${curUser}%</span>
-              <span><i class="g-dot" style="background:#ff5c66"></i>${en ? "Sys" : "系统"} ${curSys}%</span>
-            </div>
-          </div>
-        </div>
-        <div class="g-cores">
-          ${demo.cores.map((v, i) => `<div class="g-core"><div class="g-core-track"><div class="g-core-fill" style="height:${Math.max(10, v)}%"></div></div><span>${i + 1}</span></div>`).join("")}
-        </div>
-        <div class="g-row" style="font-size:10.5px;color:var(--gp-sub)"><span>2.4 / 2.1 / 1.9</span><span>${en ? "Up 10d 10h" : "开机 10天10时"}</span></div>
-      </div>
-      <div class="g-grid2">
-        <div class="g-card g-card-tint-mem" style="margin:0">
-          <div class="g-row"><strong style="font-size:12px">${en ? "Memory" : "内存"}</strong><span class="g-badge g-badge-ok">${en ? "Normal" : "正常"}</span></div>
-          <div class="g-ring-wrap">
-            <svg class="g-ring" viewBox="0 0 60 60">
-              <circle cx="30" cy="30" r="23" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="6"/>
-              <circle cx="30" cy="30" r="23" fill="none" stroke="#3898ff" stroke-width="6" stroke-dasharray="50 145" stroke-linecap="round" transform="rotate(-90 30 30)"/>
-              <circle cx="30" cy="30" r="23" fill="none" stroke="#ff923c" stroke-width="6" stroke-dasharray="22 145" stroke-dashoffset="-53" stroke-linecap="round" transform="rotate(-90 30 30)"/>
-              <circle cx="30" cy="30" r="23" fill="none" stroke="#a855f7" stroke-width="6" stroke-dasharray="26 145" stroke-dashoffset="-78" stroke-linecap="round" transform="rotate(-90 30 30)"/>
-              <text x="30" y="30" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="700" fill="currentColor">${curMem}%</text>
-            </svg>
-            <div style="font-size:10px;color:var(--gp-sub);line-height:1.5">
-              <div style="font-size:12.5px;font-weight:700;color:var(--gp-ink)">${usedGB} GB</div>
-              <div>${en ? "Free" : "可用"} ${freeGB} GB</div>
-              <div>${en ? "Swap" : "交换"} 1.82 GB</div>
-            </div>
-          </div>
-        </div>
-        <div class="g-card g-card-tint-gpu" style="margin:0">
-          <div class="g-row"><strong style="font-size:12px">GPU</strong><span class="g-badge g-badge-ok">${en ? "Nominal" : "温控正常"}</span></div>
-          <div class="g-big" style="font-size:23px;margin:8px 0 6px">${curGpu}%</div>
-          <div class="g-bar"><i style="width:${curGpu}%;background:#6366f1"></i></div>
-          <div class="g-row" style="font-size:9.5px;color:var(--gp-sub);margin-top:8px"><span>${en ? "VRAM" : "显存"} 1.24 GB</span><span>${en ? "Render" : "渲染"} ${curGpu}%</span></div>
-        </div>
-      </div>
-      <div class="g-card" style="margin-top:8px">
-        <div class="g-grid2" style="margin:0">
-          <div class="g-kv"><span>${en ? "App" : "应用"}</span><span>7.82 GB</span></div>
-          <div class="g-kv"><span>${en ? "Wired" : "联动"}</span><span>3.48 GB</span></div>
-          <div class="g-kv"><span>${en ? "Compressed" : "压缩"}</span><span>4.96 GB</span></div>
-          <div class="g-kv"><span>${en ? "Cached" : "缓存"}</span><span>5.40 GB</span></div>
-        </div>
-      </div>`;
-  } else if (demo.tab === "power") {
-    demoBody.innerHTML = `
-      <div class="g-card g-card-tint-bat">
-        <div class="g-eyebrow">${en ? "Charged" : "已充满"}</div>
-        <div class="g-big">100%</div>
-        <div class="g-bar" style="height:6px;margin:10px 0"><i style="width:100%;background:#2dd47a"></i></div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
-          <div class="g-card" style="margin:0;padding:7px 9px"><div style="font-size:9.5px;color:var(--gp-sub)">${en ? "Battery" : "电池功率"}</div><strong style="font-size:12.5px">0.0 W</strong></div>
-          <div class="g-card" style="margin:0;padding:7px 9px"><div style="font-size:9.5px;color:var(--gp-sub)">${en ? "Adapter" : "适配器"}</div><strong style="font-size:12.5px">68 W</strong></div>
-          <div class="g-card" style="margin:0;padding:7px 9px"><div style="font-size:9.5px;color:var(--gp-sub)">${en ? "Cycles" : "循环"}</div><strong style="font-size:12.5px">42</strong></div>
-        </div>
-      </div>
-      <div class="g-card g-card-tint-bat">
-        <div class="g-row"><strong style="font-size:12.5px">${en ? "Health & Capacity" : "健康与容量"}</strong><span class="g-badge g-badge-ok">${en ? "Normal" : "状况正常"}</span></div>
-        <div class="g-ring-wrap" style="margin-top:10px">
-          <svg class="g-ring" viewBox="0 0 60 60">
-            <circle cx="30" cy="30" r="23" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="6"/>
-            <circle cx="30" cy="30" r="23" fill="none" stroke="#2dd47a" stroke-width="6" stroke-dasharray="145 145" transform="rotate(-90 30 30)"/>
-            <text x="30" y="30" text-anchor="middle" dominant-baseline="central" font-size="11.5" font-weight="700" fill="currentColor">100%</text>
-          </svg>
-          <div style="flex:1">
-            <div class="g-kv"><span>${en ? "Max Capacity" : "最大容量"}</span><span>100%</span></div>
-            <div class="g-kv"><span>${en ? "Current / Full" : "剩余 / 满充"}</span><span>6129 / 6129 mAh</span></div>
-            <div class="g-kv"><span>${en ? "Design" : "设计容量"}</span><span>6249 mAh</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="g-card">
-        <div class="g-row"><strong style="font-size:12px">${en ? "Bluetooth Peripherals" : "蓝牙外设"}</strong><span style="font-size:10.5px;color:var(--gp-sub)">AirPods Pro · 88%</span></div>
-        <div class="g-bar" style="margin-top:8px"><i style="width:88%;background:#2dd47a"></i></div>
-      </div>`;
-  } else if (demo.tab === "sensors") {
-    demoBody.innerHTML = `
-      <div class="g-row" style="margin-bottom:8px">
-        <strong style="font-size:12.5px">${en ? "Live Sensors" : "实时传感器"} <span style="font-weight:400;color:var(--gp-sub);font-size:10.5px">${tNow}</span></strong>
-        <div class="g-pills" style="grid-template-columns:1fr 1fr;width:72px;margin:0">
-          <button type="button" data-unit="c" class="${!demo.fahrenheit ? "is-active" : ""}">°C</button>
-          <button type="button" data-unit="f" class="${demo.fahrenheit ? "is-active" : ""}">°F</button>
-        </div>
-      </div>
-      <div class="g-grid2" style="margin-top:0">
-        <div class="g-tile"><span class="g-eyebrow">${en ? "CPU Hotspot" : "CPU 热点"}</span><div class="g-tile-val">${fmtTemp(demo.tempCpu)}</div><div class="g-bar"><i style="width:${Math.round(demo.tempCpu)}%;background:#ff923c"></i></div><div class="g-tile-sub">${en ? "Read-only SMC" : "只读实时"}</div></div>
-        <div class="g-tile"><span class="g-eyebrow">${en ? "GPU Cluster" : "GPU 集群"}</span><div class="g-tile-val">${fmtTemp(demo.tempGpu)}</div><div class="g-bar"><i style="width:${Math.round(demo.tempGpu)}%;background:#22d3aa"></i></div><div class="g-tile-sub">3 ${en ? "zones" : "路"}</div></div>
-        <div class="g-tile"><span class="g-eyebrow">NAND</span><div class="g-tile-val">${fmtTemp(demo.tempNand)}</div><div class="g-bar"><i style="width:30%;background:#22d3aa"></i></div><div class="g-tile-sub">${en ? "Read-only HID" : "只读实时"}</div></div>
-        <div class="g-tile"><span class="g-eyebrow">${en ? "Battery" : "电池温度"}</span><div class="g-tile-val">${fmtTemp(demo.tempBat)}</div><div class="g-bar"><i style="width:45%;background:#22d3aa"></i></div><div class="g-tile-sub">6 ${en ? "zones" : "路"}</div></div>
-      </div>
-      <div class="g-grid2">
-        <div class="g-card g-card-tint-bat" style="margin:0">
-          <div class="g-row"><span class="g-eyebrow">${en ? "Fans" : "风扇"}</span><span style="font-size:9.5px;color:var(--gp-sub)">2</span></div>
-          <div class="g-tile-val" style="margin:6px 0">${en ? "Silent" : "静音"}</div>
-          <div class="g-kv" style="font-size:10.5px"><span>F1</span><span>0 RPM</span></div>
-          <div class="g-kv" style="font-size:10.5px"><span>F2</span><span>0 RPM</span></div>
-        </div>
-        <div class="g-card g-card-tint-up" style="margin:0">
-          <div class="g-eyebrow">${en ? "System Power" : "整机功耗"}</div>
-          <div class="g-tile-val" style="margin:6px 0">${demo.watts.toFixed(1)} W</div>
-          <div style="font-size:10px;color:var(--gp-sub);line-height:1.55">DC ${(demo.watts + 2.6).toFixed(1)} W<br>20.38 V</div>
-        </div>
-      </div>`;
-    demoBody.querySelectorAll("[data-unit]").forEach(btn => btn.addEventListener("click", () => {
-      demo.fahrenheit = btn.dataset.unit === "f";
-      renderDemo();
-    }));
-  } else if (demo.tab === "processes") {
-    const data = {
-      cpu: [["Xcode", (curCpu * 0.42).toFixed(1) + "%", 88], ["Safari", (curCpu * 0.24).toFixed(1) + "%", 52], ["WindowServer", (curCpu * 0.16).toFixed(1) + "%", 36], ["Finder", "1.4%", 14], ["Mail", "0.8%", 9]],
-      mem: [["Safari", "2.48 GB", 86], ["Xcode", "2.12 GB", 74], ["WindowServer", "1.14 GB", 40], ["Notes", "412 MB", 18], ["Finder", "286 MB", 12]],
-      disk: [["Xcode", "1.4 MB/s", 84], ["Safari", "420 KB/s", 34], ["Spotlight", "210 KB/s", 22], ["Mail", "84 KB/s", 12], ["Finder", "42 KB/s", 8]],
-      net: [["Safari", fmtRateKB(curDown * 0.65), 82], ["App Store", fmtRateKB(curDown * 0.22), 34], ["Mail", fmtRateKB(curDown * 0.08), 16], ["iCloud", "1.4 KB/s", 10], ["Calendar", "0.6 KB/s", 6]]
-    };
-    const colors = { cpu: "#3898ff", mem: "#a855f7", disk: "#38bdf8", net: "#22d3aa" };
-    const rows = data[demo.procSort] || data.cpu;
-    demoBody.innerHTML = `
-      <div class="g-pills" style="grid-template-columns:repeat(4,1fr);margin:0 0 8px">
-        <button type="button" data-ps="cpu" class="${demo.procSort === "cpu" ? "is-active" : ""}">CPU</button>
-        <button type="button" data-ps="mem" class="${demo.procSort === "mem" ? "is-active" : ""}">${en ? "Memory" : "内存"}</button>
-        <button type="button" data-ps="disk" class="${demo.procSort === "disk" ? "is-active" : ""}">${en ? "Disk" : "磁盘"}</button>
-        <button type="button" data-ps="net" class="${demo.procSort === "net" ? "is-active" : ""}">${en ? "Net" : "网络"}</button>
-      </div>
-      <div class="g-card">
-        <div class="g-proc">
-          ${rows.map(([n, v, pct]) => `
-            <div class="g-proc-row">
-              <div class="g-proc-top"><span>${n}</span><span>${v}</span></div>
-              <div class="g-bar" style="height:3px"><i style="width:${pct}%;background:${colors[demo.procSort]}"></i></div>
-            </div>`).join("")}
-        </div>
-      </div>`;
-    demoBody.querySelectorAll("[data-ps]").forEach(btn => btn.addEventListener("click", () => {
-      demo.procSort = btn.dataset.ps;
-      renderDemo();
-    }));
-  } else if (demo.tab === "network") {
-    demoBody.innerHTML = `
-      <div class="g-row" style="margin-bottom:8px">
-        <div style="display:flex;gap:6px"><span class="g-badge g-badge-ok">${en ? "Wi-Fi Connected" : "Wi-Fi 已连接"}</span><span class="g-badge g-badge-indigo">VPN</span></div>
-        <button type="button" id="demoResetNet" style="font-size:11px;color:var(--gp-active);font-weight:560">${en ? "Reset" : "重置累计"}</button>
-      </div>
-      <div class="g-grid2" style="margin-top:0">
-        <div class="g-tile"><span class="g-eyebrow">↓ ${en ? "Download" : "实时下载"}</span><div class="g-tile-val">${fmtRateKB(curDown)}</div><div class="g-tile-sub">${en ? "Total" : "累计"} ${demo.rxTotalKB} KB</div></div>
-        <div class="g-tile"><span class="g-eyebrow">↑ ${en ? "Upload" : "实时上传"}</span><div class="g-tile-val">${fmtRateKB(curUp)}</div><div class="g-tile-sub">${en ? "Total" : "累计"} ${demo.txTotalKB} KB</div></div>
-      </div>
-      <div class="g-card g-card-tint-net" style="margin-top:8px">
-        <div class="g-row" style="margin-bottom:6px"><strong style="font-size:12px">${en ? "Wi-Fi RF" : "Wi-Fi 无线射频"}</strong><span class="g-badge g-badge-teal">Wi-Fi 6</span></div>
-        <div class="g-kv"><span>${en ? "Signal" : "信号强度"}</span><span>-60 dBm · ${en ? "Good" : "良好"}</span></div>
-        <div class="g-bar" style="margin:4px 0 6px"><i style="width:68%;background:#2dd47a"></i></div>
-        <div class="g-grid2" style="margin:0">
-          <div class="g-kv"><span>${en ? "Rate" : "协商速率"}</span><span>1200 Mbps</span></div>
-          <div class="g-kv"><span>SNR</span><span>33 dB</span></div>
-        </div>
-        <div class="g-kv"><span>${en ? "Channel" : "频段与频宽"}</span><span>5 GHz · Ch 44 · 160 MHz</span></div>
-      </div>
-      <div class="g-card">
-        <div class="g-row">
-          <span style="font-size:12px">${en ? "Latency Probe" : "延迟探测"} ${demo.pingOn ? `<strong style="color:#22d3aa;margin-left:6px">${demo.latency} ms</strong>` : ""}</span>
-          <button type="button" id="demoPingToggle" class="g-toggle ${demo.pingOn ? "is-on" : ""}" aria-label="延迟探测"></button>
-        </div>
-        <div class="g-row" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--gp-card-line)">
-          <span style="font-size:12px">${en ? "Local IP" : "显示本机 IP 地址"} ${demo.showIP ? `<code style="margin-left:6px;font-size:10.5px;opacity:.75">192.168.1.42</code>` : ""}</span>
-          <button type="button" id="demoIPToggle" class="g-toggle ${demo.showIP ? "is-on" : ""}" aria-label="显示本机 IP"></button>
-        </div>
-      </div>`;
-    $("demoResetNet").addEventListener("click", () => { demo.rxTotalKB = 0; demo.txTotalKB = 0; renderDemo(); });
-    $("demoPingToggle").addEventListener("click", () => { demo.pingOn = !demo.pingOn; renderDemo(); });
-    $("demoIPToggle").addEventListener("click", () => { demo.showIP = !demo.showIP; renderDemo(); });
-  } else if (demo.tab === "clocks") {
-    const base = new Date(Date.now() + demo.clockOffset * 3600000);
-    const fmtTZ = tz => {
-      try { return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz, hour12: false }).format(base); }
-      catch { return base.toTimeString().slice(0, 5); }
-    };
-    const year = base.getFullYear(), month = base.getMonth(), today = new Date().getDate();
-    const first = new Date(year, month, 1);
-    const offset = (first.getDay() + 6) % 7;
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const prevDays = new Date(year, month, 0).getDate();
-    const headers = en ? ["W", "M", "T", "W", "T", "F", "S", "S"] : ["周", "一", "二", "三", "四", "五", "六", "日"];
-    let cells = headers.map(h => `<div class="g-cal-hd">${h}</div>`).join("");
-    let dayCounter = 1 - offset;
-    for (let r = 0; r < 5; r++) {
-      cells += `<div class="g-cal-wk">W${49 + r}</div>`;
-      for (let c = 0; c < 7; c++) {
-        let label = dayCounter, dim = false;
-        if (dayCounter < 1) { label = prevDays + dayCounter; dim = true; }
-        else if (dayCounter > daysInMonth) { label = dayCounter - daysInMonth; dim = true; }
-        const isToday = !dim && label === today && demo.clockOffset === 0;
-        cells += `<div class="g-cal-day ${dim ? "is-dim" : ""} ${isToday ? "is-today" : ""}">${label}</div>`;
-        dayCounter++;
-      }
-    }
-    demoBody.innerHTML = `
-      <div class="g-card g-card-tint-gpu">
-        <div class="g-top">
-          <div>
-            <div class="g-eyebrow">${year}-${String(month + 1).padStart(2, "0")}-${String(base.getDate()).padStart(2, "0")} ${demo.clockOffset ? `(${demo.clockOffset > 0 ? "+" : ""}${demo.clockOffset}h)` : ""}</div>
-            <div class="g-big">${base.toTimeString().slice(0, 5)}</div>
-          </div>
-          <div style="text-align:right;font-size:10px;color:var(--gp-sub);line-height:1.6">
-            <div>${en ? "Full Moon 100%" : "满月 100%"}</div>
-            <div>☀ 06:49 · 16:56</div>
-          </div>
-        </div>
-        <div style="margin:8px 0;padding-top:8px;border-top:1px solid var(--gp-card-line)">
-          <div class="g-kv"><span>${en ? "Shanghai" : "上海"}</span><span>${fmtTZ("Asia/Shanghai")}</span></div>
-          <div class="g-kv"><span>${en ? "London (-8h)" : "伦敦 (-8h)"}</span><span>${fmtTZ("Europe/London")}</span></div>
-          <div class="g-kv"><span>${en ? "New York (-13h)" : "纽约 (-13h)"}</span><span>${fmtTZ("America/New_York")}</span></div>
-        </div>
-        <div class="g-row">
-          <input type="range" class="g-slider" id="demoClockSlider" min="-12" max="12" step="1" value="${demo.clockOffset}" aria-label="时差换算">
-          <button type="button" id="demoClockReset" style="font-size:10.5px;color:var(--gp-active);font-weight:560">${en ? "Reset" : "重置"}</button>
-        </div>
-      </div>
-      <div class="g-card">
-        <div class="g-row"><strong style="font-size:12.5px">${year} / ${month + 1}</strong><span style="font-size:10px;color:var(--gp-sub)">${en ? "Week numbers" : "含周数"}</span></div>
-        <div class="g-cal">${cells}</div>
-      </div>`;
-    $("demoClockSlider").addEventListener("input", e => { demo.clockOffset = Number(e.target.value); renderDemo(); });
-    $("demoClockReset").addEventListener("click", () => { demo.clockOffset = 0; renderDemo(); });
-  }
-}
-
-function tickDemo() {
-  if (demo.paused) return;
-  const jitter = (v, d, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v + (Math.random() - 0.5) * d)));
-  const nextCpu = jitter(demo.cpuSeries[demo.cpuSeries.length - 1], 8, 6, 32);
-  const nextSys = Math.max(2, Math.min(nextCpu - 2, Math.round(nextCpu * (0.25 + Math.random() * 0.14))));
-  demo.cpuSeries.push(nextCpu); demo.cpuSeries.shift();
-  demo.sysSeries.push(nextSys); demo.sysSeries.shift();
-  demo.memSeries.push(jitter(demo.memSeries[demo.memSeries.length - 1], 2, 64, 74)); demo.memSeries.shift();
-  const nextDown = jitter(demo.downSeries[demo.downSeries.length - 1], 34, 4, 72);
-  const nextUp = jitter(demo.upSeries[demo.upSeries.length - 1], 16, 2, 32);
-  demo.downSeries.push(nextDown); demo.downSeries.shift();
-  demo.upSeries.push(nextUp); demo.upSeries.shift();
-  demo.rxTotalKB += Math.round(nextDown * 1.4);
-  demo.txTotalKB += Math.round(nextUp * 1.4);
-  demo.gpuSeries.push(jitter(demo.gpuSeries[demo.gpuSeries.length - 1], 8, 3, 28)); demo.gpuSeries.shift();
-  demo.readSeries.push(Math.max(0.3, Math.min(8.5, Number((demo.readSeries[demo.readSeries.length - 1] + (Math.random() - 0.5) * 2.8).toFixed(1))))); demo.readSeries.shift();
-  demo.writeSeries.push(Math.max(0.2, Math.min(4.2, Number((demo.writeSeries[demo.writeSeries.length - 1] + (Math.random() - 0.5) * 1.2).toFixed(1))))); demo.writeSeries.shift();
-  demo.cores = demo.cores.map((c, i) => jitter(c, i < 4 ? 18 : 10, 4, i < 4 ? 54 : 26));
-  demo.tempCpu = Math.max(58, Math.min(78, demo.tempCpu + (Math.random() - 0.5) * 2.2));
-  demo.tempGpu = Math.max(44, Math.min(56, demo.tempGpu + (Math.random() - 0.5) * 1.4));
-  demo.watts = Math.max(9.5, Math.min(22.0, demo.watts + (Math.random() - 0.5) * 2.4));
-  demo.latency = jitter(demo.latency, 6, 12, 32);
-  renderDemo();
+/* ======================== HERO SUBTLE SCROLL PARALLAX ======================== */
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+const heroShots = [$("heroShotDark"), $("heroShotLight")];
+function updateHeroMotion() {
+  if (reduceMotion && reduceMotion.matches) return;
+  const p = Math.max(0, Math.min(1, window.scrollY / 520));
+  const scale = (1 + p * 0.035).toFixed(4);
+  const y = (-p * 14).toFixed(1);
+  for (const img of heroShots) img.style.transform = `translate3d(0,${y}px,0) scale(${scale})`;
 }
 
 /* ======================== APPLE-STYLE SCROLL-DRIVEN HORIZONTAL REEL ======================== */
@@ -1868,15 +959,15 @@ const reelCards = [...reelRail.querySelectorAll(".reel-card")];
 const reelDotsWrap = $("reelDots");
 const reelPrev = $("reelPrev");
 const reelNext = $("reelNext");
-const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
 let reelIndex = 0;
-let reelRaf = 0;
+let scrollRaf = 0;
 
 reelCards.forEach((_, i) => {
   const dot = document.createElement("button");
   dot.type = "button";
   dot.className = "reel-dot" + (i === 0 ? " is-active" : "");
   dot.setAttribute("aria-label", `Slide ${i + 1}`);
+  dot.innerHTML = '<span class="reel-dot-fill"></span>';
   dot.addEventListener("click", () => scrollToSlide(i));
   reelDotsWrap.appendChild(dot);
 });
@@ -1885,13 +976,9 @@ const reelDots = [...reelDotsWrap.children];
 function isDesktopReel() {
   return window.innerWidth > 860 && !(reduceMotion && reduceMotion.matches);
 }
-
 function maxHorizontalShift() {
-  const winW = reelWindow.clientWidth;
-  const railW = reelRail.scrollWidth;
-  return Math.max(0, railW - winW);
+  return Math.max(0, reelRail.scrollWidth - reelWindow.clientWidth);
 }
-
 function setActiveSlideUI(idx) {
   reelIndex = idx;
   reelCards.forEach((c, i) => c.classList.toggle("is-current", i === idx));
@@ -1899,28 +986,25 @@ function setActiveSlideUI(idx) {
   reelPrev.disabled = idx <= 0;
   reelNext.disabled = idx >= reelCards.length - 1;
 }
-
 function updateReelOnScroll() {
-  reelRaf = 0;
   if (!isDesktopReel()) {
     reelRail.style.transform = "";
     return;
   }
   const rect = reelTrack.getBoundingClientRect();
-  const stickyH = window.innerHeight - 62;
+  const stickyH = window.innerHeight - 52;
   const scrollable = Math.max(1, reelTrack.offsetHeight - stickyH);
-  const progress = Math.max(0, Math.min(1, (62 - rect.top) / scrollable));
+  const progress = Math.max(0, Math.min(1, (52 - rect.top) / scrollable));
   const shift = progress * maxHorizontalShift();
   reelRail.style.transform = `translate3d(${-shift.toFixed(1)}px,0,0)`;
   const idx = Math.round(progress * (reelCards.length - 1));
   if (idx !== reelIndex) setActiveSlideUI(idx);
 }
-
 function scrollToSlide(idx) {
   const clamped = Math.max(0, Math.min(reelCards.length - 1, idx));
   if (isDesktopReel()) {
-    const trackTop = reelTrack.getBoundingClientRect().top + window.scrollY - 62;
-    const stickyH = window.innerHeight - 62;
+    const trackTop = reelTrack.getBoundingClientRect().top + window.scrollY - 52;
+    const stickyH = window.innerHeight - 52;
     const scrollable = Math.max(1, reelTrack.offsetHeight - stickyH);
     const targetY = trackTop + (clamped / (reelCards.length - 1)) * scrollable;
     window.scrollTo({ top: targetY, behavior: "smooth" });
@@ -1934,11 +1018,15 @@ function scrollToSlide(idx) {
 reelPrev.addEventListener("click", () => scrollToSlide(reelIndex - 1));
 reelNext.addEventListener("click", () => scrollToSlide(reelIndex + 1));
 
+function onFrameScroll() {
+  scrollRaf = 0;
+  updateHeroMotion();
+  updateReelOnScroll();
+}
 window.addEventListener("scroll", () => {
-  if (!reelRaf) reelRaf = requestAnimationFrame(updateReelOnScroll);
+  if (!scrollRaf) scrollRaf = requestAnimationFrame(onFrameScroll);
 }, { passive: true });
 window.addEventListener("resize", () => {
-  positionLens(undefined, false);
   updateReelOnScroll();
 });
 reelWindow.addEventListener("scroll", () => {
@@ -1951,6 +1039,47 @@ reelWindow.addEventListener("scroll", () => {
   });
   if (best !== reelIndex) setActiveSlideUI(best);
 }, { passive: true });
+
+/* ======================== APPLE-STYLE "CLOSER LOOK" EXPLORER ======================== */
+const closerItems = [...document.querySelectorAll("#closerList .closer-item")];
+const closerShot = $("closerShot");
+let swapTimer = null;
+closerItems.forEach(item => {
+  const btn = item.querySelector(".closer-trigger");
+  btn.addEventListener("click", () => {
+    if (item.classList.contains("is-open")) return;
+    closerItems.forEach(other => {
+      const open = other === item;
+      other.classList.toggle("is-open", open);
+      other.querySelector(".closer-trigger").setAttribute("aria-expanded", String(open));
+    });
+    const nextSrc = item.dataset.img;
+    if (nextSrc && closerShot.getAttribute("src") !== nextSrc) {
+      clearTimeout(swapTimer);
+      closerShot.classList.add("is-swapping");
+      swapTimer = setTimeout(() => {
+        closerShot.src = nextSrc;
+        closerShot.onload = () => closerShot.classList.remove("is-swapping");
+        setTimeout(() => closerShot.classList.remove("is-swapping"), 180);
+      }, 150);
+    }
+  });
+});
+
+/* ======================== SCROLL REVEAL ======================== */
+if ("IntersectionObserver" in window && !(reduceMotion && reduceMotion.matches)) {
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (e.isIntersecting) {
+        e.target.classList.add("is-in");
+        io.unobserve(e.target);
+      }
+    }
+  }, { threshold: 0.14 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+} else {
+  document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-in"));
+}
 
 /* ======================== I18N ======================== */
 function renderLanguage(code) {
@@ -1969,14 +1098,11 @@ function renderLanguage(code) {
     const key = el.dataset.t;
     if (Object.hasOwn(t, key)) el.textContent = t[key];
   }
-  demoGroupBtn.textContent = demo.group === "common" ? t.btnHardware : t.btnCommon;
-  demoStatusText.textContent = demo.paused ? t.demoPaused : t.demoLive;
 
   const openStates = [...$("answers").children].map(d => d.open);
   $("answers").innerHTML = t.questions.map(([q, a], i) =>
     "<details" + (openStates[i] ? " open" : "") + "><summary>" + q + "</summary><p>" + a + "</p></details>"
   ).join("");
-  renderDemo();
 }
 
 function openLanguages(target) {
@@ -2020,12 +1146,10 @@ document.addEventListener("pointerdown", dismiss);
 document.addEventListener("focusin", dismiss);
 window.addEventListener("blur", () => closeLanguages(false));
 
-syncPanelTheme();
 renderLanguage(lang);
-positionLens(undefined, false);
 setActiveSlideUI(0);
+updateHeroMotion();
 updateReelOnScroll();
-setInterval(tickDemo, 2000);
 </script>
 </body>
 </html>
