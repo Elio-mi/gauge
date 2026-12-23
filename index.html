@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="为 macOS 26 Liquid Glass 打造的原生菜单栏系统监控工具。实时查看 CPU、内存、GPU、温度传感器、风扇功耗、网络射频与世界时钟，回看 30 天本机历史。">
+<meta name="description" content="轻巧的 Mac 菜单栏系统监控工具。实时查看 CPU、内存、GPU、温度风扇、网络状态与世界时钟，回看 30 天本机历史。">
 <title>Gauge for Mac · 一眼看懂 Mac 的状态</title>
 <link rel="icon" type="image/png" href="/media/gauge.png?v=022r1">
 <style>
@@ -663,9 +663,9 @@ footer{
 
 <main class="shell">
   <section class="hero">
-    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Gauge for Mac · macOS 26 Liquid Glass</span></div>
+    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span>Gauge for Mac</span></div>
     <h1><span data-t="heroTitle1">一眼看懂</span><br><span data-t="heroTitle2">Mac 的状态。</span></h1>
-    <p class="lead" data-t="heroLead">为 macOS 26 液态玻璃原生打造的系统监控。在顶部状态栏一眼掌握 CPU、内存与网速，点开胶囊导航即可查看实时曲线、传感器温度、Wi-Fi 射频与 30 天本机历史。</p>
+    <p class="lead" data-t="heroLead">轻巧的 Mac 菜单栏系统监控。随时查看 CPU、内存、温度风扇、网络状态与 30 天本机历史。</p>
     <div class="actions">
       <a class="cta" id="macPlatform" href="https://github.com/Elio-mi/gauge/releases/download/v0.2.2/Gauge-v0.2.2.dmg">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
@@ -726,31 +726,31 @@ footer{
             <button type="button" id="barMin" aria-pressed="false" data-t="barMinimal">极简状态栏</button>
           </div>
         </div>
-        <p class="stage-caption" data-t="heroCaption">原生 Liquid Glass 胶囊导航（支持按住拖切）· 实时双色曲线与 30 天本机历史</p>
+        <p class="stage-caption" data-t="heroCaption">实时监控曲线 · 支持回看 1 小时 / 24 小时 / 7 天 / 30 天本机历史</p>
       </div>
     </div>
   </section>
 
   <section class="pillar-strip" aria-label="核心亮点">
     <div class="pillar">
-      <div class="pillar-kicker">Liquid Glass</div>
-      <h3 data-t="p1Title">原生液态玻璃胶囊</h3>
-      <p data-t="p1Desc">同心 R22/R12 连续圆角与弹性透镜滑块，支持点击与按住左右拖动切换页签。</p>
+      <div class="pillar-kicker" data-t="p1Kicker">菜单栏</div>
+      <h3 data-t="p1Title">7 项模块自由组合</h3>
+      <p data-t="p1Desc">CPU、内存、网速、磁盘、温度、电池与时钟按需开关排序，支持招牌与极简两种风格。</p>
     </div>
     <div class="pillar">
-      <div class="pillar-kicker">Menu Bar</div>
-      <h3 data-t="p2Title">招牌与极简双模式</h3>
-      <p data-t="p2Desc">CPU/RAM 双色进度条与紧凑网速常驻顶部，7 大模块自由开关与排序。</p>
+      <div class="pillar-kicker" data-t="p2Kicker">系统与硬件</div>
+      <h3 data-t="p2Title">性能与能耗一目了然</h3>
+      <p data-t="p2Desc">覆盖逐核负载、内存压力、GPU 显存、磁盘读写、电池健康与蓝牙外设电量。</p>
     </div>
     <div class="pillar">
-      <div class="pillar-kicker">Sensors & RF</div>
-      <h3 data-t="p3Title">温度、风扇与射频</h3>
-      <p data-t="p3Desc">只读读取 AppleSMC 温区、双风扇转速、整机功耗与 Wi-Fi 6 信号信道。</p>
+      <div class="pillar-kicker" data-t="p3Kicker">传感与网络</div>
+      <h3 data-t="p3Title">温度、风扇与 Wi-Fi</h3>
+      <p data-t="p3Desc">只读监测各区温度、风扇转速、整机功耗，以及 Wi-Fi 信号强度、信道与延迟。</p>
     </div>
     <div class="pillar">
-      <div class="pillar-kicker">100% Local</div>
+      <div class="pillar-kicker" data-t="p4Kicker">隐私与性能</div>
       <h3 data-t="p4Title">纯本机零上传</h3>
-      <p data-t="p4Desc">原生 Swift 构建，关闭面板自动暂停渲染，30 天历史存本机 SQLite 并可导出 CSV。</p>
+      <p data-t="p4Desc">原生 Swift 编写，关闭面板自动暂停绘图；30 天历史存本机 SQLite 并支持导出 CSV。</p>
     </div>
   </section>
 
@@ -761,12 +761,12 @@ footer{
           <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>
           <span data-t="s1Tag">系统与内存</span>
         </div>
-        <h2 data-t="s1Title">逐核柱状负载与环形内存分布</h2>
-        <p data-t="s1Desc">实时展开每颗性能核与能效核的占用柱状图，并排呈现平均负载与已开机时长。下方以同宽 Bento 卡片直观对比内存压力环与 GPU 占用、显存及温控状态。</p>
+        <h2 data-t="s1Title">逐核负载与内存压力，清晰呈现</h2>
+        <p data-t="s1Desc">实时展开每颗性能核与能效核的占用情况，并排查看平均负载与已开机时长。下方直接呈现内存分布、内存压力、交换空间及 GPU 占用与显存状态。</p>
         <ul class="points">
-          <li data-t="s1P1">P/E 核逐核实时监控</li>
-          <li data-t="s1P2">内存环形分布与压力</li>
-          <li data-t="s1P3">GPU 显存与温控状态</li>
+          <li data-t="s1P1">P/E 核逐核负载</li>
+          <li data-t="s1P2">内存压力与压缩</li>
+          <li data-t="s1P3">GPU 显存与温控</li>
         </ul>
       </div>
       <figure class="story-media">
@@ -780,11 +780,11 @@ footer{
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
           <span data-t="s2Tag">传感、风扇与功耗</span>
         </div>
-        <h2 data-t="s2Title">多路温区、风扇转速与整机功耗</h2>
-        <p data-t="s2Desc">通过只读 AppleSMC 与系统 HID 服务实时读取 CPU 热点、GPU 集群、NAND 闪存与电池温度，并排展示双风扇实时转速与整机功耗（W），一键切换 °C / °F。</p>
+        <h2 data-t="s2Title">芯片温度、风扇转速与整机功耗</h2>
+        <p data-t="s2Desc">通过只读 AppleSMC 与系统 HID 服务实时读取 CPU 热点、GPU 集群、NAND 闪存与电池温度，同步查看双风扇转速与整机功耗（W），一键切换 °C / °F。</p>
         <ul class="points">
-          <li data-t="s2P1">2×2 温区卡片</li>
-          <li data-t="s2P2">只读风扇 RPM 监测</li>
+          <li data-t="s2P1">多路温区监测</li>
+          <li data-t="s2P2">只读风扇 RPM</li>
           <li data-t="s2P3">整机功耗与 DC 输入</li>
         </ul>
       </div>
@@ -797,13 +797,13 @@ footer{
       <div class="story-copy">
         <div class="story-tag">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>
-          <span data-t="s3Tag">网络与无线射频</span>
+          <span data-t="s3Tag">网络与无线</span>
         </div>
-        <h2 data-t="s3Title">Wi-Fi 射频、延迟探测与分进程网速</h2>
-        <p data-t="s3Desc">实时呈现下载与上传速率及会话累计流量，自动识别 Wi-Fi 代际、信号强度（RSSI）、协商速率、信噪比、频段与 VPN 状态；支持按需延迟探测、公网 IP 查询与直达按进程网速排行。</p>
+        <h2 data-t="s3Title">实时网速、Wi-Fi 信号与延迟探测</h2>
+        <p data-t="s3Desc">实时呈现上传下载速率与会话累计流量，自动识别 Wi-Fi 代际、信号强度、协商速率、信噪比、频段与 VPN 状态；支持按需延迟探测、公网 IP 查询与按进程网速排行。</p>
         <ul class="points">
-          <li data-t="s3P1">Wi-Fi 射频与信噪比</li>
-          <li data-t="s3P2">VPN 识别与延迟探测</li>
+          <li data-t="s3P1">Wi-Fi 信号与信噪比</li>
+          <li data-t="s3P2">VPN 与延迟探测</li>
           <li data-t="s3P3">IP 隐私默认隐藏</li>
         </ul>
       </div>
@@ -816,14 +816,14 @@ footer{
       <div class="story-copy">
         <div class="story-tag">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-          <span data-t="s4Tag">世界时钟与月历</span>
+          <span data-t="s4Tag">世界时钟与日历</span>
         </div>
-        <h2 data-t="s4Title">滑块换算全球时区，同屏月相与月历</h2>
-        <p data-t="s4Desc">拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，右上角集成月相与日出日落时间。下方原生毛玻璃月历支持周数显示、快速回到今天及按需连接系统近期日程。</p>
+        <h2 data-t="s4Title">跨时区换算、月相日出与月历</h2>
+        <p data-t="s4Desc">拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，同时查看月相与日出日落时间。内置带周数的月历，支持快速回到今天及按需连接系统近期日程。</p>
         <ul class="points">
-          <li data-t="s4P1">多城市时差滑块换算</li>
+          <li data-t="s4P1">多城市时差换算</li>
           <li data-t="s4P2">月相与日出日落</li>
-          <li data-t="s4P3">带周数毛玻璃月历</li>
+          <li data-t="s4P3">带周数月历与日程</li>
         </ul>
       </div>
       <figure class="story-media">
@@ -835,13 +835,13 @@ footer{
       <div class="story-copy">
         <div class="story-tag">
           <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h4M15 14h2"/></svg>
-          <span data-t="s5Tag">状态栏定制与持续提醒</span>
+          <span data-t="s5Tag">状态栏与提醒</span>
         </div>
-        <h2 data-t="s5Title">所见即所得的状态栏预览与提醒规则</h2>
-        <p data-t="s5Desc">顶部实时预览状态栏效果，自由切换招牌 / 极简样式、多彩语义 / 原生单色、紧凑一体条 / 独立多图标，点选开关并微调 7 大模块顺序。支持五类独立阈值提醒，持续超限才通知。</p>
+        <h2 data-t="s5Title">自定义状态栏排布与持续异常提醒</h2>
+        <p data-t="s5Desc">随时预览并调整顶部状态栏，自由切换招牌 / 极简样式、紧凑一体条 / 独立图标，点选开关并调整 7 项模块顺序。支持五类独立阈值提醒，持续超限才通知。</p>
         <ul class="points">
-          <li data-t="s5P1">7 模块自由开关排序</li>
-          <li data-t="s5P2">紧凑一体条 / 独立图标</li>
+          <li data-t="s5P1">7 模块开关与排序</li>
+          <li data-t="s5P2">1 / 2 / 4 秒采样间隔</li>
           <li data-t="s5P3">五类独立持续提醒</li>
         </ul>
       </div>
@@ -888,7 +888,7 @@ footer{
 const copy = {
   "zh-Hans": {
     pageTitle: "Gauge for Mac · 一眼看懂 Mac 的状态",
-    desc: "为 macOS 26 Liquid Glass 打造的原生菜单栏系统监控工具。实时查看 CPU、内存、GPU、温度传感器、风扇功耗、网络射频与世界时钟，回看 30 天本机历史。",
+    desc: "轻巧的 Mac 菜单栏系统监控工具。实时查看 CPU、内存、GPU、温度风扇、网络状态与世界时钟，回看 30 天本机历史。",
     langLabel: "语言",
     navOverview: "界面预览",
     navFeatures: "核心功能",
@@ -896,7 +896,7 @@ const copy = {
     navReleases: "版本记录",
     heroTitle1: "一眼看懂",
     heroTitle2: "Mac 的状态。",
-    heroLead: "为 macOS 26 液态玻璃原生打造的系统监控。在顶部状态栏一眼掌握 CPU、内存与网速，点开胶囊导航即可查看实时曲线、传感器温度、Wi-Fi 射频与 30 天本机历史。",
+    heroLead: "轻巧的 Mac 菜单栏系统监控。随时查看 CPU、内存、温度风扇、网络状态与 30 天本机历史。",
     download: "免费下载 Mac 版",
     allReleases: "查看版本记录",
     signNote: "本地签名，未经 Apple 公证",
@@ -904,44 +904,48 @@ const copy = {
     modeLight: "浅色外观",
     barSignature: "招牌状态栏",
     barMinimal: "极简状态栏",
-    heroCaption: "原生 Liquid Glass 胶囊导航（支持按住拖切）· 实时双色曲线与 30 天本机历史",
-    p1Title: "原生液态玻璃胶囊",
-    p1Desc: "同心 R22/R12 连续圆角与弹性透镜滑块，支持点击与按住左右拖动切换页签。",
-    p2Title: "招牌与极简双模式",
-    p2Desc: "CPU/RAM 双色进度条与紧凑网速常驻顶部，7 大模块自由开关与排序。",
-    p3Title: "温度、风扇与射频",
-    p3Desc: "只读读取 AppleSMC 温区、双风扇转速、整机功耗与 Wi-Fi 6 信号信道。",
+    heroCaption: "实时监控曲线 · 支持回看 1 小时 / 24 小时 / 7 天 / 30 天本机历史",
+    p1Kicker: "菜单栏",
+    p1Title: "7 项模块自由组合",
+    p1Desc: "CPU、内存、网速、磁盘、温度、电池与时钟按需开关排序，支持招牌与极简两种风格。",
+    p2Kicker: "系统与硬件",
+    p2Title: "性能与能耗一目了然",
+    p2Desc: "覆盖逐核负载、内存压力、GPU 显存、磁盘读写、电池健康与蓝牙外设电量。",
+    p3Kicker: "传感与网络",
+    p3Title: "温度、风扇与 Wi-Fi",
+    p3Desc: "只读监测各区温度、风扇转速、整机功耗，以及 Wi-Fi 信号强度、信道与延迟。",
+    p4Kicker: "隐私与性能",
     p4Title: "纯本机零上传",
-    p4Desc: "原生 Swift 构建，关闭面板自动暂停渲染，30 天历史存本机 SQLite 并可导出 CSV。",
+    p4Desc: "原生 Swift 编写，关闭面板自动暂停绘图；30 天历史存本机 SQLite 并支持导出 CSV。",
     s1Tag: "系统与内存",
-    s1Title: "逐核柱状负载与环形内存分布",
-    s1Desc: "实时展开每颗性能核与能效核的占用柱状图，并排呈现平均负载与已开机时长。下方以同宽 Bento 卡片直观对比内存压力环与 GPU 占用、显存及温控状态。",
-    s1P1: "P/E 核逐核实时监控",
-    s1P2: "内存环形分布与压力",
-    s1P3: "GPU 显存与温控状态",
+    s1Title: "逐核负载与内存压力，清晰呈现",
+    s1Desc: "实时展开每颗性能核与能效核的占用情况，并排查看平均负载与已开机时长。下方直接呈现内存分布、内存压力、交换空间及 GPU 占用与显存状态。",
+    s1P1: "P/E 核逐核负载",
+    s1P2: "内存压力与压缩",
+    s1P3: "GPU 显存与温控",
     s2Tag: "传感、风扇与功耗",
-    s2Title: "多路温区、风扇转速与整机功耗",
-    s2Desc: "通过只读 AppleSMC 与系统 HID 服务实时读取 CPU 热点、GPU 集群、NAND 闪存与电池温度，并排展示双风扇实时转速与整机功耗（W），一键切换 °C / °F。",
-    s2P1: "2×2 温区卡片",
-    s2P2: "只读风扇 RPM 监测",
+    s2Title: "芯片温度、风扇转速与整机功耗",
+    s2Desc: "通过只读 AppleSMC 与系统 HID 服务实时读取 CPU 热点、GPU 集群、NAND 闪存与电池温度，同步查看双风扇转速与整机功耗（W），一键切换 °C / °F。",
+    s2P1: "多路温区监测",
+    s2P2: "只读风扇 RPM",
     s2P3: "整机功耗与 DC 输入",
-    s3Tag: "网络与无线射频",
-    s3Title: "Wi-Fi 射频、延迟探测与分进程网速",
-    s3Desc: "实时呈现下载与上传速率及会话累计流量，自动识别 Wi-Fi 代际、信号强度（RSSI）、协商速率、信噪比、频段与 VPN 状态；支持按需延迟探测、公网 IP 查询与直达按进程网速排行。",
-    s3P1: "Wi-Fi 射频与信噪比",
-    s3P2: "VPN 识别与延迟探测",
+    s3Tag: "网络与无线",
+    s3Title: "实时网速、Wi-Fi 信号与延迟探测",
+    s3Desc: "实时呈现上传下载速率与会话累计流量，自动识别 Wi-Fi 代际、信号强度、协商速率、信噪比、频段与 VPN 状态；支持按需延迟探测、公网 IP 查询与按进程网速排行。",
+    s3P1: "Wi-Fi 信号与信噪比",
+    s3P2: "VPN 与延迟探测",
     s3P3: "IP 隐私默认隐藏",
-    s4Tag: "世界时钟与月历",
-    s4Title: "滑块换算全球时区，同屏月相与月历",
-    s4Desc: "拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，右上角集成月相与日出日落时间。下方原生毛玻璃月历支持周数显示、快速回到今天及按需连接系统近期日程。",
-    s4P1: "多城市时差滑块换算",
+    s4Tag: "世界时钟与日历",
+    s4Title: "跨时区换算、月相日出与月历",
+    s4Desc: "拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，同时查看月相与日出日落时间。内置带周数的月历，支持快速回到今天及按需连接系统近期日程。",
+    s4P1: "多城市时差换算",
     s4P2: "月相与日出日落",
-    s4P3: "带周数毛玻璃月历",
-    s5Tag: "状态栏定制与持续提醒",
-    s5Title: "所见即所得的状态栏预览与提醒规则",
-    s5Desc: "顶部实时预览状态栏效果，自由切换招牌 / 极简样式、多彩语义 / 原生单色、紧凑一体条 / 独立多图标，点选开关并微调 7 大模块顺序。支持五类独立阈值提醒，持续超限才通知。",
-    s5P1: "7 模块自由开关排序",
-    s5P2: "紧凑一体条 / 独立图标",
+    s4P3: "带周数月历与日程",
+    s5Tag: "状态栏与提醒",
+    s5Title: "自定义状态栏排布与持续异常提醒",
+    s5Desc: "随时预览并调整顶部状态栏，自由切换招牌 / 极简样式、紧凑一体条 / 独立图标，点选开关并调整 7 项模块顺序。支持五类独立阈值提醒，持续超限才通知。",
+    s5P1: "7 模块开关与排序",
+    s5P2: "1 / 2 / 4 秒采样间隔",
     s5P3: "五类独立持续提醒",
     h1Title: "按需进程排行",
     h1Desc: "Mac 突然卡顿时，切到「进程」页即可按 CPU、内存、磁盘读写或实时网速定位占用前十的应用；只在打开该页时扫描，平时零后台负担。",
@@ -959,7 +963,7 @@ const copy = {
       ],
       [
         "支持哪些 Mac 和系统版本？",
-        "支持搭载 Apple 芯片、运行 macOS 26 或更新系统的 Mac。应用使用原生 SwiftUI、Swift Charts 与 macOS 26 Liquid Glass 构建，自动跟随系统深浅色外观。"
+        "支持搭载 Apple 芯片、运行 macOS 26 或更新系统的 Mac，原生 Swift 编写，自动跟随系统深浅色外观。"
       ],
       [
         "长期挂在菜单栏会耗电或占用很多 CPU 吗？",
@@ -973,7 +977,7 @@ const copy = {
   },
   "zh-Hant": {
     pageTitle: "Gauge for Mac · 一眼看懂 Mac 的狀態",
-    desc: "為 macOS 26 Liquid Glass 打造的原生選單列系統監控工具。即時查看 CPU、記憶體、GPU、溫度感測器、風扇功耗、網路射頻與世界時鐘，回顧 30 天本機歷史。",
+    desc: "輕巧的 Mac 選單列系統監控工具。即時查看 CPU、記憶體、GPU、溫度風扇、網路狀態與世界時鐘，回顧 30 天本機歷史。",
     langLabel: "語言",
     navOverview: "介面預覽",
     navFeatures: "核心功能",
@@ -981,7 +985,7 @@ const copy = {
     navReleases: "版本記錄",
     heroTitle1: "一眼看懂",
     heroTitle2: "Mac 的狀態。",
-    heroLead: "為 macOS 26 液態玻璃原生打造的系統監控。在頂部狀態列一眼掌握 CPU、記憶體與網速，點開膠囊導覽即可查看即時曲線、感測器溫度、Wi-Fi 射頻與 30 天本機歷史。",
+    heroLead: "輕巧的 Mac 選單列系統監控。隨時查看 CPU、記憶體、溫度風扇、網路狀態與 30 天本機歷史。",
     download: "免費下載 Mac 版",
     allReleases: "查看版本記錄",
     signNote: "本機簽署，未經 Apple 公證",
@@ -989,44 +993,48 @@ const copy = {
     modeLight: "淺色外觀",
     barSignature: "招牌狀態列",
     barMinimal: "極簡狀態列",
-    heroCaption: "原生 Liquid Glass 膠囊導覽（支援按住拖切）· 即時雙色曲線與 30 天本機歷史",
-    p1Title: "原生液態玻璃膠囊",
-    p1Desc: "同心 R22/R12 連續圓角與彈性透鏡滑塊，支援點擊與按住左右拖動切換分頁。",
-    p2Title: "招牌與極簡雙模式",
-    p2Desc: "CPU/RAM 雙色進度條與緊湊網速常駐頂部，7 大模組自由開關與排序。",
-    p3Title: "溫度、風扇與射頻",
-    p3Desc: "唯讀讀取 AppleSMC 溫區、雙風扇轉速、整機功耗與 Wi-Fi 6 訊號頻道。",
+    heroCaption: "即時監控曲線 · 支援回顧 1 小時 / 24 小時 / 7 天 / 30 天本機歷史",
+    p1Kicker: "選單列",
+    p1Title: "7 項模組自由組合",
+    p1Desc: "CPU、記憶體、網速、磁碟、溫度、電池與時鐘按需開關排序，支援招牌與極簡兩種風格。",
+    p2Kicker: "系統與硬體",
+    p2Title: "效能與能耗一目了然",
+    p2Desc: "涵蓋各核心負載、記憶體壓力、GPU 顯存、磁碟讀寫、電池健康與藍牙外設電量。",
+    p3Kicker: "感測與網路",
+    p3Title: "溫度、風扇與 Wi-Fi",
+    p3Desc: "唯讀監測各區溫度、風扇轉速、整機功耗，以及 Wi-Fi 訊號強度、頻道與延遲。",
+    p4Kicker: "隱私與效能",
     p4Title: "純本機零上傳",
-    p4Desc: "原生 Swift 打造，關閉面板自動暫停繪製，30 天歷史存本機 SQLite 並可匯出 CSV。",
+    p4Desc: "原生 Swift 編寫，關閉面板自動暫停繪圖；30 天歷史存本機 SQLite 並支援匯出 CSV。",
     s1Tag: "系統與記憶體",
-    s1Title: "各核心柱狀負載與環形記憶體分佈",
-    s1Desc: "即時展開每顆效能核心與節能核心的占用柱狀圖，並列呈現平均負載與開機時長。下方以等寬 Bento 卡片直觀對比記憶體壓力環與 GPU 占用、顯存及溫控狀態。",
-    s1P1: "P/E 核心即時監控",
-    s1P2: "記憶體環形分佈與壓力",
-    s1P3: "GPU 顯存與溫控狀態",
+    s1Title: "各核心負載與記憶體壓力，清晰呈現",
+    s1Desc: "即時展開每顆效能核心與節能核心的占用情況，並列查看平均負載與開機時長。下方直接呈現記憶體分佈、記憶體壓力、交換空間及 GPU 占用與顯存狀態。",
+    s1P1: "P/E 核心負載",
+    s1P2: "記憶體壓力與壓縮",
+    s1P3: "GPU 顯存與溫控",
     s2Tag: "感測、風扇與功耗",
-    s2Title: "多路溫區、風扇轉速與整機功耗",
-    s2Desc: "透過唯讀 AppleSMC 與系統 HID 服務即時讀取 CPU 熱點、GPU 叢集、NAND 閃存與電池溫度，並列顯示雙風扇即時轉速與整機功耗（W），一鍵切換 °C / °F。",
-    s2P1: "2×2 溫區卡片",
-    s2P2: "唯讀風扇 RPM 監測",
+    s2Title: "晶片溫度、風扇轉速與整機功耗",
+    s2Desc: "透過唯讀 AppleSMC 與系統 HID 服務即時讀取 CPU 熱點、GPU 叢集、NAND 閃存與電池溫度，同步查看雙風扇轉速與整機功耗（W），一鍵切換 °C / °F。",
+    s2P1: "多路溫區監測",
+    s2P2: "唯讀風扇 RPM",
     s2P3: "整機功耗與 DC 輸入",
-    s3Tag: "網路與無線射頻",
-    s3Title: "Wi-Fi 射頻、延遲探測與分程序網速",
-    s3Desc: "即時呈現下載與上傳速率及工作階段累計流量，自動辨識 Wi-Fi 世代、訊號強度（RSSI）、協商速率、信噪比、頻段與 VPN 狀態；支援按需延遲探測與公網 IP 查詢。",
-    s3P1: "Wi-Fi 射頻與信噪比",
-    s3P2: "VPN 辨識與延遲探測",
+    s3Tag: "網路與無線",
+    s3Title: "即時網速、Wi-Fi 訊號與延遲探測",
+    s3Desc: "即時呈現上傳下載速率與工作階段累計流量，自動辨識 Wi-Fi 世代、訊號強度、協商速率、信噪比、頻段與 VPN 狀態；支援按需延遲探測、公網 IP 查詢與分程序網速排行。",
+    s3P1: "Wi-Fi 訊號與信噪比",
+    s3P2: "VPN 與延遲探測",
     s3P3: "IP 隱私預設隱藏",
-    s4Tag: "世界時鐘與月曆",
-    s4Title: "滑塊換算全球時區，同頁月相與月曆",
-    s4Desc: "拖動時間滑塊即可即時換算上海、倫敦、紐約等多地時間，右上角整合月相與日出日落時間。下方原生毛玻璃月曆支援週數顯示、快速回到今天及按需連接系統近期行程。",
-    s4P1: "多城市時差滑塊換算",
+    s4Tag: "世界時鐘與日曆",
+    s4Title: "跨時區換算、月相日出與月曆",
+    s4Desc: "拖動時間滑塊即可即時換算上海、倫敦、紐約等多地時間，同時查看月相與日出日落時間。內建帶週數的月曆，支援快速回到今天及按需連接系統近期行程。",
+    s4P1: "多城市時差換算",
     s4P2: "月相與日出日落",
-    s4P3: "帶週數毛玻璃月曆",
-    s5Tag: "狀態列自訂與持續提醒",
-    s5Title: "所見即所得的狀態列預覽與提醒規則",
-    s5Desc: "頂部即時預覽狀態列效果，自由切換招牌 / 極簡樣式、多彩語意 / 原生單色、緊湊一體條 / 獨立多圖示，點選開關並微調 7 大模組順序。支援五類獨立門檻提醒，持續超限才通知。",
-    s5P1: "7 模組自由開關排序",
-    s5P2: "緊湊一體條 / 獨立圖示",
+    s4P3: "帶週數月曆與行程",
+    s5Tag: "狀態列與提醒",
+    s5Title: "自訂狀態列排布與持續異常提醒",
+    s5Desc: "隨時預覽並調整頂部狀態列，自由切換招牌 / 極簡樣式、緊湊一體條 / 獨立圖示，點選開關並調整 7 項模組順序。支援五類獨立門檻提醒，持續超限才通知。",
+    s5P1: "7 模組開關與排序",
+    s5P2: "1 / 2 / 4 秒採樣間隔",
     s5P3: "五類獨立持續提醒",
     h1Title: "按需程序排行",
     h1Desc: "Mac 突然卡頓時，切到「程序」頁即可依 CPU、記憶體、磁碟讀寫或即時網速找出占用前十的應用；只在開啟該頁時掃描，平時零背景負擔。",
@@ -1044,7 +1052,7 @@ const copy = {
       ],
       [
         "支援哪些 Mac 與系統版本？",
-        "支援搭載 Apple 晶片、執行 macOS 26 或更新版本的 Mac。應用程式使用原生 SwiftUI、Swift Charts 與 macOS 26 Liquid Glass 打造，自動跟隨系統深淺色模式。"
+        "支援搭載 Apple 晶片、執行 macOS 26 或更新版本的 Mac，原生 Swift 編寫，自動跟隨系統深淺色模式。"
       ],
       [
         "長時間常駐選單列會耗電或占用過多 CPU 嗎？",
@@ -1058,7 +1066,7 @@ const copy = {
   },
   "en": {
     pageTitle: "Gauge for Mac · Your Mac, at a glance",
-    desc: "A native macOS 26 Liquid Glass menu bar system monitor. Check live CPU, memory, GPU, thermal sensors, fan RPM, system watts, Wi-Fi RF, world clocks, and 30 days of local history.",
+    desc: "A lightweight macOS menu bar system monitor. Check live CPU, memory, GPU, thermal sensors, fan RPM, system watts, Wi-Fi RF, world clocks, and 30 days of local history.",
     langLabel: "Language",
     navOverview: "Preview",
     navFeatures: "Features",
@@ -1066,7 +1074,7 @@ const copy = {
     navReleases: "Releases",
     heroTitle1: "Your Mac,",
     heroTitle2: "at a glance.",
-    heroLead: "Built natively for macOS 26 Liquid Glass. Glance at CPU, RAM, and network speed in the menu bar, or open the fluid capsule dock for live trends, sensors, Wi-Fi RF, and 30-day local history.",
+    heroLead: "A lightweight system monitor for the Mac menu bar. Check live CPU, memory, thermals, network status, and 30 days of local history anytime.",
     download: "Download for Mac",
     allReleases: "Release notes",
     signNote: "Ad hoc signed · Not notarized by Apple",
@@ -1074,44 +1082,48 @@ const copy = {
     modeLight: "Light Mode",
     barSignature: "Signature Bar",
     barMinimal: "Minimal Bar",
-    heroCaption: "Native Liquid Glass capsule dock (click or drag to scrub) · Live dual-series charts & 30-day local history",
-    p1Title: "Liquid Glass Capsule Dock",
-    p1Desc: "Concentric R22/R12 continuous corners with an elastic refractive lens you can click or drag across tabs.",
-    p2Title: "Signature & Minimal Bar",
-    p2Desc: "Dual-tone CPU/RAM bars and compact throughput right in the menu bar, with 7 toggleable & reorderable modules.",
-    p3Title: "Thermal, Fans & Wi-Fi RF",
-    p3Desc: "Read-only AppleSMC temperatures, dual fan RPM, system power draw, and Wi-Fi 6 RSSI, SNR, and channel details.",
-    p4Title: "100% Local & Private",
-    p4Desc: "Pure native Swift. Pauses rendering when closed, stores 30 days in local SQLite with one-click CSV export.",
+    heroCaption: "Live monitoring charts · Review 1h, 24h, 7d, or 30d local history",
+    p1Kicker: "Menu Bar",
+    p1Title: "7 Modular Indicators",
+    p1Desc: "Toggle and reorder CPU, RAM, network, disk, thermals, battery, and clock in Signature or Minimal mode.",
+    p2Kicker: "System & Hardware",
+    p2Title: "Performance & Power",
+    p2Desc: "Per-core CPU load, memory pressure, GPU VRAM, disk throughput, battery health, and Bluetooth battery levels.",
+    p3Kicker: "Sensors & Network",
+    p3Title: "Thermals, Fans & Wi-Fi",
+    p3Desc: "Read-only AppleSMC temperatures, fan RPM, live system watts, plus Wi-Fi RSSI, channel, and TCP latency.",
+    p4Kicker: "Private & Native",
+    p4Title: "100% Local & Zero Telemetry",
+    p4Desc: "Native Swift. Pauses rendering when hidden and stores 30 days in local SQLite with CSV export.",
     s1Tag: "System & Memory",
-    s1Title: "Per-core bars and circular memory breakdown",
-    s1Desc: "Watch every P-core and E-core in real time alongside load averages and uptime. Below, balanced Bento cards pair a memory pressure ring with GPU utilization, VRAM, and thermal state.",
-    s1P1: "Per-core P/E equalizer",
-    s1P2: "Memory pressure ring",
-    s1P3: "GPU VRAM & thermal badge",
+    s1Title: "Per-core load and memory pressure, made clear",
+    s1Desc: "Watch every P-core and E-core in real time alongside load averages and uptime. Below, check memory breakdown, pressure level, swap, GPU utilization, and VRAM.",
+    s1P1: "Per-core P/E load",
+    s1P2: "Memory pressure & compression",
+    s1P3: "GPU VRAM & thermals",
     s2Tag: "Sensors, Fans & Power",
-    s2Title: "Multi-zone thermals, fan RPM, and live watts",
-    s2Desc: "Reads CPU hotspot, GPU cluster, NAND flash, and battery temperatures via read-only AppleSMC and HID services—paired with dual fan speeds, live system power draw, and instant °C/°F switching.",
-    s2P1: "2×2 thermal Bento grid",
+    s2Title: "Chip temperatures, fan RPM, and live watts",
+    s2Desc: "Reads CPU hotspot, GPU cluster, NAND flash, and battery temperatures via read-only AppleSMC and HID services—alongside fan RPM, live system power draw, and °C/°F switching.",
+    s2P1: "Multi-zone thermals",
     s2P2: "Read-only fan RPM",
     s2P3: "System & DC input watts",
-    s3Tag: "Network & Wi-Fi RF",
-    s3Title: "Wi-Fi RF metrics, latency probe, and per-app speed",
-    s3Desc: "Track live upload/download speeds and session totals alongside Wi-Fi generation, RSSI, link rate, SNR, channel width, and VPN detection—plus on-demand latency probing and public/local IP.",
-    s3P1: "Wi-Fi 6 RSSI & SNR",
-    s3P2: "VPN & TCP latency probe",
+    s3Tag: "Network & Wi-Fi",
+    s3Title: "Live throughput, Wi-Fi signal, and latency",
+    s3Desc: "Track live upload/download speeds and session totals alongside Wi-Fi generation, RSSI, link rate, SNR, channel width, and VPN status—plus on-demand latency probing and IP lookup.",
+    s3P1: "Wi-Fi signal & SNR",
+    s3P2: "VPN & latency probe",
     s3P3: "Local IP hidden by default",
     s4Tag: "World Clocks & Calendar",
-    s4Title: "Time-zone slider, moon phase, and glass calendar",
-    s4Desc: "Scrub the time slider to convert meetings across Shanghai, London, New York, and more—complete with lunar phase, sunrise/sunset, a week-numbered Liquid Glass calendar, and optional upcoming events.",
-    s4P1: "Interactive timezone slider",
-    s4P2: "Lunar phase & solar times",
-    s4P3: "Glass monthly calendar",
-    s5Tag: "Menu Bar & Sustained Alerts",
-    s5Title: "Live menu bar studio and noise-free alerts",
-    s5Desc: "Preview changes live as you switch between Signature or Minimal styles, Vibrant or Monochrome palettes, Compact Strip or Separate Icons, and toggle/reorder 7 modules—with 5 sustained alert rules.",
+    s4Title: "Time-zone conversion, solar times, and calendar",
+    s4Desc: "Scrub the time slider to convert across Shanghai, London, New York, and more—with moon phase, sunrise/sunset, a week-numbered monthly calendar, and optional upcoming events.",
+    s4P1: "Timezone slider",
+    s4P2: "Moon phase & solar times",
+    s4P3: "Monthly calendar & events",
+    s5Tag: "Menu Bar & Alerts",
+    s5Title: "Customizable menu bar and sustained alerts",
+    s5Desc: "Preview and customize the menu bar in real time—Signature or Minimal style, Compact Strip or Separate Icons, 7 toggleable modules—plus 5 sustained threshold alert rules.",
     s5P1: "7 reorderable modules",
-    s5P2: "Compact strip or separate icons",
+    s5P2: "1s / 2s / 4s polling",
     s5P3: "5 sustained alert rules",
     h1Title: "On-demand top processes",
     h1Desc: "When your Mac slows down, jump to Processes to rank the top 10 apps by CPU, memory, disk I/O, or live bandwidth—sampled only while the tab is open.",
@@ -1129,7 +1141,7 @@ const copy = {
       ],
       [
         "What Macs and macOS versions are supported?",
-        "Gauge runs on Apple silicon Macs with macOS 26 or later. It is built natively with SwiftUI, Swift Charts, and macOS 26 Liquid Glass, adapting automatically to Light and Dark Mode."
+        "Gauge runs on Apple silicon Macs with macOS 26 or later. Built natively in Swift, it adapts automatically to Light and Dark Mode."
       ],
       [
         "Does keeping Gauge in the menu bar drain battery or CPU?",
