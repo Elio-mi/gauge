@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="轻巧的 Mac 菜单栏系统监控工具。实时查看 CPU、内存、GPU、温度风扇、网络状态与世界时钟，回看 30 天本机历史。">
+<meta name="description" content="轻巧原生的 Mac 菜单栏系统监控工具。实时查看芯片频率功耗、温度风扇曲线、USB-C 功率流向、IP 健康度、天气倒计时、硬件档案与 30 天本机历史。">
 <title>Gauge for Mac · 一眼看懂 Mac 的状态</title>
 <link rel="icon" type="image/png" href="/media/gauge.png?v=022r5">
 <style>
@@ -633,7 +633,7 @@ footer{
   <section class="hero">
     <div class="shell">
       <h1><span data-t="heroTitle1">一眼看懂</span><br><span data-t="heroTitle2">Mac 的状态。</span></h1>
-      <p class="lead" data-t="heroLead">轻巧的 Mac 菜单栏系统监控。实时查看 CPU、内存、温度风扇、网络状态与 30 天本机历史。</p>
+      <p class="lead" data-t="heroLead">轻巧原生的 Mac 菜单栏系统监控。实时掌握芯片频率、温度风扇曲线、功率流向、IP 健康度、天气倒计时与 30 天本机历史。</p>
       <div class="actions">
         <a class="cta" id="macPlatform" href="https://github.com/Elio-mi/gauge/releases/download/v0.3.3/Gauge-v0.3.3.dmg">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
@@ -674,9 +674,9 @@ footer{
 
               <article class="reel-card">
                 <div>
-                  <div class="reel-kicker" data-t="s1Tag">系统与内存</div>
-                  <h3 data-t="s1Title">逐核负载与内存压力，清晰呈现。</h3>
-                  <p data-t="s1Desc">展开每颗性能核与能效核的实时占用，并排查看平均负载、开机时长、内存分布、交换空间与 GPU 显存状态。</p>
+                  <div class="reel-kicker" data-t="s1Tag">系统、芯片与硬件档案</div>
+                  <h3 data-t="s1Title">芯片频率、分域功耗与完整硬件档案。</h3>
+                  <p data-t="s1Desc">实时呈现 P/E 核与 GPU 频率、分域功耗、逐核负载与内存压力；内置「关于本机」硬件档案，直看内存颗粒厂商、显示屏、NVMe SMART 与外设清单。</p>
                 </div>
                 <div class="reel-shot-wrap">
                   <img class="reel-shot" src="/media/Gauge-system.png?v=022r5" alt="Gauge 系统与内存详情" width="772" height="1040" loading="lazy">
@@ -685,9 +685,9 @@ footer{
 
               <article class="reel-card">
                 <div>
-                  <div class="reel-kicker" data-t="s2Tag">传感、风扇与功耗</div>
-                  <h3 data-t="s2Title">芯片温度、风扇转速与整机功耗。</h3>
-                  <p data-t="s2Desc">通过只读 AppleSMC 与系统 HID 服务实时读取 CPU、GPU、闪存与电池温度，同步查看双风扇 RPM 与整机功耗（W），支持 °C / °F 切换。</p>
+                  <div class="reel-kicker" data-t="s2Tag">传感、风扇曲线与电源</div>
+                  <h3 data-t="s2Title">温度、温控风扇曲线与实时功率流向。</h3>
+                  <p data-t="s2Desc">只读监测多区温度与整机功耗，按需启用白名单风扇服务支持 M3/M4 异步解锁与自定义温控曲线（≥95°C 自动交还），叠加防休眠、低电量切换与 USB-C PD 功率流向。</p>
                 </div>
                 <div class="reel-shot-wrap">
                   <img class="reel-shot" src="/media/Gauge-sensors.png?v=022r5" alt="Gauge 温度传感器、风扇与功耗" width="772" height="924" loading="lazy">
@@ -696,9 +696,9 @@ footer{
 
               <article class="reel-card">
                 <div>
-                  <div class="reel-kicker" data-t="s3Tag">网络与无线</div>
-                  <h3 data-t="s3Title">实时网速、Wi-Fi 信号与延迟探测。</h3>
-                  <p data-t="s3Desc">实时呈现上传下载速率与会话累计流量，识别 Wi-Fi 代际、信号强度、信噪比、频段与 VPN 状态，支持按需延迟探测与按进程网速排行。</p>
+                  <div class="reel-kicker" data-t="s3Tag">网络、诊断与 IP 健康度</div>
+                  <h3 data-t="s3Title">实时网速、Wi-Fi 射频与 IP 纯净度。</h3>
+                  <p data-t="s3Desc">实时追踪网速、Wi-Fi 信号信噪比、路由/DNS/系统代理与按进程流量；新增可自由开关的实时 IP 健康度，随节点切换自动检测纯净评分、住宅/机房与原生/广播属性。</p>
                 </div>
                 <div class="reel-shot-wrap">
                   <img class="reel-shot" src="/media/Gauge-links.png?v=022r5" alt="Gauge 网络与无线射频" width="772" height="1032" loading="lazy">
@@ -707,9 +707,9 @@ footer{
 
               <article class="reel-card">
                 <div>
-                  <div class="reel-kicker" data-t="s4Tag">世界时钟与日历</div>
-                  <h3 data-t="s4Title">滑块换算全球时区，内置月相与月历。</h3>
-                  <p data-t="s4Desc">拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，同屏查看月相、日出日落、带周数月历与按需连接的系统日程。</p>
+                  <div class="reel-kicker" data-t="s4Tag">时钟、实时天气与倒计时</div>
+                  <h3 data-t="s4Title">世界时钟、实时天气预报与番茄倒计时。</h3>
+                  <p data-t="s4Desc">滑块换算全球时区并查看月相、日出日落与带周数月历；内置免密钥实时天气（6 小时/5 天预报与全球城市搜索）以及状态栏自动胶囊倒计时与结束提醒。</p>
                 </div>
                 <div class="reel-shot-wrap">
                   <img class="reel-shot" src="/media/Gauge-clocks.png?v=022r5" alt="Gauge 世界时钟与月历" width="772" height="976" loading="lazy">
@@ -718,9 +718,9 @@ footer{
 
               <article class="reel-card">
                 <div>
-                  <div class="reel-kicker" data-t="s5Tag">状态栏与提醒</div>
-                  <h3 data-t="s5Title">状态栏自由排布，持续异常才提醒。</h3>
-                  <p data-t="s5Desc">实时预览并调整顶部状态栏，自由开关排序 7 项模块，支持招牌 / 极简样式、紧凑一体条 / 独立图标，以及五类独立持续阈值提醒。</p>
+                  <div class="reel-kicker" data-t="s5Tag">状态栏、进程与快捷键</div>
+                  <h3 data-t="s5Title">10 项状态栏模块，全局快捷键直达。</h3>
+                  <p data-t="s5Desc">自由开关排序 10 项状态栏模块（招牌/极简、多彩/单色、一体条/独立图标），支持 ⌘F 进程搜索与应用聚合、⌥⌘G 全局唤起、JSON 配置备份与 5 类持续提醒。</p>
                 </div>
                 <div class="reel-shot-wrap">
                   <img class="reel-shot" src="/media/Gauge-preferences.png?v=022r5" alt="Gauge 偏好设置与状态栏定制" width="772" height="1040" loading="lazy">
@@ -766,41 +766,41 @@ footer{
           <div class="closer-item is-open" data-idx="0" data-glow="rgba(41,151,255,.24)" data-accent="#2997ff">
             <button type="button" class="closer-trigger" aria-expanded="true">
               <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c1Title">CPU 与内存明细</span>
+              <span data-t="c1Title">芯片频率与本机硬件档案</span>
             </button>
-            <div class="closer-body"><div><p data-t="c1Desc">按核心区分 P/E 核负载，实时跟踪应用、联动、压缩、缓存与页面换入换出，并直达主要占用进程。</p></div></div>
+            <div class="closer-body"><div><p data-t="c1Desc">按核心区分 P/E 核负载，实时查看芯片频率与分域功耗，一键打开「关于本机」查看内存颗粒厂商、显示屏、NVMe SMART、USB 外设与进程应用聚合。</p></div></div>
           </div>
 
           <div class="closer-item" data-idx="1" data-glow="rgba(255,159,10,.22)" data-accent="#ff9f0a">
             <button type="button" class="closer-trigger" aria-expanded="false">
               <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c2Title">温度、风扇与整机功耗</span>
+              <span data-t="c2Title">温控风扇曲线与电源管理</span>
             </button>
-            <div class="closer-body"><div><p data-t="c2Desc">只读监测 CPU 热点、GPU、NAND 闪存与电池温度，查看风扇转速、整机功耗与 DC 输入电压，不改动任何系统权限。</p></div></div>
+            <div class="closer-body"><div><p data-t="c2Desc">只读监测多区温度与电源轨；可选白名单辅助服务支持 M3/M4 异步控速与自定义温控曲线（≥95°C 自动恢复），搭配防休眠、USB-C 功率流向与低电量一键开关。</p></div></div>
           </div>
 
           <div class="closer-item" data-idx="2" data-glow="rgba(48,209,88,.2)" data-accent="#30d158">
             <button type="button" class="closer-trigger" aria-expanded="false">
               <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c3Title">Wi-Fi 射频与网络状态</span>
+              <span data-t="c3Title">网络诊断与实时 IP 健康度</span>
             </button>
-            <div class="closer-body"><div><p data-t="c3Desc">查看 Wi-Fi 信号强度、协商速率、信噪比、频段信道与 VPN 状态，按需开启延迟探测与公网/本机 IP。</p></div></div>
+            <div class="closer-body"><div><p data-t="c3Desc">查看 Wi-Fi 射频、默认网关、DNS、系统代理并一键复制诊断摘要；开启「实时 IP 健康度」开关后随 VPN/代理切换自动评估纯净评分与归属网络。</p></div></div>
           </div>
 
           <div class="closer-item" data-idx="3" data-glow="rgba(94,92,230,.24)" data-accent="#5e5ce6">
             <button type="button" class="closer-trigger" aria-expanded="false">
               <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c4Title">世界时钟与月历</span>
+              <span data-t="c4Title">天气、倒计时与世界时钟</span>
             </button>
-            <div class="closer-body"><div><p data-t="c4Desc">支持多城市时间对照与滑块换算，显示月相、日出日落时间、带周数月历及系统近期日程。</p></div></div>
+            <div class="closer-body"><div><p data-t="c4Desc">内置免密钥实时天气（逐时/5 天预报与全球城市搜索）、番茄/自定义倒计时与状态栏胶囊提醒，以及多城市滑块换算、月相与带周数月历。</p></div></div>
           </div>
 
           <div class="closer-item" data-idx="4" data-glow="rgba(100,210,255,.22)" data-accent="#64d2ff">
             <button type="button" class="closer-trigger" aria-expanded="false">
               <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c5Title">状态栏模块与提醒规则</span>
+              <span data-t="c5Title">10 项状态栏模块与全局捷径</span>
             </button>
-            <div class="closer-body"><div><p data-t="c5Desc">7 项状态栏模块可任意开关与排序，支持招牌/极简、多彩/单色与紧凑一体条/独立图标，并可配置 5 类持续提醒。</p></div></div>
+            <div class="closer-body"><div><p data-t="c5Desc">10 项状态栏模块自由组合排序，支持 ⌥⌘G 全局唤起、⌘1–7 切页、⌘F 搜索进程、配置 JSON 备份恢复与五类独立持续提醒。</p></div></div>
           </div>
         </div>
       </div>
@@ -822,24 +822,24 @@ footer{
     <div class="shell">
       <div class="stats-grid reveal">
         <div class="stat">
-          <div class="stat-num">7</div>
+          <div class="stat-num">10</div>
           <div class="stat-label" data-t="st1Label">状态栏模块</div>
-          <div class="stat-desc" data-t="st1Desc">CPU、内存、网速、磁盘、温度、电池与时钟自由组合。</div>
+          <div class="stat-desc" data-t="st1Desc">CPU、内存、GPU、网速、磁盘、温度、功耗、电池、天气与时钟自由组合，并支持防休眠与倒计时胶囊。</div>
         </div>
         <div class="stat">
-          <div class="stat-num" data-t="st2Num">30 天</div>
-          <div class="stat-label" data-t="st2Label">本机历史留存</div>
-          <div class="stat-desc" data-t="st2Desc">八项核心指标按分钟汇总保存在本机 SQLite，支持 CSV 导出。</div>
+          <div class="stat-num">~18 MB</div>
+          <div class="stat-label" data-t="st2Label">超低常驻内存</div>
+          <div class="stat-desc" data-t="st2Desc">原生 Swift 深度调优，关闭面板自动释放视图，空载 CPU 占用接近 0.0%–0.2%。</div>
         </div>
         <div class="stat">
-          <div class="stat-num">1s</div>
-          <div class="stat-label" data-t="st3Label">按需轻量采样</div>
-          <div class="stat-desc" data-t="st3Desc">支持 1 / 2 / 4 秒间隔，关闭面板自动停止图表绘制。</div>
+          <div class="stat-num" data-t="st3Num">30 天</div>
+          <div class="stat-label" data-t="st3Label">本机历史留存</div>
+          <div class="stat-desc" data-t="st3Desc">八项核心指标按分钟汇总保存在本机 SQLite，随时回看趋势并导出 CSV。</div>
         </div>
         <div class="stat">
           <div class="stat-num">0</div>
-          <div class="stat-label" data-t="st4Label">云端上传与账号</div>
-          <div class="stat-desc" data-t="st4Desc">纯本机原生 Swift 运行，无需登录，无任何遥测数据。</div>
+          <div class="stat-label" data-t="st4Label">账号与云端遥测</div>
+          <div class="stat-desc" data-t="st4Desc">默认零权限只读运行，无需登录；天气、IP 健康度与延迟探测均按需触发或可随时关闭。</div>
         </div>
       </div>
     </div>
@@ -865,7 +865,7 @@ footer{
 const copy = {
   "zh-Hans": {
     pageTitle: "Gauge for Mac · 一眼看懂 Mac 的状态",
-    desc: "轻巧的 Mac 菜单栏系统监控工具。实时查看 CPU、内存、GPU、温度风扇、网络状态与世界时钟，回看 30 天本机历史。",
+    desc: "轻巧原生的 Mac 菜单栏系统监控工具。实时查看芯片频率功耗、温度风扇曲线、USB-C 功率流向、IP 健康度、天气倒计时、硬件档案与 30 天本机历史。",
     langLabel: "语言",
     navHighlights: "亮点",
     navCloser: "深入了解",
@@ -874,49 +874,49 @@ const copy = {
     navDownload: "下载",
     heroTitle1: "一眼看懂",
     heroTitle2: "Mac 的状态。",
-    heroLead: "轻巧的 Mac 菜单栏系统监控。实时查看 CPU、内存、温度风扇、网络状态与 30 天本机历史。",
+    heroLead: "轻巧原生的 Mac 菜单栏系统监控。实时掌握芯片频率、温度风扇曲线、功率流向、IP 健康度、天气倒计时与 30 天本机历史。",
     download: "免费下载 Mac 版",
     reelTitle: "亮点一览。",
     reelSub: "向下滚动，横向浏览 Gauge 的每一项核心能力",
     s0Tag: "实时趋势",
     s0Title: "八项核心指标，实时曲线与 30 天回看。",
     s0Desc: "同屏追踪 CPU、内存、下载、上传以及 GPU、电池与磁盘读写，一键切换实时、1 小时、24 小时、7 天与 30 天，随时导出 CSV。",
-    s1Tag: "系统与内存",
-    s1Title: "逐核负载与内存压力，清晰呈现。",
-    s1Desc: "展开每颗性能核与能效核的实时占用，并排查看平均负载、开机时长、内存分布、交换空间与 GPU 显存状态。",
-    s2Tag: "传感、风扇与功耗",
-    s2Title: "芯片温度、风扇转速与整机功耗。",
-    s2Desc: "通过只读 AppleSMC 与系统 HID 服务实时读取 CPU、GPU、闪存与电池温度，同步查看双风扇 RPM 与整机功耗（W），支持 °C / °F 切换。",
-    s3Tag: "网络与无线",
-    s3Title: "实时网速、Wi-Fi 信号与延迟探测。",
-    s3Desc: "实时呈现上传下载速率与会话累计流量，识别 Wi-Fi 代际、信号强度、信噪比、频段与 VPN 状态，支持按需延迟探测与按进程网速排行。",
-    s4Tag: "世界时钟与日历",
-    s4Title: "滑块换算全球时区，内置月相与月历。",
-    s4Desc: "拖动时间滑块即可即时换算上海、伦敦、纽约等多地时间，同屏查看月相、日出日落、带周数月历与按需连接的系统日程。",
-    s5Tag: "状态栏与提醒",
-    s5Title: "状态栏自由排布，持续异常才提醒。",
-    s5Desc: "实时预览并调整顶部状态栏，自由开关排序 7 项模块，支持招牌 / 极简样式、紧凑一体条 / 独立图标，以及五类独立持续阈值提醒。",
+    s1Tag: "系统、芯片与硬件档案",
+    s1Title: "芯片频率、分域功耗与完整硬件档案。",
+    s1Desc: "实时呈现 P/E 核与 GPU 频率、分域功耗、逐核负载与内存压力；内置「关于本机」硬件档案，直看内存颗粒厂商、显示屏、NVMe SMART 与外设清单。",
+    s2Tag: "传感、风扇曲线与电源",
+    s2Title: "温度、温控风扇曲线与实时功率流向。",
+    s2Desc: "只读监测多区温度与整机功耗，按需启用白名单风扇服务支持 M3/M4 异步解锁与自定义温控曲线（≥95°C 自动交还），叠加防休眠、低电量切换与 USB-C PD 功率流向。",
+    s3Tag: "网络、诊断与 IP 健康度",
+    s3Title: "实时网速、Wi-Fi 射频与 IP 纯净度。",
+    s3Desc: "实时追踪网速、Wi-Fi 信号信噪比、路由/DNS/系统代理与按进程流量；新增可自由开关的实时 IP 健康度，随节点切换自动检测纯净评分、住宅/机房与原生/广播属性。",
+    s4Tag: "时钟、实时天气与倒计时",
+    s4Title: "世界时钟、实时天气预报与番茄倒计时。",
+    s4Desc: "滑块换算全球时区并查看月相、日出日落与带周数月历；内置免密钥实时天气（6 小时/5 天预报与全球城市搜索）以及状态栏自动胶囊倒计时与结束提醒。",
+    s5Tag: "状态栏、进程与快捷键",
+    s5Title: "10 项状态栏模块，全局快捷键直达。",
+    s5Desc: "自由开关排序 10 项状态栏模块（招牌/极简、多彩/单色、一体条/独立图标），支持 ⌘F 进程搜索与应用聚合、⌥⌘G 全局唤起、JSON 配置备份与 5 类持续提醒。",
     closerTitle: "深入了解。",
     closerSub: "点开任意一项，查看对应模块的真实界面与细节",
-    c1Title: "CPU 与内存明细",
-    c1Desc: "按核心区分 P/E 核负载，实时跟踪应用、联动、压缩、缓存与页面换入换出，并直达主要占用进程。",
-    c2Title: "温度、风扇与整机功耗",
-    c2Desc: "只读监测 CPU 热点、GPU、NAND 闪存与电池温度，查看风扇转速、整机功耗与 DC 输入电压，不改动任何系统权限。",
-    c3Title: "Wi-Fi 射频与网络状态",
-    c3Desc: "查看 Wi-Fi 信号强度、协商速率、信噪比、频段信道与 VPN 状态，按需开启延迟探测与公网/本机 IP。",
-    c4Title: "世界时钟与月历",
-    c4Desc: "支持多城市时间对照与滑块换算，显示月相、日出日落时间、带周数月历及系统近期日程。",
-    c5Title: "状态栏模块与提醒规则",
-    c5Desc: "7 项状态栏模块可任意开关与排序，支持招牌/极简、多彩/单色与紧凑一体条/独立图标，并可配置 5 类持续提醒。",
+    c1Title: "芯片频率与本机硬件档案",
+    c1Desc: "按核心区分 P/E 核负载，实时查看芯片频率与分域功耗，一键打开「关于本机」查看内存颗粒厂商、显示屏、NVMe SMART、USB 外设与进程应用聚合。",
+    c2Title: "温控风扇曲线与电源管理",
+    c2Desc: "只读监测多区温度与电源轨；可选白名单辅助服务支持 M3/M4 异步控速与自定义温控曲线（≥95°C 自动恢复），搭配防休眠、USB-C 功率流向与低电量一键开关。",
+    c3Title: "网络诊断与实时 IP 健康度",
+    c3Desc: "查看 Wi-Fi 射频、默认网关、DNS、系统代理并一键复制诊断摘要；开启「实时 IP 健康度」开关后随 VPN/代理切换自动评估纯净评分与归属网络。",
+    c4Title: "天气、倒计时与世界时钟",
+    c4Desc: "内置免密钥实时天气（逐时/5 天预报与全球城市搜索）、番茄/自定义倒计时与状态栏胶囊提醒，以及多城市滑块换算、月相与带周数月历。",
+    c5Title: "10 项状态栏模块与全局捷径",
+    c5Desc: "10 项状态栏模块自由组合排序，支持 ⌥⌘G 全局唤起、⌘1–7 切页、⌘F 搜索进程、配置 JSON 备份恢复与五类独立持续提醒。",
     st1Label: "状态栏模块",
-    st1Desc: "CPU、内存、网速、磁盘、温度、电池与时钟自由组合。",
-    st2Num: "30 天",
-    st2Label: "本机历史留存",
-    st2Desc: "八项核心指标按分钟汇总保存在本机 SQLite，支持 CSV 导出。",
-    st3Label: "按需轻量采样",
-    st3Desc: "支持 1 / 2 / 4 秒间隔，关闭面板自动停止图表绘制。",
-    st4Label: "云端上传与账号",
-    st4Desc: "纯本机原生 Swift 运行，无需登录，无任何遥测数据。",
+    st1Desc: "CPU、内存、GPU、网速、磁盘、温度、功耗、电池、天气与时钟自由组合，并支持防休眠与倒计时胶囊。",
+    st2Label: "超低常驻内存",
+    st2Desc: "原生 Swift 深度调优，关闭面板自动释放视图，空载 CPU 占用接近 0.0%–0.2%。",
+    st3Num: "30 天",
+    st3Label: "本机历史留存",
+    st3Desc: "八项核心指标按分钟汇总保存在本机 SQLite，随时回看趋势并导出 CSV。",
+    st4Label: "账号与云端遥测",
+    st4Desc: "默认零权限只读运行，无需登录；天气、IP 健康度与延迟探测均按需触发或可随时关闭。",
     faqTitle: "常见问题",
     footReleases: "版本记录",
     issues: "反馈问题 ↗",
@@ -927,21 +927,25 @@ const copy = {
       ],
       [
         "支持哪些 Mac 和系统版本？",
-        "支持搭载 Apple 芯片、运行 macOS 26 或更新系统的 Mac，原生 Swift 编写，自动跟随系统深浅色外观。"
+        "支持搭载 Apple 芯片、运行 macOS 26 或更新系统的 Mac，原生 Swift 编写，支持 ⌥⌘G 免辅助功能权限全局唤起，自动跟随系统深浅色外观。"
       ],
       [
         "长期挂在菜单栏会耗电或占用很多 CPU 吗？",
-        "不会。关闭面板时，图表与详情视图自动停止渲染，仅保留轻量的后台采样与状态栏刷新；进程与传感器明细也只在打开对应页签时按需采样。你可以自由调整 1 / 2 / 4 秒采样间隔，或随时暂停。"
+        "不会。Gauge 经过专门的轻量化优化：关闭面板 15 秒后自动释放视图与重型采集器，仅保留极轻量的状态栏刷新，实测常驻内存约 18 MB、空载 CPU 约 0.0%–0.2%。芯片频率、硬件档案、进程、天气与 IP 健康度均严格按需采集。"
       ],
       [
-        "监控数据会上传吗？如何清理本机历史？",
-        "完全不会。Gauge 无需登录，也没有任何遥测或云端同步，30 天历史记录全部保存在你自己的 Mac 本地。如需清理，可在设置页点击「在访达中显示数据目录」，退出 Gauge 后删除对应目录即可。"
+        "风扇控制与低电量模式为什么需要额外授权？安全吗？",
+        "Gauge 默认 100% 零权限只读运行。仅当你主动开启手动风扇、自定义温控曲线或低电量一键开关时，才需要通过管理员授权安装白名单辅助服务。该服务仅开放受限的风扇转速与低电量控制，并内置多重保护：芯片 ≥95°C、系统休眠或退出 Gauge 时自动交还系统温控，随时可在设置中一键卸载。"
+      ],
+      [
+        "监控数据会上传吗？天气与 IP 健康度如何保障隐私？",
+        "绝不上传任何监控与遥测数据，无需登录账号，30 天历史记录全部存在本机 SQLite 中。天气仅在你打开时钟页或启用状态栏天气时查询公开气象预报；实时 IP 健康度与延迟探测默认关闭，仅在手动点击或主动开启开关时才会发起 HTTPS 检测。"
       ]
     ]
   },
   "zh-Hant": {
     pageTitle: "Gauge for Mac · 一眼看懂 Mac 的狀態",
-    desc: "輕巧的 Mac 選單列系統監控工具。即時查看 CPU、記憶體、GPU、溫度風扇、網路狀態與世界時鐘，回顧 30 天本機歷史。",
+    desc: "輕巧原生的 Mac 選單列系統監控工具。即時查看晶片頻率功耗、溫度風扇曲線、USB-C 功率流向、IP 健康度、天氣倒數計時、硬體檔案與 30 天本機歷史。",
     langLabel: "語言",
     navHighlights: "亮點",
     navCloser: "深入了解",
@@ -950,49 +954,49 @@ const copy = {
     navDownload: "下載",
     heroTitle1: "一眼看懂",
     heroTitle2: "Mac 的狀態。",
-    heroLead: "輕巧的 Mac 選單列系統監控。即時查看 CPU、記憶體、溫度風扇、網路狀態與 30 天本機歷史。",
+    heroLead: "輕巧原生的 Mac 選單列系統監控。即時掌握晶片頻率、溫度風扇曲線、功率流向、IP 健康度、天氣倒數計時與 30 天本機歷史。",
     download: "免費下載 Mac 版",
     reelTitle: "亮點一覽。",
     reelSub: "向下捲動，橫向瀏覽 Gauge 的每一項核心能力",
     s0Tag: "即時趨勢",
     s0Title: "八項核心指標，即時曲線與 30 天回顧。",
     s0Desc: "同頁追蹤 CPU、記憶體、下載、上傳以及 GPU、電池與磁碟讀寫，一鍵切換即時、1 小時、24 小時、7 天與 30 天，隨時匯出 CSV。",
-    s1Tag: "系統與記憶體",
-    s1Title: "各核心負載與記憶體壓力，清晰呈現。",
-    s1Desc: "展開每顆效能核心與節能核心的即時占用，並列查看平均負載、開機時長、記憶體分佈、交換空間與 GPU 顯存狀態。",
-    s2Tag: "感測、風扇與功耗",
-    s2Title: "晶片溫度、風扇轉速與整機功耗。",
-    s2Desc: "透過唯讀 AppleSMC 與系統 HID 服務即時讀取 CPU、GPU、閃存與電池溫度，同步查看雙風扇 RPM 與整機功耗（W），支援 °C / °F 切換。",
-    s3Tag: "網路與無線",
-    s3Title: "即時網速、Wi-Fi 訊號與延遲探測。",
-    s3Desc: "即時呈現上傳下載速率與工作階段累計流量，辨識 Wi-Fi 世代、訊號強度、信噪比、頻段與 VPN 狀態，支援按需延遲探測與分程序網速排行。",
-    s4Tag: "世界時鐘與日曆",
-    s4Title: "滑塊換算全球時區，內建月相與月曆。",
-    s4Desc: "拖動時間滑塊即可即時換算上海、倫敦、紐約等多地時間，同頁查看月相、日出日落、帶週數月曆與按需連接的系統行程。",
-    s5Tag: "狀態列與提醒",
-    s5Title: "狀態列自由排布，持續異常才提醒。",
-    s5Desc: "即時預覽並調整頂部狀態列，自由開關排序 7 項模組，支援招牌 / 極簡樣式、緊湊一體條 / 獨立圖示，以及五類獨立持續門檻提醒。",
+    s1Tag: "系統、晶片與硬體檔案",
+    s1Title: "晶片頻率、分域功耗與完整硬體檔案。",
+    s1Desc: "即時呈現 P/E 核心與 GPU 頻率、分域功耗、各核負載與記憶體壓力；內建「關於本機」硬體檔案，直看記憶體顆粒廠商、顯示器、NVMe SMART 與外設清單。",
+    s2Tag: "感測、風扇曲線與電源",
+    s2Title: "溫度、溫控風扇曲線與即時功率流向。",
+    s2Desc: "唯讀監測多區溫度與整機功耗，按需啟用白名單風扇服務支援 M3/M4 非同步解鎖與自訂溫控曲線（≥95°C 自動交還），搭配防休眠、低耗電切換與 USB-C PD 功率流向。",
+    s3Tag: "網路、診斷與 IP 健康度",
+    s3Title: "即時網速、Wi-Fi 射頻與 IP 純淨度。",
+    s3Desc: "即時追蹤網速、Wi-Fi 訊號信噪比、路由/DNS/系統代理與分程序流量；新增可自由開關的即時 IP 健康度，隨節點切換自動檢測純淨評分、住宅/機房與原生/廣播屬性。",
+    s4Tag: "時鐘、即時天氣與倒數計時",
+    s4Title: "世界時鐘、即時天氣預報與番茄倒數。",
+    s4Desc: "滑塊換算全球時區並查看月相、日出日落與帶週數月曆；內建免金鑰即時天氣（6 小時/5 天預報與全球城市搜尋）以及狀態列自動膠囊倒數計時與結束提醒。",
+    s5Tag: "狀態列、程序與快捷鍵",
+    s5Title: "10 項狀態列模組，全域快捷鍵直達。",
+    s5Desc: "自由開關排序 10 項狀態列模組（招牌/極簡、多彩/單色、一體條/獨立圖示），支援 ⌘F 搜尋程序與依應用彙整、⌥⌘G 全域喚起、JSON 設定備份與 5 類持續提醒。",
     closerTitle: "深入了解。",
     closerSub: "點開任意一項，查看對應模組的真實介面與細節",
-    c1Title: "CPU 與記憶體明細",
-    c1Desc: "依核心區分 P/E 核負載，即時追蹤應用、聯動、壓縮、快取與頁面換入換出，並直達主要占用程序。",
-    c2Title: "溫度、風扇與整機功耗",
-    c2Desc: "唯讀監測 CPU 熱點、GPU、NAND 閃存與電池溫度，查看風扇轉速、整機功耗與 DC 輸入電壓，不更動任何系統權限。",
-    c3Title: "Wi-Fi 射頻與網路狀態",
-    c3Desc: "查看 Wi-Fi 訊號強度、協商速率、信噪比、頻段頻道與 VPN 狀態，按需開啟延遲探測與公網/本機 IP。",
-    c4Title: "世界時鐘與月曆",
-    c4Desc: "支援多城市時間對照與滑塊換算，顯示月相、日出日落時間、帶週數月曆及系統近期行程。",
-    c5Title: "狀態列模組與提醒規則",
-    c5Desc: "7 項狀態列模組可任意開關與排序，支援招牌/極簡、多彩/單色與緊湊一體條/獨立圖示，並可設定 5 類持續提醒。",
+    c1Title: "晶片頻率與本機硬體檔案",
+    c1Desc: "依核心區分 P/E 核負載，即時查看晶片頻率與分域功耗，一鍵開啟「關於本機」檢視記憶體顆粒廠商、顯示器、NVMe SMART、USB 外設與程序應用彙整。",
+    c2Title: "溫控風扇曲線與電源管理",
+    c2Desc: "唯讀監測多區溫度與電源軌；可選白名單輔助服務支援 M3/M4 非同步控速與自訂溫控曲線（≥95°C 自動恢復），搭配防休眠、USB-C 功率流向與低耗電一鍵開關。",
+    c3Title: "網路診斷與即時 IP 健康度",
+    c3Desc: "查看 Wi-Fi 射頻、預設閘道、DNS、系統代理並一鍵複製診斷摘要；開啟「即時 IP 健康度」開關後隨 VPN/代理切換自動評估純淨評分與歸屬網路。",
+    c4Title: "天氣、倒數計時與世界時鐘",
+    c4Desc: "內建免金鑰即時天氣（逐時/5 天預報與全球城市搜尋）、番茄/自訂倒數計時與狀態列膠囊提醒，以及多城市滑塊換算、月相與帶週數月曆。",
+    c5Title: "10 項狀態列模組與全域捷徑",
+    c5Desc: "10 項狀態列模組自由組合排序，支援 ⌥⌘G 全域喚起、⌘1–7 切頁、⌘F 搜尋程序、設定 JSON 備份還原與五類獨立持續提醒。",
     st1Label: "狀態列模組",
-    st1Desc: "CPU、記憶體、網速、磁碟、溫度、電池與時鐘自由組合。",
-    st2Num: "30 天",
-    st2Label: "本機歷史留存",
-    st2Desc: "八項核心指標按分鐘彙整保存在本機 SQLite，支援 CSV 匯出。",
-    st3Label: "按需輕量採樣",
-    st3Desc: "支援 1 / 2 / 4 秒間隔，關閉面板自動停止圖表繪製。",
-    st4Label: "雲端上傳與帳號",
-    st4Desc: "純本機原生 Swift 執行，不需登入，無任何遙測資料。",
+    st1Desc: "CPU、記憶體、GPU、網速、磁碟、溫度、功耗、電池、天氣與時鐘自由組合，並支援防休眠與倒數膠囊。",
+    st2Label: "超低常駐記憶體",
+    st2Desc: "原生 Swift 深度調校，關閉面板自動釋放視圖，空載 CPU 占用接近 0.0%–0.2%。",
+    st3Num: "30 天",
+    st3Label: "本機歷史留存",
+    st3Desc: "八項核心指標按分鐘彙整保存在本機 SQLite，隨時回顧趨勢並匯出 CSV。",
+    st4Label: "帳號與雲端遙測",
+    st4Desc: "預設零權限唯讀執行，無需登入；天氣、IP 健康度與延遲探測皆按需觸發或可隨時關閉。",
     faqTitle: "常見問題",
     footReleases: "版本記錄",
     issues: "回報問題 ↗",
@@ -1003,21 +1007,25 @@ const copy = {
       ],
       [
         "支援哪些 Mac 與系統版本？",
-        "支援搭載 Apple 晶片、執行 macOS 26 或更新版本的 Mac，原生 Swift 編寫，自動跟隨系統深淺色模式。"
+        "支援搭載 Apple 晶片、執行 macOS 26 或更新版本的 Mac，原生 Swift 編寫，支援 ⌥⌘G 免輔助使用權限全域喚起，自動跟隨系統深淺色模式。"
       ],
       [
         "長時間常駐選單列會耗電或占用過多 CPU 嗎？",
-        "不會。關閉面板時圖表會停止繪製，僅保留輕量的背景採樣與狀態列更新；程序與感測器明細也只在開啟對應分頁時按需採集。你可在設定中調整 1 / 2 / 4 秒採樣間隔，或隨時暫停。"
+        "不會。關閉面板 15 秒後自動釋放視圖與重型採集器，實測常駐記憶體約 18 MB、空載 CPU 約 0.0%–0.2%。晶片頻率、硬體檔案、程序、天氣與 IP 健康度皆嚴格按需採集。"
       ],
       [
-        "監控記錄會上傳嗎？如何清除本機歷史？",
-        "完全不會。Gauge 不需登入，也沒有任何遙測或雲端同步，30 天歷史記錄全部保存在你的 Mac 本機。如需清除，可在設定中點選「在訪達中顯示資料目錄」，結束 Gauge 後刪除該目錄即可。"
+        "風扇控制與低耗電模式為什麼需要額外授權？安全嗎？",
+        "Gauge 預設 100% 零權限唯讀運行。僅在主動啟用手動風扇、自訂溫控曲線或低耗電開關時，才需授權安裝白名單輔助服務。晶片 ≥95°C、休眠或退出 Gauge 時均會自動交還系統溫控，並可隨時一鍵卸載。"
+      ],
+      [
+        "監控記錄會上傳嗎？天氣與 IP 健康度如何保障隱私？",
+        "絕不上傳任何遙測或監控記錄，無需登入，30 天歷史全部存在本機 SQLite。天氣僅在開啟時鐘頁或啟用狀態列天氣時請求公開氣象；即時 IP 健康度與延遲探測預設關閉，完全由你掌控。"
       ]
     ]
   },
   "en": {
     pageTitle: "Gauge for Mac · Your Mac, at a glance",
-    desc: "A lightweight macOS menu bar system monitor. Check live CPU, memory, GPU, thermal sensors, fan RPM, system watts, Wi-Fi RF, world clocks, and 30 days of local history.",
+    desc: "A lightweight native macOS menu bar monitor. Live Apple Silicon frequencies & watts, custom fan curves, USB-C power flow, opt-in IP health, weather & countdown timer, hardware profile, and 30 days of local history.",
     langLabel: "Language",
     navHighlights: "Highlights",
     navCloser: "Closer Look",
@@ -1026,49 +1034,49 @@ const copy = {
     navDownload: "Download",
     heroTitle1: "Your Mac,",
     heroTitle2: "at a glance.",
-    heroLead: "A lightweight system monitor for the Mac menu bar. Check live CPU, memory, thermals, network status, and 30 days of local history anytime.",
+    heroLead: "A lightweight native system monitor for the Mac menu bar. Live chip frequencies, custom fan curves, USB-C power flow, IP health, weather, countdown timer, and 30-day local history.",
     download: "Download for Mac",
     reelTitle: "Get the highlights.",
     reelSub: "Scroll down to glide through every module horizontally",
     s0Tag: "Live Trends",
     s0Title: "Eight metrics. Live curves and 30-day history.",
     s0Desc: "Track CPU, memory, download, upload, GPU, battery, and disk I/O together. Switch between Live, 1h, 24h, 7d, and 30d and export CSV anytime.",
-    s1Tag: "System & Memory",
-    s1Title: "Per-core load and memory pressure, made clear.",
-    s1Desc: "Inspect every P-core and E-core alongside load averages, uptime, memory breakdown, swap, and GPU VRAM.",
-    s2Tag: "Sensors, Fans & Power",
-    s2Title: "Chip temperatures, fan RPM, and live watts.",
-    s2Desc: "Reads CPU hotspot, GPU cluster, NAND flash, and battery temperatures via read-only AppleSMC and HID services—plus fan RPM, live system watts, and °C/°F switching.",
-    s3Tag: "Network & Wi-Fi",
-    s3Title: "Live throughput, Wi-Fi signal, and latency.",
-    s3Desc: "Monitor live speeds and session totals alongside Wi-Fi generation, RSSI, SNR, channel width, and VPN detection—plus on-demand latency probing and per-app speed.",
-    s4Tag: "World Clocks & Calendar",
-    s4Title: "Time-zone slider, moon phase, and calendar.",
-    s4Desc: "Scrub the time slider to convert across Shanghai, London, New York, and more—with solar times, a week-numbered monthly calendar, and optional upcoming events.",
-    s5Tag: "Menu Bar & Alerts",
-    s5Title: "Your menu bar, your rules.",
-    s5Desc: "Preview and customize the menu bar in real time—7 toggleable modules, Signature or Minimal styles, Compact Strip or Separate Icons, and 5 sustained alert rules.",
+    s1Tag: "System, Silicon & Hardware Profile",
+    s1Title: "Live chip frequencies, domain watts & hardware profile.",
+    s1Desc: "Inspect P/E-core and GPU clocks, CPU/GPU/ANE/DRAM watts, per-core load, and memory pressure—plus an About This Mac profile with RAM vendor, displays, NVMe SMART, and USB peripherals.",
+    s2Tag: "Thermals, Fan Curves & Power",
+    s2Title: "Temperatures, custom fan curves & USB-C power flow.",
+    s2Desc: "Read-only multi-zone thermals and system watts; opt-in allowlisted helper enables M3/M4 async fan unlock, custom temperature curves (auto-return ≥95°C), Keep Awake, Low Power toggle, and USB-C PD flow.",
+    s3Tag: "Network, Diagnostics & IP Health",
+    s3Title: "Live speeds, Wi-Fi RF & opt-in IP purity.",
+    s3Desc: "Monitor live throughput, Wi-Fi RSSI/SNR/channel, gateway/DNS/proxy summary copy, and per-app bandwidth—plus an opt-in live IP Health switch tracking purity score, residential/datacenter, and VPN tags.",
+    s4Tag: "Clocks, Live Weather & Countdown",
+    s4Title: "World clocks, live forecast & Pomodoro countdown.",
+    s4Desc: "Scrub global time zones alongside moon phase, sunrise/sunset, and week-numbered calendar—plus API-key-free weather (6h/5d forecast & city search) and a menu bar countdown pill with alerts.",
+    s5Tag: "Menu Bar, Processes & Shortcuts",
+    s5Title: "10 menu bar modules & instant global hotkey.",
+    s5Desc: "Toggle and reorder 10 menu bar modules (Signature or Minimal, color or monochrome), search and group processes by app (⌘F), summon anywhere with ⌥⌘G, and back up settings as JSON.",
     closerTitle: "Take a closer look.",
     closerSub: "Expand any item to inspect the real view and details",
-    c1Title: "CPU & memory breakdown",
-    c1Desc: "Separate P-core and E-core load, track app, wired, compressed, cached memory, page-ins/outs, and jump straight to top processes.",
-    c2Title: "Thermals, fans & watts",
-    c2Desc: "Read-only CPU hotspot, GPU, NAND, and battery temperatures alongside dual fan RPM, system watts, and DC input—with zero elevated permissions.",
-    c3Title: "Wi-Fi RF & network health",
-    c3Desc: "See signal strength, link rate, SNR, channel width, and VPN status, with on-demand latency probing and local/public IP.",
-    c4Title: "World clocks & calendar",
-    c4Desc: "Compare global cities with an interactive offset slider, moon phase, sunrise/sunset, week-numbered calendar, and system events.",
-    c5Title: "Menu bar & sustained alerts",
-    c5Desc: "Toggle and reorder 7 menu bar modules in Signature or Minimal mode, and get alerted only when thresholds last.",
+    c1Title: "Silicon clocks & hardware profile",
+    c1Desc: "Separate P/E-core load, live chip frequencies and per-domain watts, plus About This Mac details (RAM manufacturer, displays, NVMe SMART, USB devices) and app-grouped processes.",
+    c2Title: "Custom fan curves & power flow",
+    c2Desc: "Read-only thermals and power rails; optional allowlisted helper adds M3/M4 fan unlock, custom temp curves (95°C safety guard), Keep Awake, Low Power toggle, and USB-C PD flow.",
+    c3Title: "Network diagnostics & live IP health",
+    c3Desc: "Inspect Wi-Fi RF, gateway, DNS, and system proxies with one-click summary copy, plus an opt-in live IP Health switch that re-evaluates purity whenever VPN or proxies change.",
+    c4Title: "Weather, countdown & world clocks",
+    c4Desc: "Key-free live weather with hourly/5-day forecasts and global city search, Pomodoro & custom countdown with an auto-appearing menu bar pill, plus time-zone slider and calendar.",
+    c5Title: "10 menu bar modules & shortcuts",
+    c5Desc: "Combine 10 menu bar modules in Signature or Minimal mode, summon with ⌥⌘G, switch tabs with ⌘1–7, search with ⌘F, export/import JSON settings, and set 5 sustained alerts.",
     st1Label: "Menu bar modules",
-    st1Desc: "Mix and reorder CPU, RAM, network, disk, thermals, battery, and clock.",
-    st2Num: "30d",
-    st2Label: "Local history",
-    st2Desc: "Eight core metrics rolled up per minute in local SQLite with CSV export.",
-    st3Label: "Lightweight polling",
-    st3Desc: "Choose 1s, 2s, or 4s intervals; hidden charts pause rendering automatically.",
-    st4Label: "Cloud uploads",
-    st4Desc: "Pure native Swift. No account, no sync, zero telemetry.",
+    st1Desc: "Mix CPU, RAM, GPU, network, disk, thermals, watts, battery, weather, and clock—plus Keep Awake & timer pills.",
+    st2Label: "Tiny memory footprint",
+    st2Desc: "Deeply tuned native Swift. Auto-releases hidden views for ~18 MB memory and ~0.0%–0.2% idle CPU.",
+    st3Num: "30d",
+    st3Label: "Local history",
+    st3Desc: "Eight core metrics rolled up per minute in local SQLite with instant CSV export.",
+    st4Label: "Accounts or telemetry",
+    st4Desc: "Read-only by default with zero sign-in; weather, IP health, and latency probes are strictly opt-in or on-demand.",
     faqTitle: "Frequently asked questions",
     footReleases: "Releases",
     issues: "Report an issue ↗",
@@ -1079,15 +1087,19 @@ const copy = {
       ],
       [
         "What Macs and macOS versions are supported?",
-        "Gauge runs on Apple silicon Macs with macOS 26 or later. Built natively in Swift, it adapts automatically to Light and Dark Mode."
+        "Gauge runs on Apple silicon Macs with macOS 26 or later. Built natively in Swift, it includes a zero-Accessibility-permission global hotkey (⌥⌘G) and adapts automatically to Light and Dark Mode."
       ],
       [
         "Does keeping Gauge in the menu bar drain battery or CPU?",
-        "No. Charts pause rendering whenever the panel is closed, leaving only lightweight background sampling and menu bar updates. Process and detailed sensor readers only run while their tabs are open. Choose 1s, 2s, or 4s polling, or pause anytime."
+        "No. Hidden views are released automatically after 15 seconds, keeping resident memory around ~18 MB and idle CPU near 0.0%–0.2%. Chip clocks, hardware profile, processes, weather, and IP health only run on demand."
       ],
       [
-        "Is any data uploaded, and how do I remove local history?",
-        "Never. Gauge requires no account and sends zero telemetry. All 30 days of metrics stay in a local SQLite database on your Mac. Open the data folder from Settings, quit Gauge, and delete it anytime."
+        "Why do fan control and Low Power Mode ask for admin approval? Is it safe?",
+        "Gauge runs 100% read-only with zero elevated privileges by default. Only if you opt into manual fan speed, custom fan curves, or the Low Power Mode toggle does it install a minimal allowlisted helper. Control automatically returns to macOS at ≥95°C, on sleep, or on quit—and can be uninstalled in one click."
+      ],
+      [
+        "Is any data uploaded? How do weather and IP health respect privacy?",
+        "Never. Gauge requires no account and sends zero telemetry; all 30 days of metrics stay locally in SQLite. Weather only fetches public forecasts when you open Clocks or enable the weather module, and IP health stays off by default until you flip the switch or tap a one-shot check."
       ]
     ]
   }
