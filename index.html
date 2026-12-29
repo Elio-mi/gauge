@@ -3,582 +3,608 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="轻巧原生的 Mac 菜单栏系统监控工具。实时查看芯片频率功耗、温度风扇曲线、USB-C 功率流向、IP 健康度、天气倒计时、硬件档案与 30 天本机历史。">
-<title>Gauge for Mac · 一眼看懂 Mac 的状态</title>
-<link rel="icon" type="image/png" href="/media/gauge.png?v=033r3">
+<meta name="description" content="原生轻巧的 Mac 菜单栏系统监控工具。实时查看 CPU/GPU 频率与功耗、温度风扇曲线、USB-C 功率流向、IP 健康度、实时天气与 30 天本机历史。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gauge for Mac — 常驻菜单栏的系统监控">
+<meta property="og:description" content="原生 Swift 编写，常驻内存约 18 MB。掌握芯片频率功耗、风扇温控曲线、USB-C 功率流向、网络诊断、实时天气与 30 天本机历史。">
+<meta property="og:image" content="https://gauge.supelio.com/media/Gauge-dark.png?v=060r2">
+<meta property="og:url" content="https://gauge.supelio.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gauge for Mac">
+<meta name="twitter:description" content="Lightweight native macOS menu bar system monitor for Apple silicon.">
+<meta name="twitter:image" content="https://gauge.supelio.com/media/Gauge-dark-en.png?v=060r2">
+<title>Gauge for Mac</title>
+<link rel="icon" type="image/png" href="/media/gauge.png?v=060r2">
 <style>
-*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
 :root{
   color-scheme:light dark;
   scrollbar-gutter:stable;
-  --paper:#ffffff;
-  --surface:#f5f5f7;
-  --surface-2:#e8e8ed;
-  --card:#ffffff;
-  --ink:#1d1d1f;
-  --dim:#6e6e73;
-  --muted:#86868b;
-  --line:rgba(0,0,0,.08);
-  --line-strong:rgba(0,0,0,.14);
-  --pill-bg:rgba(0,0,0,.05);
-  --pill-hover:rgba(0,0,0,.09);
-  --glass:rgba(255,255,255,.82);
-  --glass-border:rgba(0,0,0,.08);
-  --menu-bg:rgba(255,255,255,.96);
-  --accent:#0071e3;
-  --accent-hover:#0077ed;
-  --cta-bg:#0071e3;
-  --cta-hover:#0077ed;
+  --bg:#ffffff;
+  --bg-subtle:#f6f6f7;
+  --bg-stage:#ededef;
+  --ink:#141416;
+  --ink-2:#55555b;
+  --ink-3:#7c7c84;
+  --line:rgba(20,20,22,.10);
+  --line-strong:rgba(20,20,22,.18);
+  --surface:#ffffff;
+  --surface-hover:#f2f2f4;
+  --control-bg:rgba(20,20,22,.06);
+  --control-active:#ffffff;
+  --control-shadow:0 1px 3px rgba(0,0,0,.10),0 0 0 .5px rgba(0,0,0,.06);
+  --accent:#0066cc;
+  --accent-hover:#0055b3;
+  --cta-bg:#141416;
+  --cta-hover:#2c2c30;
   --cta-ink:#ffffff;
-  --closer-stage:#f5f5f7;
-  --closer-pill:#ffffff;
-  --closer-pill-hover:#fbfbfd;
-  --closer-open:#ffffff;
-  --closer-open-border:rgba(0,0,0,.09);
-  --closer-open-shadow:0 8px 24px rgba(0,0,0,.06);
-  --shadow-hero:0 24px 64px -16px rgba(0,0,0,.18),0 4px 16px -4px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.06);
-  --shadow-shot:0 18px 44px -14px rgba(0,0,0,.16),0 4px 12px -4px rgba(0,0,0,.06);
-  --keycap-bg:#f5f5f7;
-  --keycap-border:rgba(0,0,0,.10);
-  --shell:min(1120px,88vw);
+  --menu-bg:rgba(255,255,255,.94);
+  --nav-bg:rgba(255,255,255,.86);
+  --shot-shadow:0 20px 52px -16px rgba(0,0,0,.22),0 2px 10px -2px rgba(0,0,0,.08),0 0 0 .5px rgba(0,0,0,.08);
+  --key-bg:#ffffff;
+  --key-border:rgba(20,20,22,.16);
+  --key-shadow:0 1px 0 rgba(20,20,22,.12);
+  --shell:min(1080px,90vw);
 }
 @media(prefers-color-scheme:dark){
   :root{
-    --paper:#000000;
-    --surface:#101012;
-    --surface-2:#1d1d1f;
-    --card:#161618;
-    --ink:#f5f5f7;
-    --dim:#a1a1a6;
-    --muted:#86868b;
+    --bg:#0c0c0e;
+    --bg-subtle:#131316;
+    --bg-stage:#18181c;
+    --ink:#f2f2f4;
+    --ink-2:#a0a0a8;
+    --ink-3:#72727b;
     --line:rgba(255,255,255,.10);
-    --line-strong:rgba(255,255,255,.16);
-    --pill-bg:rgba(255,255,255,.08);
-    --pill-hover:rgba(255,255,255,.14);
-    --glass:rgba(29,29,31,.78);
-    --glass-border:rgba(255,255,255,.12);
-    --menu-bg:rgba(29,29,31,.96);
-    --accent:#2997ff;
-    --accent-hover:#45a5ff;
-    --cta-bg:#0071e3;
-    --cta-hover:#1482f0;
-    --cta-ink:#ffffff;
-    --closer-stage:#161618;
-    --closer-pill:#1d1d1f;
-    --closer-pill-hover:#262629;
-    --closer-open:#242426;
-    --closer-open-border:rgba(255,255,255,.14);
-    --closer-open-shadow:0 12px 32px rgba(0,0,0,.45);
-    --shadow-hero:0 28px 72px -16px rgba(0,0,0,.85),0 0 0 .5px rgba(255,255,255,.12);
-    --shadow-shot:0 20px 48px -12px rgba(0,0,0,.72),0 0 0 .5px rgba(255,255,255,.11);
-    --keycap-bg:#1d1d1f;
-    --keycap-border:rgba(255,255,255,.12);
+    --line-strong:rgba(255,255,255,.18);
+    --surface:#141417;
+    --surface-hover:#1c1c20;
+    --control-bg:rgba(255,255,255,.08);
+    --control-active:#26262b;
+    --control-shadow:0 1px 2px rgba(0,0,0,.35),0 0 0 .5px rgba(255,255,255,.10);
+    --accent:#4da3ff;
+    --accent-hover:#6cb4ff;
+    --cta-bg:#f2f2f4;
+    --cta-hover:#ffffff;
+    --cta-ink:#0c0c0e;
+    --menu-bg:rgba(24,24,28,.96);
+    --nav-bg:rgba(12,12,14,.84);
+    --shot-shadow:0 24px 64px -16px rgba(0,0,0,.78),0 2px 12px rgba(0,0,0,.45),0 0 0 .5px rgba(255,255,255,.12);
+    --key-bg:#1c1c20;
+    --key-border:rgba(255,255,255,.14);
+    --key-shadow:0 1px 0 rgba(0,0,0,.6);
   }
 }
+
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--paper);
+  background:var(--bg);
   color:var(--ink);
-  font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","PingFang SC","PingFang TC",sans-serif;
+  font:15.5px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue","PingFang SC","PingFang TC",sans-serif;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
 }
 button,a{color:inherit;font:inherit;border:0;background:none;padding:0;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button{appearance:none}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-h1,h2,h3,p,figure{margin:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p,ul,figure{margin:0}
+ul{padding:0;list-style:none}
+.num{font-variant-numeric:tabular-nums}
 .shell{width:var(--shell);margin-inline:auto}
 
-/* Sticky Liquid Glass Local Nav */
-.localnav{
-  position:sticky;top:0;z-index:50;
-  background:color-mix(in srgb,var(--paper) 72%,transparent);
-  -webkit-backdrop-filter:blur(24px) saturate(180%);
-  backdrop-filter:blur(24px) saturate(180%);
+/* Top Bar */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);
+  backdrop-filter:blur(18px) saturate(160%);
   border-bottom:1px solid var(--line);
 }
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:54px}
-.brand{display:inline-flex;align-items:center;gap:9px;font-size:18.5px;font-weight:660;letter-spacing:-.025em}
-.brand img{width:26px;height:26px;border-radius:7px}
-.nav{display:flex;align-items:center;gap:22px;font-size:12.5px;font-weight:480}
-.nav a{color:var(--dim);transition:color .16s}
+header{
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  height:56px;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:16.5px;font-weight:650;letter-spacing:-.02em;
+}
+.brand img{width:24px;height:24px;border-radius:6px}
+.nav{display:flex;align-items:center;gap:22px;font-size:13.5px}
+.nav a{color:var(--ink-2);transition:color .14s}
 .nav a:hover{color:var(--ink)}
-.nav-cta{
-  padding:6px 14px;border-radius:999px;background:var(--cta-bg);color:var(--cta-ink)!important;
-  font-size:12px;font-weight:580;transition:background .16s,transform .14s;
+.nav-dl{
+  height:30px;padding:0 13px;border-radius:999px;
+  display:inline-flex;align-items:center;
+  background:var(--cta-bg);color:var(--cta-ink)!important;
+  font-size:12.5px;font-weight:580;
+  transition:background .14s;
 }
-.nav-cta:hover{background:var(--cta-hover)}
-.nav-cta:active{transform:scale(.97)}
+.nav-dl:hover{background:var(--cta-hover)}
 
-/* Locale dropdown */
-.locale{position:relative;z-index:20;font-size:12.5px;font-weight:500}
+/* Locale Switcher */
+.locale{position:relative;font-size:13px}
 #lang{
-  display:grid;grid-template-columns:14px auto 11px;align-items:center;gap:5px;
-  height:30px;padding:0 10px;border-radius:999px;background:var(--pill-bg);transition:background .16s;
+  display:inline-flex;align-items:center;gap:5px;
+  height:30px;padding:0 10px;border-radius:999px;
+  background:var(--control-bg);color:var(--ink-2);
+  transition:background .14s,color .14s;
 }
-#lang svg{width:14px;height:14px}
-#lang svg:last-child{width:11px;height:11px;color:var(--dim);transition:transform .18s}
-#lang[aria-expanded=true]{background:var(--pill-hover)}
-#lang[aria-expanded=true] svg:last-child{transform:scaleY(-1)}
-#language{white-space:nowrap}
+#lang:hover,#lang[aria-expanded=true]{color:var(--ink);background:var(--line)}
+#lang svg{width:13px;height:13px}
+#lang .chev{width:11px;height:11px;transition:transform .16s}
+#lang[aria-expanded=true] .chev{transform:scaleY(-1)}
 #languages{
-  position:absolute;right:0;top:calc(100% + 8px);width:154px;padding:5px;
-  background:var(--menu-bg);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);
-  border:1px solid var(--line);border-radius:14px;
-  box-shadow:0 18px 42px rgba(0,0,0,.28);
+  position:absolute;right:0;top:calc(100% + 6px);width:146px;padding:4px;
+  background:var(--menu-bg);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  border:1px solid var(--line-strong);border-radius:11px;
+  box-shadow:0 14px 36px rgba(0,0,0,.22);
 }
 #languages button{
-  display:flex;align-items:center;justify-content:space-between;width:100%;height:34px;padding:0 11px;
-  border-radius:9px;font-size:13px;transition:background .14s;
+  display:flex;align-items:center;justify-content:space-between;
+  width:100%;height:32px;padding:0 10px;border-radius:7px;
+  font-size:13px;color:var(--ink-2);transition:background .12s,color .12s;
 }
-#languages button[aria-checked=true]{font-weight:600;background:var(--pill-bg)}
+#languages button:hover{background:var(--control-bg);color:var(--ink)}
+#languages button[aria-checked=true]{color:var(--ink);font-weight:600;background:var(--control-bg)}
 #languages button[aria-checked=true]::after{
-  content:"";width:5px;height:9px;border:solid currentColor;border-width:0 1.8px 1.8px 0;transform:translate(-2px,-1px) rotate(45deg);
-}
-@media(hover:hover){
-  #lang:hover{background:var(--pill-hover)}
-  #languages button:hover{background:var(--pill-bg)}
+  content:"";width:5px;height:9px;border:solid currentColor;border-width:0 1.6px 1.6px 0;
+  transform:translate(-2px,-1px) rotate(45deg);
 }
 
-/* Hero Stage — Pure Flat Apple Canvas */
+/* Hero: Asymmetric Studio Layout */
 .hero{
-  position:relative;
-  padding:clamp(64px,9vw,116px) 0 clamp(68px,8vw,112px);
-  text-align:center;
-  background:var(--paper);
-  overflow:clip;
+  padding:clamp(48px,6.5vw,84px) 0 clamp(56px,7vw,92px);
 }
+.hero-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,480px);
+  align-items:center;
+  gap:clamp(32px,5.5vw,72px);
+}
+.hero-copy{max-width:480px}
+.hero-mark{
+  display:inline-flex;align-items:center;gap:10px;
+  margin-bottom:22px;
+  font-size:13.5px;color:var(--ink-2);font-weight:520;
+}
+.hero-mark img{width:28px;height:28px;border-radius:7px}
 .hero h1{
-  margin:0 auto 18px;
-  max-width:860px;
-  font-size:clamp(44px,6.6vw,80px);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","PingFang TC",sans-serif;
+  font-size:clamp(36px,4.5vw,56px);
   font-weight:700;
-  letter-spacing:-.045em;
-  line-height:1.05;
+  letter-spacing:-.038em;
+  line-height:1.08;
   text-wrap:balance;
-  color:var(--ink);
 }
-.hero .lead{
-  margin:0 auto;
-  max-width:580px;
-  font-size:clamp(17px,1.85vw,21px);
-  font-weight:400;
-  line-height:1.52;
-  color:var(--dim);
+.hero-lead{
+  margin-top:18px;
+  font-size:16.5px;
+  line-height:1.65;
+  color:var(--ink-2);
   text-wrap:pretty;
 }
-.actions{
-  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
-  margin:32px auto 0;
+.hero-actions{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin-top:28px;
 }
-.cta{
-  display:inline-flex;align-items:center;gap:9px;
-  padding:13px 28px;border-radius:999px;
+.btn-primary{
+  display:inline-flex;align-items:center;gap:8px;
+  height:44px;padding:0 22px;border-radius:999px;
   background:var(--cta-bg);color:var(--cta-ink);
-  font-size:16px;font-weight:560;letter-spacing:-.01em;
-  transition:background .16s,transform .14s;
+  font-size:14.5px;font-weight:590;letter-spacing:-.01em;
+  transition:background .14s,transform .12s;
 }
-.cta:hover{background:var(--cta-hover)}
-.cta:active{transform:scale(.98)}
-.cta svg{width:18px;height:18px}
-.hero-meta{
-  margin-top:14px;
-  font-size:12.5px;
-  color:var(--muted);
+.btn-primary:hover{background:var(--cta-hover)}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary svg{width:16px;height:16px}
+.btn-text{
+  font-size:14px;font-weight:520;color:var(--ink-2);
+  padding:8px 4px;transition:color .14s;
 }
+.btn-text:hover{color:var(--ink)}
+.hero-facts{
+  display:flex;flex-wrap:wrap;gap:6px 18px;
+  margin-top:26px;padding-top:20px;
+  border-top:1px solid var(--line);
+  font-size:13px;color:var(--ink-3);
+}
+.hero-facts span{display:inline-flex;align-items:center;gap:6px}
+.hero-facts strong{color:var(--ink-2);font-weight:580}
 
-/* Hero Floating Stage: Real Menu Bar Strip + Real Panel */
-.hero-stage{
-  margin:clamp(42px,5.4vw,68px) auto 0;
-  display:flex;flex-direction:column;align-items:center;gap:18px;
-}
-.hero-menubar-bar{
-  display:inline-flex;align-items:center;
-  padding:6px 12px;border-radius:12px;
-  background:var(--surface);
+/* Hero Right: Realistic Flat macOS Menu Bar + Anchored Popover Stage */
+.stage-col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.mac-stage{
+  width:100%;
+  border-radius:18px;
   border:1px solid var(--line);
+  overflow:hidden;
+  background:#e8e9ed;
 }
-.hero-menubar-bar img{display:block;height:24px;width:auto;border-radius:6px}
-.hero-shot-wrap{
-  position:relative;
-  display:flex;justify-content:center;
+.mac-stage.is-ready{
+  transition:background .22s ease,border-color .22s ease;
 }
-.hero-shot{
-  display:block;
-  width:min(386px,86vw);
-  height:auto;
-  border-radius:22px;
-  box-shadow:var(--shadow-hero);
-  will-change:transform;
-  transition:transform .25s ease-out;
-}
-.hero-switcher{
-  display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
-  margin-top:4px;
-}
-.seg-pill{
-  display:inline-flex;align-items:center;padding:3px;border-radius:999px;
-  background:var(--pill-bg);border:1px solid var(--line);
-}
-.seg-pill button{
-  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:560;color:var(--dim);
-  transition:background .18s,color .18s;
-}
-.seg-pill button.is-on{
-  background:var(--paper);color:var(--ink);
-  box-shadow:0 2px 8px rgba(0,0,0,.14);
+.mac-stage.is-dark{
+  background:#1d1f24;
+  border-color:rgba(255,255,255,.11);
 }
 @media(prefers-color-scheme:dark){
-  .seg-pill button.is-on{background:rgba(255,255,255,.15);box-shadow:none}
+  .mac-stage:not(.is-light){
+    background:#1d1f24;
+    border-color:rgba(255,255,255,.11);
+  }
+}
+.mac-menubar{
+  height:30px;
+  padding:0 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background:rgba(248,248,250,.94);
+  border-bottom:1px solid rgba(0,0,0,.08);
+  color:rgba(20,20,22,.84);
+  font-size:11.5px;font-weight:520;
+  user-select:none;
+}
+.mac-stage.is-ready .mac-menubar{
+  transition:background .22s ease,color .22s ease,border-color .22s ease;
+}
+.mac-stage.is-dark .mac-menubar{
+  background:rgba(16,17,20,.90);
+  border-bottom-color:rgba(255,255,255,.08);
+  color:rgba(255,255,255,.86);
+}
+@media(prefers-color-scheme:dark){
+  .mac-stage:not(.is-light) .mac-menubar{
+    background:rgba(16,17,20,.90);
+    border-bottom-color:rgba(255,255,255,.08);
+    color:rgba(255,255,255,.86);
+  }
+}
+.mac-left{display:flex;align-items:center;gap:11px;white-space:nowrap;overflow:hidden}
+.mac-left .apple{font-size:13px;line-height:1}
+.mac-left .appname{font-weight:660}
+.mac-left .menu-item{opacity:.72}
+.mac-right{display:flex;align-items:center;gap:8px;flex:none}
+.mac-gauge-slot{
+  display:inline-flex;align-items:center;height:22px;padding:0 3px;border-radius:4px;
+  background:rgba(0,0,0,.055);
+}
+.mac-stage.is-dark .mac-gauge-slot{background:rgba(255,255,255,.10)}
+@media(prefers-color-scheme:dark){
+  .mac-stage:not(.is-light) .mac-gauge-slot{background:rgba(255,255,255,.10)}
+}
+.mac-gauge-slot img{display:block;height:20px;width:auto}
+.mac-clock{font-size:11px;font-weight:560;opacity:.82;font-variant-numeric:tabular-nums}
+.mac-canvas{
+  padding:16px 24px 26px;
+  display:flex;justify-content:center;
+}
+.mac-popover{
+  display:block;
+  width:min(346px,100%);
+  height:auto;
+  border-radius:18px;
+  box-shadow:var(--shot-shadow);
 }
 
-/* Section Heading */
-.section-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;
-  margin-bottom:clamp(26px,3.6vw,44px);
+/* Segmented Controls below Stage */
+.stage-controls{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
 }
-.section-head h2{
-  font-size:clamp(30px,4.2vw,52px);font-weight:720;letter-spacing:-.042em;line-height:1.07;
+.seg{
+  display:inline-flex;align-items:center;padding:3px;border-radius:999px;
+  background:var(--control-bg);
 }
-.section-head p{
-  font-size:clamp(15px,1.4vw,17.5px);color:var(--dim);max-width:470px;line-height:1.55;
+.seg button{
+  height:28px;padding:0 12px;border-radius:999px;
+  font-size:12.5px;font-weight:540;color:var(--ink-2);
+  transition:background .15s,color .15s,box-shadow .15s;
+}
+.seg button:hover{color:var(--ink)}
+.seg button.is-on{
+  background:var(--control-active);color:var(--ink);
+  box-shadow:var(--control-shadow);
 }
 
-/* Section 1: Scroll-Driven Horizontal Highlights Gallery */
-.highlights-reel{
+/* Section Chrome */
+.band{
+  padding:clamp(60px,7.5vw,100px) 0;
+  border-top:1px solid var(--line);
+}
+.band-subtle{background:var(--bg-subtle)}
+.sec-head{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,440px);
+  align-items:end;
+  gap:16px 40px;
+  margin-bottom:clamp(28px,4vw,44px);
+}
+.sec-head h2{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","PingFang TC",sans-serif;
+  font-size:clamp(26px,3.2vw,38px);
+  font-weight:680;
+  letter-spacing:-.032em;
+  line-height:1.12;
+  text-wrap:balance;
+}
+.sec-head p{
+  font-size:15px;line-height:1.62;color:var(--ink-2);text-wrap:pretty;
+}
+
+/* Section 1: Module Explorer (Single Authoritative Product Showcase) */
+.mod-tabs{
+  display:flex;align-items:center;gap:6px;
+  overflow-x:auto;scrollbar-width:none;
+  padding-bottom:18px;
+  margin-bottom:28px;
+  border-bottom:1px solid var(--line);
+}
+.mod-tabs::-webkit-scrollbar{display:none}
+.mod-tab{
+  flex:none;
+  height:34px;padding:0 14px;border-radius:999px;
+  font-size:13.5px;font-weight:530;color:var(--ink-2);
+  border:1px solid transparent;
+  transition:background .14s,color .14s,border-color .14s;
+}
+.mod-tab:hover{color:var(--ink);background:var(--control-bg)}
+.mod-tab.is-active{
+  color:var(--ink);font-weight:600;
   background:var(--surface);
-  border-top:1px solid var(--line);
-  position:relative;
+  border-color:var(--line-strong);
+  box-shadow:var(--control-shadow);
 }
-.reel-track{position:relative;height:390vh}
-.reel-sticky{
-  position:sticky;top:54px;
-  height:calc(100vh - 54px);min-height:610px;max-height:920px;
-  display:flex;flex-direction:column;justify-content:center;
-  overflow:hidden;padding:clamp(22px,3.2vh,42px) 0;
-}
-.reel-top{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
-  margin-bottom:clamp(18px,2.8vh,32px);
-}
-.reel-top h2{font-size:clamp(28px,3.8vw,48px);font-weight:720;letter-spacing:-.042em;line-height:1.08}
-.reel-top p{font-size:15px;color:var(--dim);margin-top:6px}
-.reel-window{overflow:visible;width:100%}
-.reel-rail{display:flex;gap:24px;will-change:transform}
-.reel-card{
-  position:relative;
-  flex:0 0 min(940px,85vw);
+
+.mod-stage{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(0,336px);
+  grid-template-columns:minmax(0,390px) minmax(0,1fr);
   align-items:center;
-  gap:clamp(24px,4vw,56px);
-  padding:clamp(28px,3.8vw,48px);
-  border-radius:28px;
-  background:var(--card);
-  border:1px solid var(--line);
-  overflow:hidden;
-  transition:opacity .35s ease,transform .35s ease;
+  gap:clamp(28px,5.5vw,72px);
 }
-.reel-card:not(.is-current){opacity:.45;transform:scale(.975)}
-.reel-kicker{
-  font-size:13px;font-weight:600;color:var(--muted);
-  letter-spacing:-.005em;margin-bottom:10px;
-}
-.reel-card h3{
-  font-size:clamp(24px,2.8vw,36px);font-weight:700;letter-spacing:-.038em;line-height:1.14;text-wrap:balance;
-}
-.reel-card p{
-  margin-top:14px;font-size:15.2px;line-height:1.68;color:var(--dim);text-wrap:pretty;max-width:450px;
-}
-.reel-shot-wrap{display:flex;justify-content:center}
-.reel-shot{
-  display:block;width:min(308px,100%);height:auto;border-radius:20px;box-shadow:var(--shadow-shot);
-}
-
-/* Floating Frosted Pill Controller */
-.reel-controls{
-  display:flex;align-items:center;justify-content:center;gap:12px;
-  margin-top:clamp(18px,2.8vh,30px);
-}
-.reel-pill{
-  display:inline-flex;align-items:center;gap:10px;
-  height:44px;padding:0 18px;border-radius:999px;
-  background:var(--glass);border:1px solid var(--glass-border);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
-}
-.reel-dot{
-  position:relative;height:8px;width:8px;border-radius:999px;
-  background:color-mix(in srgb,var(--ink) 28%,transparent);
-  overflow:hidden;transition:width .32s cubic-bezier(.22,1,.36,1),background .2s;
-}
-.reel-dot.is-active{width:40px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
-.reel-dot-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:999px;background:var(--ink)}
-.reel-dot.is-active .reel-dot-fill{width:100%}
-.reel-round{
-  width:44px;height:44px;border-radius:50%;
-  display:grid;place-items:center;color:var(--ink);
-  background:var(--glass);border:1px solid var(--glass-border);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
-  transition:background .16s,transform .14s,opacity .16s;
-}
-.reel-round:hover:not(:disabled){background:var(--pill-hover)}
-.reel-round:active:not(:disabled){transform:scale(.94)}
-.reel-round:disabled{opacity:.35;cursor:default}
-.reel-round svg{width:16px;height:16px}
-
-/* Section 2: "Closer Look" 8-Module Interactive Explorer */
-.closer{
-  padding:clamp(72px,9vw,124px) 0;
-  border-top:1px solid var(--line);
-}
-.closer-stage{
+.mod-frame{
   position:relative;
-  display:grid;
-  grid-template-columns:minmax(0,440px) minmax(0,1fr);
-  align-items:center;
-  gap:clamp(28px,5vw,64px);
-  min-height:640px;
-  padding:clamp(28px,4vw,52px);
-  border-radius:28px;
-  background:var(--closer-stage);
+  display:flex;align-items:center;justify-content:center;
+  padding:clamp(20px,3vw,32px);
+  border-radius:18px;
+  background:var(--bg-stage);
   border:1px solid var(--line);
-  overflow:hidden;
+  min-height:470px;
 }
-.closer-sidebar{
-  position:relative;z-index:2;
-  display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:16px;
+.mod-shot-stack{
+  position:relative;
+  width:min(334px,100%);
+  aspect-ratio:772/1032;
 }
-.closer-rail{display:flex;flex-direction:column;align-items:center;gap:10px}
-.closer-step{
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink);
-  background:var(--closer-pill);border:1px solid var(--glass-border);
-  -webkit-backdrop-filter:blur(20px) saturate(160%);backdrop-filter:blur(20px) saturate(160%);
-  transition:background .18s,transform .14s,opacity .18s;
+.mod-shot{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  border-radius:18px;
+  box-shadow:var(--shot-shadow);
+  opacity:0;transform:translateY(6px);pointer-events:none;
+  transition:opacity .24s ease,transform .28s ease;
 }
-.closer-step:hover:not(:disabled){background:var(--closer-pill-hover)}
-.closer-step:active:not(:disabled){transform:scale(.93)}
-.closer-step:disabled{opacity:.3;cursor:default}
-.closer-step svg{width:15px;height:15px}
-.closer-list{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
-.closer-item{
-  width:fit-content;max-width:100%;border-radius:26px;
-  background:var(--closer-pill);border:1px solid var(--glass-border);
-  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
-  overflow:hidden;
-  transition:background .22s ease,border-color .22s ease,box-shadow .28s ease,transform .22s cubic-bezier(.22,1,.36,1),border-radius .28s ease;
-}
-.closer-item:not(.is-open):hover{background:var(--closer-pill-hover);transform:translateX(2px)}
-.closer-item.is-open{
-  width:100%;border-radius:22px;background:var(--closer-open);
-  border-color:var(--closer-open-border);box-shadow:var(--closer-open-shadow);
-}
-.closer-trigger{
-  width:100%;display:flex;align-items:center;gap:10px;
-  padding:9.5px 18px 9.5px 11px;text-align:left;
-  font-size:14.2px;font-weight:600;letter-spacing:-.014em;line-height:1.3;
-  transition:padding .24s cubic-bezier(.22,1,.36,1);
-}
-.closer-item.is-open .closer-trigger{
-  padding:17px 20px 8px 20px;font-size:15.5px;font-weight:660;cursor:default;
-}
-.closer-plus{
-  width:22px;height:22px;border-radius:50%;flex:none;
-  border:1.5px solid color-mix(in srgb,var(--ink) 26%,transparent);
-  display:grid;place-items:center;color:var(--ink);
-  transition:width .24s cubic-bezier(.22,1,.36,1),height .24s cubic-bezier(.22,1,.36,1),background .24s ease,border-color .24s ease;
-}
-.closer-plus svg{width:11px;height:11px;stroke-width:2.1;transition:opacity .18s ease,transform .24s ease}
-.closer-item.is-open .closer-plus{
-  width:8px;height:8px;border-color:transparent;background:var(--ink);
-}
-.closer-item.is-open .closer-plus svg{opacity:0;transform:scale(.4)}
-.closer-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.22,1,.36,1)}
-.closer-item.is-open .closer-body{grid-template-rows:1fr}
-.closer-body>div{overflow:hidden}
-.closer-body p{
-  padding:0 20px 17px 20px;font-size:13.8px;line-height:1.65;color:var(--dim);
-  opacity:0;transform:translateY(4px);
-  transition:opacity .26s ease .08s,transform .3s cubic-bezier(.22,1,.36,1) .06s;
-}
-.closer-item.is-open .closer-body p{opacity:1;transform:none}
-.closer-preview{
-  position:relative;z-index:1;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  height:524px;
-}
-.closer-frame{position:relative;width:min(386px,100%);height:516px}
-.closer-shot{
-  position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;width:auto;height:auto;
-  border-radius:22px;box-shadow:var(--shadow-hero);
-  opacity:0;transform:translate3d(0,14px,0) scale(.965);pointer-events:none;
-  transition:opacity .38s cubic-bezier(.22,1,.36,1),transform .46s cubic-bezier(.22,1,.36,1);
-  will-change:opacity,transform;
-}
-.closer-shot.is-active{opacity:1;transform:translate3d(0,0,0) scale(1);pointer-events:auto}
+.mod-shot.is-active{opacity:1;transform:none;pointer-events:auto}
 
-/* Section 3: Craft Bento Grid */
-.craft{
+.mod-detail{max-width:480px}
+.mod-counter{
+  font-size:12.5px;font-weight:580;color:var(--ink-3);
+  letter-spacing:.04em;margin-bottom:12px;
+}
+.mod-detail h3{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","PingFang TC",sans-serif;
+  font-size:clamp(22px,2.5vw,30px);
+  font-weight:670;letter-spacing:-.03em;line-height:1.18;
+  text-wrap:balance;
+}
+.mod-detail .mod-lead{
+  margin-top:14px;font-size:15.5px;line-height:1.68;color:var(--ink-2);
+}
+.mod-points{
+  margin-top:24px;border-top:1px solid var(--line);
+}
+.mod-points li{
+  display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;align-items:start;
+  padding:12px 0;border-bottom:1px solid var(--line);
+  font-size:14px;line-height:1.58;color:var(--ink);
+}
+.mod-points svg{width:15px;height:15px;color:var(--ink-3);margin-top:3px}
+.mod-nav{
+  display:flex;align-items:center;gap:8px;margin-top:22px;
+}
+.icon-btn{
+  width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;
+  border:1px solid var(--line-strong);color:var(--ink);
   background:var(--surface);
-  border-top:1px solid var(--line);
-  padding:clamp(72px,9vw,120px) 0;
+  transition:background .14s,opacity .14s;
 }
-.bento-grid{
+.icon-btn:hover:not(:disabled){background:var(--surface-hover)}
+.icon-btn:disabled{opacity:.3;cursor:default}
+.icon-btn svg{width:15px;height:15px}
+.mod-hint{font-size:12.5px;color:var(--ink-3);margin-left:6px}
+
+/* Section 2: Menu Bar Craft (Dedicated Real-Size Comparison) */
+.bar-compare{
   display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:16px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
 }
-.bento{
-  grid-column:span 2;
-  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
-  padding:28px;border-radius:24px;
-  background:var(--card);
-  border:1px solid var(--line);
+.bar-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+  padding:24px;border-radius:16px;
+  background:var(--surface);border:1px solid var(--line);
 }
-.bento.is-wide{grid-column:span 3}
-.bento-eyebrow{
-  font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.01em;margin-bottom:8px;
-}
-.bento h3{
-  font-size:clamp(19px,1.9vw,23px);font-weight:660;letter-spacing:-.028em;line-height:1.22;
-}
-.bento p{
-  margin-top:8px;font-size:14px;line-height:1.64;color:var(--dim);
-}
-.menubar-showcase{
+.bar-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.bar-card h3{font-size:17px;font-weight:640;letter-spacing:-.02em}
+.bar-card .bar-sub{font-size:12.5px;color:var(--ink-3)}
+.bar-card p{margin-top:6px;font-size:14px;line-height:1.62;color:var(--ink-2)}
+.bar-preview-rail{
   display:flex;flex-direction:column;gap:10px;
-  padding:14px;border-radius:14px;
-  background:var(--surface);
-  border:1px solid var(--line);
 }
-.menubar-row{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+.bar-strip-box{
+  height:36px;padding:0 14px;border-radius:9px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  font-size:11.5px;font-weight:520;
 }
-.menubar-tag{font-size:11.5px;font-weight:560;color:var(--dim)}
-.menubar-row img{display:block;height:24px;width:auto;border-radius:6px}
-.keycaps{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.keycap{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:6px 11px;border-radius:9px;
-  background:var(--keycap-bg);border:1px solid var(--keycap-border);
-  font-size:12px;font-weight:560;color:var(--ink);
+.bar-strip-box.is-dark{
+  background:#1d1f24;color:rgba(255,255,255,.52);
+  border:1px solid rgba(255,255,255,.10);
 }
-.keycap span{color:var(--dim);font-weight:450}
-.bento-metric-row{
-  display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;
+.bar-strip-box.is-light{
+  background:#f2f2f5;color:rgba(20,20,22,.50);
+  border:1px solid rgba(20,20,22,.10);
 }
-.bento-big{
-  font-size:clamp(30px,3.2vw,42px);font-weight:700;letter-spacing:-.04em;line-height:1;
+.bar-strip-box img{display:block;height:21px;width:auto}
+
+.module-roster{
+  margin-top:24px;padding-top:20px;border-top:1px solid var(--line);
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;
+}
+.roster-label{font-size:13px;font-weight:580;color:var(--ink-2)}
+.roster-tags{display:flex;flex-wrap:wrap;gap:7px}
+.roster-tags span{
+  padding:4px 10px;border-radius:6px;
+  background:var(--control-bg);color:var(--ink);
+  font-size:12.5px;font-weight:500;
+}
+
+/* Section 3: Technical Specification Sheet (Editorial Hairline Table) */
+.spec-table{border-top:1px solid var(--line-strong)}
+.spec-row{
+  display:grid;
+  grid-template-columns:220px minmax(0,1fr);
+  gap:12px 36px;
+  padding:22px 0;
+  border-bottom:1px solid var(--line);
+}
+.spec-key{
+  font-size:14px;font-weight:620;color:var(--ink);letter-spacing:-.01em;
+}
+.spec-val{
+  font-size:14.5px;line-height:1.68;color:var(--ink-2);
+}
+.spec-val strong{color:var(--ink);font-weight:600}
+.spec-metrics{
+  display:flex;flex-wrap:wrap;gap:12px 32px;
+  margin-bottom:8px;
+}
+.spec-metric{display:flex;align-items:baseline;gap:8px}
+.spec-metric b{font-size:20px;font-weight:680;letter-spacing:-.025em;color:var(--ink)}
+.spec-metric span{font-size:13px;color:var(--ink-3)}
+.key-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.key-item{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:13px;color:var(--ink-2);margin-right:10px;
+}
+kbd{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:26px;height:24px;padding:0 7px;border-radius:6px;
+  background:var(--key-bg);border:1px solid var(--key-border);
+  box-shadow:var(--key-shadow);
+  font:560 12px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text",sans-serif;
   color:var(--ink);
 }
-.bento-sub{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:4px}
 
-/* Section 4: Big-Number Spec Strip */
-.stats-band{
-  border-top:1px solid var(--line);
-  padding:clamp(60px,7.5vw,98px) 0;
+/* Section 4: FAQ */
+.faq-wrap{
+  display:grid;
+  grid-template-columns:280px minmax(0,1fr);
+  gap:24px 48px;
+  align-items:start;
 }
-.stats-grid{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,36px);
+.faq-intro h2{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue","PingFang SC","PingFang TC",sans-serif;
+  font-size:clamp(24px,2.8vw,32px);font-weight:680;letter-spacing:-.03em;line-height:1.15;
 }
-.stat{padding-top:18px;border-top:1px solid var(--line)}
-.stat-num{
-  font-size:clamp(34px,4.2vw,52px);font-weight:700;letter-spacing:-.04em;line-height:1.05;
-  color:var(--ink);
-}
-.stat-label{font-size:15px;font-weight:620;margin-top:8px}
-.stat-desc{font-size:13.5px;color:var(--dim);margin-top:4px;line-height:1.55}
-
-/* FAQ */
-.faq{
-  border-top:1px solid var(--line);padding:clamp(56px,7vw,92px) 0;
-  max-width:780px;margin-inline:auto;
-}
-.faq h2{font-size:clamp(26px,3.2vw,38px);font-weight:720;letter-spacing:-.038em;margin-bottom:24px}
-.answers{border-bottom:1px solid var(--line)}
-.answers details{border-top:1px solid var(--line)}
+.faq-intro p{margin-top:10px;font-size:14px;line-height:1.62;color:var(--ink-2)}
+.answers{border-top:1px solid var(--line-strong)}
+.answers details{border-bottom:1px solid var(--line)}
 .answers summary{
-  list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding:20px 0;font-size:clamp(15.5px,1.4vw,17px);font-weight:580;cursor:pointer;
+  list-style:none;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 0;font-size:15.5px;font-weight:580;cursor:pointer;
 }
 .answers summary::-webkit-details-marker{display:none}
-.answers summary::after{
-  content:"";flex:none;width:15px;height:15px;
-  background:linear-gradient(currentColor,currentColor) center / 100% 1.6px no-repeat,linear-gradient(currentColor,currentColor) center / 1.6px 100% no-repeat;
-  color:var(--dim);transition:transform .2s ease;
+.answers summary svg{
+  width:16px;height:16px;color:var(--ink-3);
+  transition:transform .18s ease,color .14s;
 }
-.answers details[open] summary::after{transform:rotate(45deg)}
-.answers p{color:var(--dim);font-size:14.5px;line-height:1.76;padding-bottom:20px;max-width:66ch}
+.answers details[open] summary svg{transform:rotate(45deg);color:var(--ink)}
+.answers p{
+  padding-bottom:18px;font-size:14.5px;line-height:1.72;color:var(--ink-2);max-width:64ch;
+}
+
+/* Closing Download Band */
+.closing{
+  padding:clamp(52px,6.5vw,84px) 0;
+  border-top:1px solid var(--line);
+  background:var(--bg-subtle);
+}
+.closing-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.closing-left{display:flex;align-items:center;gap:16px}
+.closing-left img{width:44px;height:44px;border-radius:11px;box-shadow:0 4px 12px rgba(0,0,0,.14)}
+.closing-left h2{font-size:20px;font-weight:660;letter-spacing:-.022em}
+.closing-left p{margin-top:3px;font-size:13.5px;color:var(--ink-2)}
 
 /* Footer */
 footer{
-  border-top:1px solid var(--line);padding:26px 0 44px;display:flex;align-items:center;
-  justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);
+  border-top:1px solid var(--line);
+  padding:22px 0 36px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:13px;color:var(--ink-3);
 }
-.foot-links{display:flex;align-items:center;gap:20px}
-.foot-links a{transition:color .16s}
+.foot-links{display:flex;align-items:center;gap:18px}
+.foot-links a{transition:color .14s}
 .foot-links a:hover{color:var(--ink)}
 
-/* Scroll Reveal */
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
-.reveal.is-in{opacity:1;transform:none}
-
 /* Responsive */
-@media(max-width:980px){
-  .closer-stage{grid-template-columns:1fr;gap:26px;min-height:0}
-  .closer-glow{right:50%;top:180px;transform:translate(50%,-50%);width:420px;height:420px}
-  .closer-sidebar{grid-template-columns:1fr}
-  .closer-rail{display:none}
-  .closer-item{width:100%}
-  .closer-preview{order:-1;height:clamp(360px,80vw,480px)}
-  .closer-frame{width:min(340px,100%);height:100%}
-  .bento,.bento.is-wide{grid-column:span 3}
-  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:860px),(prefers-reduced-motion:reduce){
-  .reel-track{height:auto!important}
-  .reel-sticky{position:relative;top:0;height:auto;min-height:0;max-height:none;padding:56px 0}
-  .reel-window{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
-  .reel-window::-webkit-scrollbar{display:none}
-  .reel-rail{transform:none!important;gap:16px}
-  .reel-card{flex:0 0 88vw;grid-template-columns:1fr;scroll-snap-align:center;opacity:1!important;transform:none!important;gap:24px}
-  .reel-shot{width:min(300px,100%)}
+@media(max-width:960px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-copy{max-width:620px}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .mod-stage{grid-template-columns:1fr;gap:28px}
+  .mod-frame{min-height:0}
+  .mod-detail{max-width:none}
+  .bar-compare{grid-template-columns:1fr}
+  .spec-row{grid-template-columns:1fr;gap:6px}
+  .faq-wrap{grid-template-columns:1fr;gap:20px}
 }
 @media(max-width:640px){
   .nav{gap:12px}
   .nav .hide-sm{display:none}
-  .bento,.bento.is-wide{grid-column:span 6}
-  .stats-grid{grid-template-columns:1fr}
-  .closer-stage{padding:20px;border-radius:24px}
+  .mac-menubar{padding:0 10px}
+  .mac-left .menu-item{display:none}
+  .mac-gauge-slot img{height:18px}
+  .mac-canvas{padding:14px 14px 20px}
+  .bar-strip-box{padding:0 10px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 </style>
 </head>
 <body>
-<div class="localnav">
+<div class="topbar">
   <header class="shell">
     <a class="brand" href="/">
-      <img src="/media/gauge.png?v=033r3" alt="" width="26" height="26">
+      <img src="/media/gauge.png?v=060r2" alt="" width="24" height="24">
       <span>Gauge</span>
     </a>
-    <nav class="nav" aria-label="导航">
-      <a class="hide-sm" href="#highlights" data-t="navHighlights">亮点</a>
-      <a class="hide-sm" href="#closer" data-t="navCloser">深入了解</a>
-      <a class="hide-sm" href="#craft" data-t="navCraft">架构与细节</a>
+    <nav class="nav" aria-label="主导航">
+      <a class="hide-sm" href="#modules" data-t="navModules">功能模块</a>
+      <a class="hide-sm" href="#menubar" data-t="navMenuBar">状态栏</a>
+      <a class="hide-sm" href="#specs" data-t="navSpecs">技术规格</a>
       <a class="hide-sm" href="#faq" data-t="navFaq">常见问题</a>
       <a class="hide-sm" href="https://github.com/Elio-mi/gauge/releases" data-t="navReleases">版本记录</a>
-      <a class="nav-cta" href="#macPlatform" data-t="navDownload">下载</a>
+      <a class="nav-dl js-dl" href="#macPlatform" data-t="navDownload">下载</a>
       <div class="locale">
         <button id="lang" type="button" aria-haspopup="menu" aria-controls="languages" aria-expanded="false">
           <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/></svg>
           <span id="language">简体中文</span>
-          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg>
+          <svg class="chev" aria-hidden="true" viewBox="0 0 20 20"><path d="m4 7 6 6 6-6"/></svg>
         </button>
         <div id="languages" role="menu" aria-labelledby="lang" hidden>
           <button type="button" role="menuitemradio" tabindex="-1" lang="zh-Hans">简体中文</button>
@@ -593,32 +619,56 @@ footer{
 <main>
   <!-- Hero -->
   <section class="hero">
-    <div class="shell">
-      <h1><span data-t="heroTitle1">一眼看懂</span><br><span data-t="heroTitle2">Mac 的状态。</span></h1>
-      <p class="lead" data-t="heroLead">轻巧原生的 Mac 菜单栏系统监控。实时掌握芯片频率、温度风扇曲线、功率流向、IP 健康度、天气倒计时与 30 天本机历史。</p>
-      <div class="actions">
-        <a class="cta" id="macPlatform" href="https://github.com/Elio-mi/gauge/releases/download/v0.6.0/Gauge-v0.6.0.dmg">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-          <span data-t="download">免费下载 Mac 版</span>
-        </a>
+    <div class="shell hero-grid">
+      <div class="hero-copy">
+        <div class="hero-mark">
+          <img src="/media/gauge.png?v=060r2" alt="" width="28" height="28">
+          <span data-t="heroKicker">Gauge for Mac · v0.6.0</span>
+        </div>
+        <h1 data-t="heroTitle">常驻菜单栏的<br>Mac 系统监控。</h1>
+        <p class="hero-lead" data-t="heroLead">原生 Swift 编写，常驻物理内存约 18 MB。一眼查看 CPU/GPU 频率功耗、温度与风扇曲线、USB-C 功率流向、网络诊断、实时天气和 30 天本机历史。</p>
+        <div class="hero-actions">
+          <a class="btn-primary" id="macPlatform" href="https://github.com/Elio-mi/gauge/releases/download/v0.6.0/Gauge-v0.6.0.dmg">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+            <span data-t="download">免费下载 DMG</span>
+          </a>
+          <a class="btn-text" href="https://github.com/Elio-mi/gauge/releases" data-t="heroReleases">查看版本记录 ↗</a>
+        </div>
+        <div class="hero-facts num">
+          <span><strong data-t="fact1k">Apple Silicon</strong> · macOS 26+</span>
+          <span><strong data-t="fact2k">~18 MB</strong> <span data-t="fact2v">常驻内存</span></span>
+          <span><strong data-t="fact3k">0</strong> <span data-t="fact3v">账号与云端遥测</span></span>
+        </div>
       </div>
-      <p class="hero-meta" data-t="heroMeta">Apple Silicon · macOS 26+ · 实测约 18 MB 常驻内存 · 零账号与遥测</p>
 
-      <div class="hero-stage">
-        <div class="hero-menubar-bar" aria-label="顶部状态栏实机预览">
-          <img id="heroMenuBarImg" src="/media/Gauge-menubar-signature-dark.png?v=060r1" alt="Gauge 顶部状态栏预览" height="24">
-        </div>
-
-        <div class="hero-shot-wrap">
-          <img class="hero-shot" id="heroShot" src="/media/Gauge-dark.png?v=060r1" alt="Gauge 实时系统监控面板" width="772" height="1032" fetchpriority="high">
-        </div>
-
-        <div class="hero-switcher">
-          <div class="seg-pill" role="group" aria-label="外观切换">
-            <button type="button" id="themeDarkBtn" class="is-on" data-t="themeDark">深色外观</button>
-            <button type="button" id="themeLightBtn" data-t="themeLight">浅色外观</button>
+      <div class="stage-col">
+        <div class="mac-stage" id="macStage">
+          <div class="mac-menubar" aria-hidden="true">
+            <div class="mac-left">
+              <span class="apple"></span>
+              <span class="appname">Finder</span>
+              <span class="menu-item">File</span>
+              <span class="menu-item">Edit</span>
+              <span class="menu-item">View</span>
+            </div>
+            <div class="mac-right">
+              <span class="mac-gauge-slot">
+                <img id="heroMenuBarImg" src="/media/Gauge-menubar-signature-dark.png?v=060r2" alt="Gauge 顶部状态栏实机预览" height="20">
+              </span>
+              <span class="mac-clock">23:38</span>
+            </div>
           </div>
-          <div class="seg-pill" role="group" aria-label="状态栏样式">
+          <div class="mac-canvas">
+            <img class="mac-popover" id="heroShot" src="/media/Gauge-dark.png?v=060r2" alt="Gauge v0.6.0 主面板界面" width="772" height="1032" fetchpriority="high">
+          </div>
+        </div>
+
+        <div class="stage-controls">
+          <div class="seg" role="group" aria-label="外观">
+            <button type="button" id="themeDarkBtn" class="is-on" data-t="themeDark">深色</button>
+            <button type="button" id="themeLightBtn" data-t="themeLight">浅色</button>
+          </div>
+          <div class="seg" role="group" aria-label="状态栏样式">
             <button type="button" id="barSigBtn" class="is-on" data-t="barSig">招牌状态栏</button>
             <button type="button" id="barMinBtn" data-t="barMin">极简状态栏</button>
           </div>
@@ -627,313 +677,190 @@ footer{
     </div>
   </section>
 
-  <!-- Section 1: Scroll-Driven Horizontal Highlights Gallery -->
-  <section class="highlights-reel" id="highlights" aria-label="亮点一览">
-    <div class="reel-track" id="reelTrack">
-      <div class="reel-sticky">
-        <div class="shell">
-          <div class="reel-top">
-            <div>
-              <h2 data-t="reelTitle">亮点一览。</h2>
-              <p data-t="reelSub">向下滚动，横向浏览 Gauge 的每一项核心能力</p>
-            </div>
+  <!-- Section 1: Authoritative Module Explorer -->
+  <section class="band band-subtle" id="modules" aria-labelledby="modHeading">
+    <div class="shell">
+      <div class="sec-head">
+        <h2 id="modHeading" data-t="modHeading">九个视图，覆盖一台 Mac 的全部日常读数。</h2>
+        <p data-t="modSub">下方全部为 v0.6.0 实机截图。点按标签或使用键盘方向键切换，查看每一项具体能力。</p>
+      </div>
+
+      <div class="mod-tabs" id="modTabs" role="tablist" aria-label="功能模块"></div>
+
+      <div class="mod-stage">
+        <div class="mod-frame">
+          <div class="mod-shot-stack" id="modShotStack">
+            <img class="mod-shot is-active" data-shot="dark" src="/media/Gauge-dark.png?v=060r2" alt="Gauge 实时趋势面板" width="772" height="1032">
+            <img class="mod-shot" data-shot="system" src="/media/Gauge-system.png?v=060r2" alt="Gauge 系统与芯片面板" width="772" height="1032" loading="lazy">
+            <img class="mod-shot" data-shot="about" src="/media/Gauge-about.png?v=060r2" alt="Gauge 关于本机硬件档案" width="772" height="1032" loading="lazy">
+            <img class="mod-shot" data-shot="power" src="/media/Gauge-power.png?v=060r2" alt="Gauge 电源与功率流向" width="772" height="1032" loading="lazy">
+            <img class="mod-shot" data-shot="sensors" src="/media/Gauge-sensors.png?v=060r2" alt="Gauge 温度传感与风扇曲线" width="772" height="1032" loading="lazy">
+            <img class="mod-shot" data-shot="processes" src="/media/Gauge-processes.png?v=060r2" alt="Gauge 进程管理" width="772" height="1032" loading="lazy">
+            <img class="mod-shot" data-shot="links" src="/media/Gauge-links.png?v=060r2" alt="Gauge 网络诊断与 IP 健康度" width="772" height="1032" loading="lazy">
+            <img class="mod-shot" data-shot="clocks" src="/media/Gauge-clocks.png?v=060r2" alt="Gauge 世界时钟、天气与倒计时" width="772" height="1032" loading="lazy">
+            <img class="mod-shot" data-shot="preferences" src="/media/Gauge-preferences.png?v=060r2" alt="Gauge 偏好设置" width="772" height="1032" loading="lazy">
           </div>
+        </div>
 
-          <div class="reel-window" id="reelWindow">
-            <div class="reel-rail" id="reelRail">
-              <article class="reel-card is-current">
-                <div>
-                  <div class="reel-kicker" data-t="s0Tag">实时趋势</div>
-                  <h3 data-t="s0Title">八项核心指标，实时曲线与 30 天回看。</h3>
-                  <p data-t="s0Desc">同屏追踪 CPU、内存、下载、上传以及 GPU、电池与磁盘读写，一键切换实时、1 小时、24 小时、7 天与 30 天，随时导出 CSV。</p>
-                </div>
-                <div class="reel-shot-wrap">
-                  <img class="reel-shot" data-shot="dark" src="/media/Gauge-dark.png?v=060r1" alt="Gauge 实时趋势面板" width="772" height="1032" loading="lazy">
-                </div>
-              </article>
-
-              <article class="reel-card">
-                <div>
-                  <div class="reel-kicker" data-t="s1Tag">系统、芯片与硬件档案</div>
-                  <h3 data-t="s1Title">芯片频率、分域功耗与完整硬件档案。</h3>
-                  <p data-t="s1Desc">实时呈现 P/E 核与 GPU 频率、分域功耗、逐核负载与内存压力；内置「关于本机」硬件档案，直看内存颗粒厂商、显示屏、NVMe SMART 与外设清单。</p>
-                </div>
-                <div class="reel-shot-wrap">
-                  <img class="reel-shot" data-shot="system" src="/media/Gauge-system.png?v=060r1" alt="Gauge 系统与芯片详情" width="772" height="1032" loading="lazy">
-                </div>
-              </article>
-
-              <article class="reel-card">
-                <div>
-                  <div class="reel-kicker" data-t="s2Tag">电源、防休眠与功率流向</div>
-                  <h3 data-t="s2Title">USB-C 功率收支、防休眠与低电量模式。</h3>
-                  <p data-t="s2Desc">实时查看适配器输入、整机负载、电池净功率与每个 USB-C 外设输出功耗，内置倒计时防休眠、低电量一键切换以及电池温度与健康度。</p>
-                </div>
-                <div class="reel-shot-wrap">
-                  <img class="reel-shot" data-shot="power" src="/media/Gauge-power.png?v=060r1" alt="Gauge 电源流向与防休眠" width="772" height="1032" loading="lazy">
-                </div>
-              </article>
-
-              <article class="reel-card">
-                <div>
-                  <div class="reel-kicker" data-t="s3Tag">传感与自定义风扇曲线</div>
-                  <h3 data-t="s3Title">多区温度、双风扇控速与整机功耗。</h3>
-                  <p data-t="s3Desc">只读监测 CPU 热点、GPU、NAND 闪存与电池温度；按需安装白名单服务即可开启 M3/M4 异步控速与温控曲线，芯片 ≥95°C 自动交还系统温控。</p>
-                </div>
-                <div class="reel-shot-wrap">
-                  <img class="reel-shot" data-shot="sensors" src="/media/Gauge-sensors.png?v=060r1" alt="Gauge 温度传感器与风扇控制" width="772" height="1032" loading="lazy">
-                </div>
-              </article>
-
-              <article class="reel-card">
-                <div>
-                  <div class="reel-kicker" data-t="s4Tag">网络、诊断与 IP 健康度</div>
-                  <h3 data-t="s4Title">Wi-Fi 射频、代理路由与实时 IP 纯净度。</h3>
-                  <p data-t="s4Desc">实时展示上传下载速率、Wi-Fi 信号信噪比、路由/DNS/系统代理摘要一键复制；新增带独立开关的「IP 健康度」，随节点切换评估纯净评分与归属网络。</p>
-                </div>
-                <div class="reel-shot-wrap">
-                  <img class="reel-shot" data-shot="links" src="/media/Gauge-links.png?v=060r1" alt="Gauge 网络诊断与 IP 健康度" width="772" height="1032" loading="lazy">
-                </div>
-              </article>
-
-              <article class="reel-card">
-                <div>
-                  <div class="reel-kicker" data-t="s5Tag">时钟、实时天气与倒计时</div>
-                  <h3 data-t="s5Title">世界时钟、实时天气预报与番茄倒计时。</h3>
-                  <p data-t="s5Desc">滑块换算全球时区、查看月相日出日落与月历；内置免密钥 6 小时/5 天天气预报与全球城市搜索，以及状态栏自动胶囊倒计时与结束通知。</p>
-                </div>
-                <div class="reel-shot-wrap">
-                  <img class="reel-shot" data-shot="clocks" src="/media/Gauge-clocks.png?v=060r1" alt="Gauge 时钟、倒计时与实时天气" width="772" height="1032" loading="lazy">
-                </div>
-              </article>
-            </div>
-          </div>
-
-          <div class="reel-controls">
-            <button type="button" class="reel-round" id="reelPrev" aria-label="上一项">
+        <div class="mod-detail">
+          <div class="mod-counter num" id="modCounter">01 / 09</div>
+          <h3 id="modTitle"></h3>
+          <p class="mod-lead" id="modLead"></p>
+          <ul class="mod-points" id="modPoints"></ul>
+          <div class="mod-nav">
+            <button type="button" class="icon-btn" id="modPrev" aria-label="上一项">
               <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
             </button>
-            <div class="reel-pill" id="reelDots" role="tablist" aria-label="亮点切换"></div>
-            <button type="button" class="reel-round" id="reelNext" aria-label="下一项">
+            <button type="button" class="icon-btn" id="modNext" aria-label="下一项">
               <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
             </button>
+            <span class="mod-hint" data-t="modHint">支持 ← / → 方向键切换</span>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 2: "Take a Closer Look" 8-Module Explorer -->
-  <section class="closer shell" id="closer" aria-label="深入了解">
-    <div class="section-head reveal">
-      <h2 data-t="closerTitle">深入了解。</h2>
-      <p data-t="closerSub">点开任意一项，查看对应模块的 v0.6.0 实机界面与细节</p>
-    </div>
-
-    <div class="closer-stage reveal" id="closerStage">
-      <div class="closer-sidebar">
-        <div class="closer-rail">
-          <button type="button" class="closer-step" id="closerPrev" aria-label="上一项" disabled>
-            <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
-          </button>
-          <button type="button" class="closer-step" id="closerNext" aria-label="下一项">
-            <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-        </div>
-
-        <div class="closer-list" id="closerList">
-          <div class="closer-item is-open" data-idx="0" data-glow="rgba(56,156,255,.26)" data-accent="#389cff">
-            <button type="button" class="closer-trigger" aria-expanded="true">
-              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c0Title">关于本机与硬件档案</span>
-            </button>
-            <div class="closer-body"><div><p data-t="c0Desc">零权限按需读取整机型号、内存颗粒厂商（如 Micron LPDDR5）、显示屏厂商与刷新率、NVMe SMART、电池芯片、SIP/FileVault 及已连 USB 外设，支持序列号脱敏与一键复制配置单。</p></div></div>
-          </div>
-
-          <div class="closer-item" data-idx="1" data-glow="rgba(41,151,255,.24)" data-accent="#2997ff">
-            <button type="button" class="closer-trigger" aria-expanded="false">
-              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c1Title">芯片频率、逐核与内存明细</span>
-            </button>
-            <div class="closer-body"><div><p data-t="c1Desc">展示 P/E 核逐核负载、Apple Silicon 实时频率与 CPU/GPU/ANE/DRAM 分域功耗，并排呈现应用、联动、压缩、缓存与页面换入换出。</p></div></div>
-          </div>
-
-          <div class="closer-item" data-idx="2" data-glow="rgba(48,209,88,.22)" data-accent="#30d158">
-            <button type="button" class="closer-trigger" aria-expanded="false">
-              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c2Title">功率流向、防休眠与低电量</span>
-            </button>
-            <div class="closer-body"><div><p data-t="c2Desc">直观看到适配器输入、整机负载、电池净功率及各 USB-C 外设输出功率；提供定时防休眠、低电量模式一键开关与蓝牙外设电量。</p></div></div>
-          </div>
-
-          <div class="closer-item" data-idx="3" data-glow="rgba(255,159,10,.22)" data-accent="#ff9f0a">
-            <button type="button" class="closer-trigger" aria-expanded="false">
-              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c3Title">温度传感、风扇曲线与功耗</span>
-            </button>
-            <div class="closer-body"><div><p data-t="c3Desc">只读读取多区芯片温度、双风扇转速与 DC 输入电压电流；可选白名单辅助服务支持 M3/M4 异步解锁与自定义温控曲线，高温或休眠自动交还系统。</p></div></div>
-          </div>
-
-          <div class="closer-item" data-idx="4" data-glow="rgba(168,85,247,.22)" data-accent="#a855f7">
-            <button type="button" class="closer-trigger" aria-expanded="false">
-              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c4Title">进程搜索与按应用聚合</span>
-            </button>
-            <div class="closer-body"><div><p data-t="c4Desc">支持 CPU、内存、磁盘与网速排序，⌘F 实时检索进程名或 PID，一键按应用聚合多进程辅助项，点开查看路径、线程数并支持结束或强制退出。</p></div></div>
-          </div>
-
-          <div class="closer-item" data-idx="5" data-glow="rgba(34,211,168,.22)" data-accent="#22d3a8">
-            <button type="button" class="closer-trigger" aria-expanded="false">
-              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c5Title">网络诊断与实时 IP 健康度</span>
-            </button>
-            <div class="closer-body"><div><p data-t="c5Desc">完整呈现 Wi-Fi 射频、默认网关、DNS 与系统代理并支持一键复制摘要；开启实时 IP 健康度开关后随代理/VPN 切换自动评估纯净评分。</p></div></div>
-          </div>
-
-          <div class="closer-item" data-idx="6" data-glow="rgba(94,92,230,.24)" data-accent="#5e5ce6">
-            <button type="button" class="closer-trigger" aria-expanded="false">
-              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c6Title">实时天气、倒计时与世界时钟</span>
-            </button>
-            <div class="closer-body"><div><p data-t="c6Desc">免密钥实时天气（6 小时逐时与 5 天预报、全球城市搜索）、一键番茄/自定义倒计时与状态栏自动胶囊，搭配多时区滑块与月历日程。</p></div></div>
-          </div>
-
-          <div class="closer-item" data-idx="7" data-glow="rgba(100,210,255,.22)" data-accent="#64d2ff">
-            <button type="button" class="closer-trigger" aria-expanded="false">
-              <span class="closer-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg></span>
-              <span data-t="c7Title">10 项状态栏模块与偏好设置</span>
-            </button>
-            <div class="closer-body"><div><p data-t="c7Desc">实时预览顶部状态栏，自由开关排序 10 项模块，切换招牌/极简与一体条/独立图标，配置 ⌥⌘G 全局快捷键、持续提醒与 JSON 配置备份。</p></div></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="closer-preview">
-        <div class="closer-frame" id="closerFrame">
-          <img class="closer-shot is-active" data-shot="about" src="/media/Gauge-about.png?v=060r1" alt="Gauge 关于本机与硬件档案" width="772" height="1032" loading="lazy">
-          <img class="closer-shot" data-shot="system" src="/media/Gauge-system.png?v=060r1" alt="Gauge 系统与芯片明细" width="772" height="1032" loading="lazy">
-          <img class="closer-shot" data-shot="power" src="/media/Gauge-power.png?v=060r1" alt="Gauge 电源流向与防休眠" width="772" height="1032" loading="lazy">
-          <img class="closer-shot" data-shot="sensors" src="/media/Gauge-sensors.png?v=060r1" alt="Gauge 温度、风扇与功耗" width="772" height="1032" loading="lazy">
-          <img class="closer-shot" data-shot="processes" src="/media/Gauge-processes.png?v=060r1" alt="Gauge 进程搜索与应用聚合" width="772" height="1032" loading="lazy">
-          <img class="closer-shot" data-shot="links" src="/media/Gauge-links.png?v=060r1" alt="Gauge 网络诊断与 IP 健康度" width="772" height="1032" loading="lazy">
-          <img class="closer-shot" data-shot="clocks" src="/media/Gauge-clocks.png?v=060r1" alt="Gauge 实时天气、倒计时与时钟" width="772" height="1032" loading="lazy">
-          <img class="closer-shot" data-shot="preferences" src="/media/Gauge-preferences.png?v=060r1" alt="Gauge 10 项状态栏模块与偏好设置" width="772" height="1032" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Craft & Architecture Bento Grid -->
-  <section class="craft" id="craft" aria-label="架构与细节">
+  <!-- Section 2: Menu Bar Real-Size Showcase -->
+  <section class="band" id="menubar" aria-labelledby="barHeading">
     <div class="shell">
-      <div class="section-head reveal">
-        <h2 data-t="craftTitle">为轻量与细节而生。</h2>
-        <p data-t="craftSub">把桌面工具该有的克制、速度与专业感，打磨到每一像素与每一毫瓦</p>
+      <div class="sec-head">
+        <h2 id="barHeading" data-t="barHeading">两种状态栏样式，直接画在原生菜单栏里。</h2>
+        <p data-t="barSub">2× Retina 矢量位图缓存渲染，支持多彩语义与系统单色模板；可在「紧凑一体条」与「按住 ⌘ 自由拖动独立图标」间随时切换。</p>
       </div>
 
-      <div class="bento-grid reveal">
-        <div class="bento is-wide">
+      <div class="bar-compare">
+        <div class="bar-card">
           <div>
-            <div class="bento-eyebrow" data-t="b1Tag">状态栏美学</div>
-            <h3 data-t="b1Title">招牌与极简双样式，融入原生菜单栏。</h3>
-            <p data-t="b1Desc">全矢量 Retina 位图缓存渲染，支持多彩语义与原生单色模板；可在「紧凑一体条」与「⌘ 自由拖动独立图标」间随时切换。</p>
-          </div>
-          <div class="menubar-showcase">
-            <div class="menubar-row">
-              <span class="menubar-tag" data-t="b1Sig">招牌样式</span>
-              <img id="bentoSigImg" src="/media/Gauge-menubar-signature-dark.png?v=060r1" alt="招牌状态栏" height="24" loading="lazy">
+            <div class="bar-card-head">
+              <h3 data-t="barSigTitle">招牌样式</h3>
+              <span class="bar-sub" data-t="barSigSub">双行标签 + 进度条</span>
             </div>
-            <div class="menubar-row">
-              <span class="menubar-tag" data-t="b1Min">极简样式</span>
-              <img id="bentoMinImg" src="/media/Gauge-menubar-minimal-dark.png?v=060r1" alt="极简状态栏" height="24" loading="lazy">
+            <p data-t="barSigDesc">直接用分色进度条展示用户态/系统态 CPU、内存占用与实时上下行网速，信息密度高、扫一眼就能判断负载来源。</p>
+          </div>
+          <div class="bar-preview-rail">
+            <div class="bar-strip-box is-dark">
+              <span data-t="darkLabel">深色菜单栏</span>
+              <img src="/media/Gauge-menubar-signature-dark.png?v=060r2" alt="深色招牌状态栏实机渲染" height="21" loading="lazy">
+            </div>
+            <div class="bar-strip-box is-light">
+              <span data-t="lightLabel">浅色菜单栏</span>
+              <img src="/media/Gauge-menubar-signature-light.png?v=060r2" alt="浅色招牌状态栏实机渲染" height="21" loading="lazy">
             </div>
           </div>
         </div>
 
-        <div class="bento is-wide">
+        <div class="bar-card">
           <div>
-            <div class="bento-eyebrow" data-t="b2Tag">键盘优先</div>
-            <h3 data-t="b2Title">免辅助功能权限的全局快捷键。</h3>
-            <p data-t="b2Desc">基于系统原生热键接口，无需开启隐私辅助功能即可在任意全屏应用里一键唤起或收起 Gauge，面板内全键盘直达。</p>
+            <div class="bar-card-head">
+              <h3 data-t="barMinTitle">极简样式</h3>
+              <span class="bar-sub" data-t="barMinSub">圆点 + 单行数字</span>
+            </div>
+            <p data-t="barMinDesc">省去文字标签与进度条，仅保留语义圆点和等宽数字，适合刘海屏 MacBook 或菜单栏图标较多的用户。</p>
           </div>
-          <div class="keycaps" aria-label="快捷键一览">
-            <div class="keycap">⌥⌘G <span data-t="k1">全局唤起</span></div>
-            <div class="keycap">⌘1–7 <span data-t="k2">快速切页</span></div>
-            <div class="keycap">⌘F <span data-t="k3">搜索进程</span></div>
-            <div class="keycap">⌘, <span data-t="k4">偏好设置</span></div>
-            <div class="keycap">Esc <span data-t="k5">收起面板</span></div>
+          <div class="bar-preview-rail">
+            <div class="bar-strip-box is-dark">
+              <span data-t="darkLabel">深色菜单栏</span>
+              <img src="/media/Gauge-menubar-minimal-dark.png?v=060r2" alt="深色极简状态栏实机渲染" height="21" loading="lazy">
+            </div>
+            <div class="bar-strip-box is-light">
+              <span data-t="lightLabel">浅色菜单栏</span>
+              <img src="/media/Gauge-menubar-minimal-light.png?v=060r2" alt="浅色极简状态栏实机渲染" height="21" loading="lazy">
+            </div>
           </div>
         </div>
+      </div>
 
-        <div class="bento">
-          <div>
-            <div class="bento-eyebrow" data-t="b3Tag">极致省电</div>
-            <h3 data-t="b3Title">关闭面板即静默，几乎零负担。</h3>
-            <p data-t="b3Desc">离屏 15 秒自动释放 SwiftUI 视图树，芯片频率、硬件档案、进程、天气与 IP 健康度均严格按需采集。</p>
-          </div>
-          <div class="bento-metric-row">
-            <div><div class="bento-big">~18 MB</div><div class="bento-sub" data-t="b3Sub1">常驻物理内存</div></div>
-            <div><div class="bento-big">0.1%</div><div class="bento-sub" data-t="b3Sub2">空载平均 CPU</div></div>
-          </div>
-        </div>
-
-        <div class="bento">
-          <div>
-            <div class="bento-eyebrow" data-t="b4Tag">安全温控</div>
-            <h3 data-t="b4Title">白名单风扇服务，多重硬件兜底。</h3>
-            <p data-t="b4Desc">默认 100% 零权限只读；按需授权后仅开放受限风扇与低电量接口，芯片 ≥95°C、休眠或退出时自动交还系统温控。</p>
-          </div>
-          <div class="bento-metric-row">
-            <div><div class="bento-big">95°C</div><div class="bento-sub" data-t="b4Sub1">强制回退阈值</div></div>
-          </div>
-        </div>
-
-        <div class="bento">
-          <div>
-            <div class="bento-eyebrow" data-t="b5Tag">隐私与迁移</div>
-            <h3 data-t="b5Title">数据全留本机，配置一键带走。</h3>
-            <p data-t="b5Desc">无账号、无遥测、无强制后台联网；支持将状态栏排布、配色、温控曲线、城市与提醒规则导出为 JSON 随时恢复。</p>
-          </div>
-          <div class="bento-metric-row">
-            <div><div class="bento-big">JSON</div><div class="bento-sub" data-t="b5Sub1">配置导入 / 导出</div></div>
-          </div>
-        </div>
+      <div class="module-roster">
+        <span class="roster-label" data-t="rosterLabel">10 项可自由开关排序的状态栏模块（另附防休眠与倒计时自动胶囊）：</span>
+        <div class="roster-tags" id="rosterTags"></div>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Big-Number Spec Strip -->
-  <section class="stats-band" aria-label="核心规格">
+  <!-- Section 3: Technical Specs & Engineering Principles -->
+  <section class="band band-subtle" id="specs" aria-labelledby="specsHeading">
     <div class="shell">
-      <div class="stats-grid reveal">
-        <div class="stat">
-          <div class="stat-num">10</div>
-          <div class="stat-label" data-t="st1Label">状态栏模块</div>
-          <div class="stat-desc" data-t="st1Desc">CPU、内存、GPU、网速、磁盘、温度、功耗、电池、天气与时钟自由组合，叠加防休眠与倒计时胶囊。</div>
+      <div class="sec-head">
+        <h2 id="specsHeading" data-t="specsHeading">架构与技术规格。</h2>
+        <p data-t="specsSub">监控工具本身不应该成为系统负担。以下是 Gauge 的实测开销、权限边界与运行方式。</p>
+      </div>
+
+      <div class="spec-table">
+        <div class="spec-row">
+          <div class="spec-key" data-t="sp1k">运行开销</div>
+          <div class="spec-val">
+            <div class="spec-metrics num">
+              <div class="spec-metric"><b>~18 MB</b><span data-t="sp1m1">常驻物理内存</span></div>
+              <div class="spec-metric"><b>0.0%–0.2%</b><span data-t="sp1m2">面板关闭时 CPU</span></div>
+              <div class="spec-metric"><b>15s</b><span data-t="sp1m3">离屏自动释放视图</span></div>
+            </div>
+            <span data-t="sp1d">面板收起 15 秒后自动释放 SwiftUI 视图树与重型采集器；芯片频率、硬件档案、进程、天气与 IP 健康度均严格按需采样。</span>
+          </div>
         </div>
-        <div class="stat">
-          <div class="stat-num">~18 MB</div>
-          <div class="stat-label" data-t="st2Label">超低常驻内存</div>
-          <div class="stat-desc" data-t="st2Desc">原生 Swift 深度调优，关闭面板自动释放视图，空载 CPU 占用接近 0.0%–0.2%。</div>
+
+        <div class="spec-row">
+          <div class="spec-key" data-t="sp2k">界面与设计</div>
+          <div class="spec-val" data-t="sp2d">纯原生 Swift / AppKit + SwiftUI 编写。遵循 macOS 26 Liquid Glass 规范：仅在面板外框使用单层毛玻璃，内部卡片统一为平实无渐变表面与 0.5pt 细边框，自动适配深浅外观与三语（简体中文 / 繁體中文 / English）免重启切换。</div>
         </div>
-        <div class="stat">
-          <div class="stat-num" data-t="st3Num">30 天</div>
-          <div class="stat-label" data-t="st3Label">本机历史留存</div>
-          <div class="stat-desc" data-t="st3Desc">八项核心指标按分钟汇总保存在本机 SQLite，随时回看趋势并导出 CSV。</div>
+
+        <div class="spec-row">
+          <div class="spec-key" data-t="sp3k">权限与风扇安全</div>
+          <div class="spec-val" data-t="sp3d">默认 100% 零权限只读运行，全局快捷键基于系统原生热键接口，无需开启辅助功能权限。仅当你主动启用手动风扇、温控曲线或低电量开关时，才按需安装最小白名单辅助服务；芯片 ≥95°C、休眠或退出 Gauge 时自动交还系统温控，支持设置内一键卸载。</div>
         </div>
-        <div class="stat">
-          <div class="stat-num">0</div>
-          <div class="stat-label" data-t="st4Label">账号与云端遥测</div>
-          <div class="stat-desc" data-t="st4Desc">默认零权限只读运行，无需登录；天气、IP 健康度与延迟探测均按需触发或可随时关闭。</div>
+
+        <div class="spec-row">
+          <div class="spec-key" data-t="sp4k">本机数据与隐私</div>
+          <div class="spec-val" data-t="sp4d">无账号、无统计埋点、无强制后台联网。8 项核心指标按分钟汇总存储在本地 SQLite，保留 30 天并支持随时导出 CSV；所有偏好设置（状态栏排布、配色、风扇曲线、提醒阈值）可导出 JSON 备份与迁移。</div>
+        </div>
+
+        <div class="spec-row">
+          <div class="spec-key" data-t="sp5k">键盘快捷键</div>
+          <div class="spec-val">
+            <div class="key-list">
+              <span class="key-item"><kbd>⌥⌘G</kbd><span data-t="k1">全局唤起/收起</span></span>
+              <span class="key-item"><kbd>⌘1–7</kbd><span data-t="k2">切换面板分页</span></span>
+              <span class="key-item"><kbd>⌘F</kbd><span data-t="k3">检索进程或 PID</span></span>
+              <span class="key-item"><kbd>⌘,</kbd><span data-t="k4">偏好设置</span></span>
+              <span class="key-item"><kbd>Esc</kbd><span data-t="k5">关闭面板</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="spec-row">
+          <div class="spec-key" data-t="sp6k">系统要求</div>
+          <div class="spec-val" data-t="sp6d">搭载 Apple Silicon（M1 / M2 / M3 / M4 系列）且运行 macOS 26 或更新版本的 Mac。</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="faq shell" id="faq" aria-labelledby="faqHeading">
-    <h2 id="faqHeading" data-t="faqTitle">常见问题</h2>
-    <div class="answers" id="answers"></div>
+  <!-- Section 4: FAQ -->
+  <section class="band" id="faq" aria-labelledby="faqHeading">
+    <div class="shell faq-wrap">
+      <div class="faq-intro">
+        <h2 id="faqHeading" data-t="faqTitle">常见问题</h2>
+        <p data-t="faqSub">关于首次安装提示、权限边界与隐私机制的直接说明。</p>
+      </div>
+      <div class="answers" id="answers"></div>
+    </div>
+  </section>
+
+  <!-- Closing Download Band -->
+  <section class="closing" aria-label="下载">
+    <div class="shell closing-inner">
+      <div class="closing-left">
+        <img src="/media/gauge.png?v=060r2" alt="" width="44" height="44">
+        <div>
+          <h2 data-t="closeTitle">下载 Gauge for Mac</h2>
+          <p data-t="closeSub">v0.6.0 · Apple Silicon · macOS 26+ · 免费使用，无需账号</p>
+        </div>
+      </div>
+      <a class="btn-primary js-dl" href="#macPlatform">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span data-t="download">免费下载 DMG</span>
+      </a>
+    </div>
   </section>
 </main>
 
@@ -949,373 +876,561 @@ footer{
 "use strict";
 const copy = {
   "zh-Hans": {
-    pageTitle: "Gauge for Mac · 一眼看懂 Mac 的状态",
-    desc: "轻巧原生的 Mac 菜单栏系统监控工具。实时查看芯片频率功耗、温度风扇曲线、USB-C 功率流向、IP 健康度、天气倒计时、硬件档案与 30 天本机历史。",
+    pageTitle: "Gauge for Mac — 常驻菜单栏的系统监控",
+    desc: "原生轻巧的 Mac 菜单栏系统监控工具。实时查看 CPU/GPU 频率与功耗、温度风扇曲线、USB-C 功率流向、IP 健康度、实时天气与 30 天本机历史。",
     langLabel: "语言",
-    navHighlights: "亮点",
-    navCloser: "深入了解",
-    navCraft: "架构与细节",
+    navModules: "功能模块",
+    navMenuBar: "状态栏",
+    navSpecs: "技术规格",
     navFaq: "常见问题",
     navReleases: "版本记录",
     navDownload: "下载",
-    heroTitle1: "一眼看懂",
-    heroTitle2: "Mac 的状态。",
-    heroLead: "轻巧原生的 Mac 菜单栏系统监控。实时掌握芯片频率、温度风扇曲线、功率流向、IP 健康度、天气倒计时与 30 天本机历史。",
-    download: "免费下载 Mac 版",
-    heroMeta: "Apple Silicon · macOS 26+ · 实测约 18 MB 常驻内存 · 零账号与遥测",
-    themeDark: "深色外观",
-    themeLight: "浅色外观",
+    heroKicker: "Gauge for Mac · v0.6.0",
+    heroTitle: "常驻菜单栏的\nMac 系统监控。",
+    heroLead: "原生 Swift 编写，常驻物理内存约 18 MB。一眼查看 CPU/GPU 频率功耗、温度与风扇曲线、USB-C 功率流向、网络诊断、实时天气和 30 天本机历史。",
+    download: "免费下载 DMG",
+    heroReleases: "查看版本记录 ↗",
+    fact1k: "Apple Silicon",
+    fact2k: "~18 MB",
+    fact2v: "常驻内存",
+    fact3k: "0",
+    fact3v: "账号与云端遥测",
+    themeDark: "深色",
+    themeLight: "浅色",
     barSig: "招牌状态栏",
     barMin: "极简状态栏",
-    reelTitle: "亮点一览。",
-    reelSub: "向下滚动，横向浏览 Gauge 的每一项核心能力",
-    s0Tag: "实时趋势",
-    s0Title: "八项核心指标，实时曲线与 30 天回看。",
-    s0Desc: "同屏追踪 CPU、内存、下载、上传以及 GPU、电池与磁盘读写，一键切换实时、1 小时、24 小时、7 天与 30 天，随时导出 CSV。",
-    s1Tag: "系统、芯片与硬件档案",
-    s1Title: "芯片频率、分域功耗与完整硬件档案。",
-    s1Desc: "实时呈现 P/E 核与 GPU 频率、分域功耗、逐核负载与内存压力；内置「关于本机」硬件档案，直看内存颗粒厂商、显示屏、NVMe SMART 与外设清单。",
-    s2Tag: "电源、防休眠与功率流向",
-    s2Title: "USB-C 功率收支、防休眠与低电量模式。",
-    s2Desc: "实时查看适配器输入、整机负载、电池净功率与每个 USB-C 外设输出功耗，内置倒计时防休眠、低电量一键切换以及电池温度与健康度。",
-    s3Tag: "传感与自定义风扇曲线",
-    s3Title: "多区温度、双风扇控速与整机功耗。",
-    s3Desc: "只读监测 CPU 热点、GPU、NAND 闪存与电池温度；按需安装白名单服务即可开启 M3/M4 异步控速与温控曲线，芯片 ≥95°C 自动交还系统温控。",
-    s4Tag: "网络、诊断与 IP 健康度",
-    s4Title: "Wi-Fi 射频、代理路由与实时 IP 纯净度。",
-    s4Desc: "实时展示上传下载速率、Wi-Fi 信号信噪比、路由/DNS/系统代理摘要一键复制；新增带独立开关的「IP 健康度」，随节点切换评估纯净评分与归属网络。",
-    s5Tag: "时钟、实时天气与倒计时",
-    s5Title: "世界时钟、实时天气预报与番茄倒计时。",
-    s5Desc: "滑块换算全球时区、查看月相日出日落与月历；内置免密钥 6 小时/5 天天气预报与全球城市搜索，以及状态栏自动胶囊倒计时与结束通知。",
-    closerTitle: "深入了解。",
-    closerSub: "点开任意一项，查看对应模块的 v0.6.0 实机界面与细节",
-    c0Title: "关于本机与硬件档案",
-    c0Desc: "零权限按需读取整机型号、内存颗粒厂商（如 Micron LPDDR5）、显示屏厂商与刷新率、NVMe SMART、电池芯片、SIP/FileVault 及已连 USB 外设，支持序列号脱敏与一键复制配置单。",
-    c1Title: "芯片频率、逐核与内存明细",
-    c1Desc: "展示 P/E 核逐核负载、Apple Silicon 实时频率与 CPU/GPU/ANE/DRAM 分域功耗，并排呈现应用、联动、压缩、缓存与页面换入换出。",
-    c2Title: "功率流向、防休眠与低电量",
-    c2Desc: "直观看到适配器输入、整机负载、电池净功率及各 USB-C 外设输出功率；提供定时防休眠、低电量模式一键开关与蓝牙外设电量。",
-    c3Title: "温度传感、风扇曲线与功耗",
-    c3Desc: "只读读取多区芯片温度、双风扇转速与 DC 输入电压电流；可选白名单辅助服务支持 M3/M4 异步解锁与自定义温控曲线，高温或休眠自动交还系统。",
-    c4Title: "进程搜索与按应用聚合",
-    c4Desc: "支持 CPU、内存、磁盘与网速排序，⌘F 实时检索进程名或 PID，一键按应用聚合多进程辅助项，点开查看路径、线程数并支持结束或强制退出。",
-    c5Title: "网络诊断与实时 IP 健康度",
-    c5Desc: "完整呈现 Wi-Fi 射频、默认网关、DNS 与系统代理并支持一键复制摘要；开启实时 IP 健康度开关后随代理/VPN 切换自动评估纯净评分。",
-    c6Title: "实时天气、倒计时与世界时钟",
-    c6Desc: "免密钥实时天气（6 小时逐时与 5 天预报、全球城市搜索）、一键番茄/自定义倒计时与状态栏自动胶囊，搭配多时区滑块与月历日程。",
-    c7Title: "10 项状态栏模块、多语言与偏好设置",
-    c7Desc: "实时预览顶部状态栏，自由开关排序 10 项模块，支持简体中文 / 繁體中文 / English 免重启即时切换，配置 ⌥⌘G 全局快捷键、持续提醒与 JSON 备份。",
-    craftTitle: "为轻量与细节而生。",
-    craftSub: "把桌面工具该有的克制、速度与专业感，打磨到每一像素与每一毫瓦",
-    b1Tag: "状态栏美学",
-    b1Title: "招牌与极简双样式，融入原生菜单栏。",
-    b1Desc: "全矢量 Retina 位图缓存渲染，支持多彩语义与原生单色模板；可在「紧凑一体条」与「⌘ 自由拖动独立图标」间随时切换。",
-    b1Sig: "招牌样式",
-    b1Min: "极简样式",
-    b2Tag: "键盘优先",
-    b2Title: "免辅助功能权限的全局快捷键。",
-    b2Desc: "基于系统原生热键接口，无需开启隐私辅助功能即可在任意全屏应用里一键唤起或收起 Gauge，面板内全键盘直达。",
-    k1: "全局唤起",
-    k2: "快速切页",
-    k3: "搜索进程",
+    modHeading: "九个视图，覆盖一台 Mac 的全部日常读数。",
+    modSub: "下方全部为 v0.6.0 实机截图。点按标签或使用键盘方向键切换，查看每一项具体能力。",
+    modHint: "支持 ← / → 方向键切换",
+    modules: [
+      {
+        tab: "实时趋势",
+        title: "八项核心指标，实时曲线与 30 天本地回看。",
+        lead: "同屏掌握 CPU、内存、下载、上传，以及 GPU、电池与磁盘读写；所有数据以分钟粒度沉淀在本机 SQLite 中。",
+        points: [
+          "一键切换实时、1 小时、24 小时、7 天与 30 天窗口",
+          "支持固定任意指标卡、展示窗口峰值与分项占比",
+          "单次点击即可导出标准 CSV 历史数据用于排查复盘"
+        ]
+      },
+      {
+        tab: "系统与芯片",
+        title: "P/E 核负载、Apple Silicon 实时频率与分域功耗。",
+        lead: "直读芯片频率与 CPU / GPU / ANE / DRAM 分域功率，并排呈现内存压力与页面换入换出细节。",
+        points: [
+          "逐核展示性能核与能效核实时占用，负载一目了然",
+          "查看应用内存、联动内存、压缩内存、缓存与 Swap",
+          "支持卷空间与读写吞吐概览，随时定位磁盘瓶颈"
+        ]
+      },
+      {
+        tab: "硬件档案",
+        title: "零权限「关于本机」完整硬件与外设清单。",
+        lead: "按需读取底层硬件信息，验机、写配置单或排查外设兼容性时无需再翻终端命令。",
+        points: [
+          "直看内存颗粒厂商（如 Micron LPDDR5）、屏幕面板与刷新率",
+          "读取 NVMe SMART 健康度、通电时长与电池控制芯片信息",
+          "支持序列号自动脱敏与一键复制纯文本配置摘要"
+        ]
+      },
+      {
+        tab: "电源与功耗",
+        title: "USB-C 功率收支流向、定时防休眠与低电量开关。",
+        lead: "把适配器输入、整机负载、电池充放净功率与每个 USB-C 外设输出功率拆解清楚。",
+        points: [
+          "逐口查看外接显示器、硬盘或手机从 Mac 吸取的实时瓦数",
+          "内置 15 分钟到不限时的防休眠开关，状态栏自动显示提示",
+          "显示电池循环次数、最大容量健康度、温度及蓝牙外设电量"
+        ]
+      },
+      {
+        tab: "传感与风扇",
+        title: "多区芯片温度、双风扇控速与自定义温控曲线。",
+        lead: "默认 100% 零权限只读监测各区温度与风扇转速；按需授权后解锁可控风扇曲线。",
+        points: [
+          "实时读数覆盖 CPU 热点、GPU、NAND 闪存、电池与 DC 输入 rails",
+          "支持 M3 / M4 异步解锁，自由编辑温度-转速阶梯曲线",
+          "内置硬件级安全兜底：芯片 ≥95°C、休眠或退出自动交还系统温控"
+        ]
+      },
+      {
+        tab: "进程管理",
+        title: "按 CPU / 内存 / 磁盘 / 网速排序，支持按应用聚合。",
+        lead: "快速揪出占满 CPU 或后台偷跑流量的进程，不用每次打开笨重的活动监视器。",
+        points: [
+          "面板内直接按 ⌘F 按进程名或 PID 实时过滤",
+          "一键切换「按应用聚合」，合并浏览器的几十个辅助渲染进程",
+          "展开查看可执行路径与线程数，支持温和结束或强制退出"
+        ]
+      },
+      {
+        tab: "网络与 IP",
+        title: "Wi-Fi 射频诊断、代理路由与按需实时 IP 健康度。",
+        lead: "把网卡速率、Wi-Fi 信号信噪比、默认网关、DNS 与系统代理整理在同一页。",
+        points: [
+          "实时查看 Wi-Fi RSSI / SNR / 信道宽度与物理协商速率",
+          "一键复制路由、DNS 与代理诊断摘要，方便排错或贴给运维",
+          "独立开关「IP 健康度」，默认关闭，开启后随代理/VPN 切换自动评估纯净评分"
+        ]
+      },
+      {
+        tab: "时钟与天气",
+        title: "世界时钟滑块、免密钥实时天气与番茄倒计时。",
+        lead: "跨时区开会、查未来几小时降雨或专注倒计时，点开菜单栏就能完成。",
+        points: [
+          "拖动时间滑块即时换算全球城市时间，附月相、日出日落与月历",
+          "内置免 API Key 的 6 小时逐时与 5 天天气预报及全球城市搜索",
+          "支持番茄与自定义倒计时，运行时自动在菜单栏显示轻量胶囊"
+        ]
+      },
+      {
+        tab: "偏好设置",
+        title: "10 项状态栏模块可视化编排、多语言与 JSON 备份。",
+        lead: "顶部实时预览状态栏变更效果，所有开关即时生效、无需重启应用。",
+        points: [
+          "自由增减与拖拽排序 10 项状态栏模块，切换一体条或独立图标",
+          "内置简体中文 / 繁體中文 / English 三语免重启即时切换",
+          "支持配置高负载持续提醒阈值，并导出/导入 JSON 备份整套配置"
+        ]
+      }
+    ],
+    barHeading: "两种状态栏样式，直接画在原生菜单栏里。",
+    barSub: "2× Retina 矢量位图缓存渲染，支持多彩语义与系统单色模板；可在「紧凑一体条」与「按住 ⌘ 自由拖动独立图标」间随时切换。",
+    barSigTitle: "招牌样式",
+    barSigSub: "双行标签 + 进度条",
+    barSigDesc: "用分色进度条直观区分用户态与系统态 CPU、内存占用与实时上下行网速，扫一眼就能判断负载来源。",
+    barMinTitle: "极简样式",
+    barMinSub: "圆点 + 单行数字",
+    barMinDesc: "省去文字标签与进度条，仅保留语义圆点和等宽数字，适合刘海屏 MacBook 或菜单栏图标较多的桌面。",
+    darkLabel: "深色菜单栏",
+    lightLabel: "浅色菜单栏",
+    rosterLabel: "10 项可自由开关排序的状态栏模块（另附防休眠与倒计时自动胶囊）：",
+    roster: ["CPU", "内存", "GPU", "实时网速", "磁盘读写", "温度与风扇", "整机功耗", "电池胶囊", "实时天气", "双行时钟"],
+    specsHeading: "架构与技术规格。",
+    specsSub: "监控工具本身不应该成为系统负担。以下是 Gauge 的实测开销、权限边界与运行方式。",
+    sp1k: "运行开销",
+    sp1m1: "常驻物理内存",
+    sp1m2: "面板关闭时 CPU",
+    sp1m3: "离屏自动释放视图",
+    sp1d: "面板收起 15 秒后自动释放 SwiftUI 视图树与重型采集器；芯片频率、硬件档案、进程、天气与 IP 健康度均严格按需采样。",
+    sp2k: "界面与设计",
+    sp2d: "纯原生 Swift / AppKit + SwiftUI 编写。遵循 macOS 26 Liquid Glass 规范：仅在面板外框使用单层毛玻璃，内部卡片统一为平实无渐变表面与 0.5pt 细边框，自动适配深浅外观与三语（简体中文 / 繁體中文 / English）免重启切换。",
+    sp3k: "权限与风扇安全",
+    sp3d: "默认 100% 零权限只读运行，全局快捷键基于系统原生热键接口，无需开启辅助功能权限。仅当你主动启用手动风扇、温控曲线或低电量开关时，才按需安装最小白名单辅助服务；芯片 ≥95°C、休眠或退出 Gauge 时自动交还系统温控，支持设置内一键卸载。",
+    sp4k: "本机数据与隐私",
+    sp4d: "无账号、无统计埋点、无强制后台联网。8 项核心指标按分钟汇总存储在本地 SQLite，保留 30 天并支持随时导出 CSV；所有偏好设置（状态栏排布、配色、风扇曲线、提醒阈值）可导出 JSON 备份与迁移。",
+    sp5k: "键盘快捷键",
+    k1: "全局唤起/收起",
+    k2: "切换面板分页",
+    k3: "检索进程或 PID",
     k4: "偏好设置",
-    k5: "收起面板",
-    b3Tag: "极致省电",
-    b3Title: "关闭面板即静默，几乎零负担。",
-    b3Desc: "离屏 15 秒自动释放 SwiftUI 视图树，芯片频率、硬件档案、进程、天气与 IP 健康度均严格按需采集。",
-    b3Sub1: "常驻物理内存",
-    b3Sub2: "空载平均 CPU",
-    b4Tag: "安全温控",
-    b4Title: "白名单风扇服务，多重硬件兜底。",
-    b4Desc: "默认 100% 零权限只读；按需授权后仅开放受限风扇与低电量接口，芯片 ≥95°C、休眠或退出时自动交还系统温控。",
-    b4Sub1: "强制回退阈值",
-    b5Tag: "隐私与迁移",
-    b5Title: "数据全留本机，配置一键带走。",
-    b5Desc: "无账号、无遥测、无强制后台联网；支持将状态栏排布、配色、温控曲线、城市与提醒规则导出为 JSON 随时恢复。",
-    b5Sub1: "配置导入 / 导出",
-    st1Label: "状态栏模块",
-    st1Desc: "CPU、内存、GPU、网速、磁盘、温度、功耗、电池、天气与时钟自由组合，叠加防休眠与倒计时胶囊。",
-    st2Label: "超低常驻内存",
-    st2Desc: "原生 Swift 深度调优，关闭面板自动释放视图，空载 CPU 占用接近 0.0%–0.2%。",
-    st3Num: "30 天",
-    st3Label: "本机历史留存",
-    st3Desc: "八项核心指标按分钟汇总保存在本机 SQLite，随时回看趋势并导出 CSV。",
-    st4Label: "账号与云端遥测",
-    st4Desc: "默认零权限只读运行，无需登录；天气、IP 健康度与延迟探测均按需触发或可随时关闭。",
+    k5: "关闭面板",
+    sp6k: "系统要求",
+    sp6d: "搭载 Apple Silicon（M1 / M2 / M3 / M4 系列）且运行 macOS 26 或更新版本的 Mac。",
     faqTitle: "常见问题",
+    faqSub: "关于首次安装提示、权限边界与隐私机制的直接说明。",
+    closeTitle: "下载 Gauge for Mac",
+    closeSub: "v0.6.0 · Apple Silicon · macOS 26+ · 免费使用，无需账号",
     footReleases: "版本记录",
     issues: "反馈问题 ↗",
     questions: [
       [
-        "如何安装？为什么首次打开可能被系统提示？",
-        "下载 DMG 后，将 Gauge 拖入「应用程序」文件夹即可。当前版本使用本地签名，尚未经过 Apple 公证，macOS 可能会在首次启动时阻止打开。请在确认来源为 GitHub 官方发布页后，在「系统设置 → 隐私与安全性」中允许打开。"
+        "首次打开为什么会被 macOS 提示拦截？",
+        "当前安装包采用本地签名、尚未经过 Apple 公证，首次启动时系统可能会提示无法验证开发者。请确认文件来自本页面或官方 GitHub Releases，然后打开「系统设置 → 隐私与安全性」点击「仍要打开」即可。"
       ],
       [
-        "支持哪些 Mac 和系统版本？",
-        "支持搭载 Apple 芯片、运行 macOS 26 或更新系统的 Mac，原生 Swift 编写，支持 ⌥⌘G 免辅助功能权限全局唤起，自动跟随系统深浅色外观。"
+        "支持哪些 Mac 机型和系统版本？",
+        "支持所有搭载 Apple Silicon（M1 / M2 / M3 / M4 系列）芯片、运行 macOS 26 及以上版本的 Mac。"
       ],
       [
-        "长期挂在菜单栏会耗电或占用很多 CPU 吗？",
-        "不会。Gauge 经过专门的轻量化优化：关闭面板 15 秒后自动释放视图与重型采集器，仅保留极轻量的状态栏刷新，实测常驻内存约 18 MB、空载 CPU 约 0.0%–0.2%。芯片频率、硬件档案、进程、天气与 IP 健康度均严格按需采集。"
+        "一直挂在菜单栏会耗电或拖慢电脑吗？",
+        "不会。关闭面板 15 秒后会自动销毁 SwiftUI 视图并停止重型采样器，仅维持极轻量的状态栏刷新。实测常驻内存约 18 MB、空载 CPU 占用 0.0%–0.2%。"
       ],
       [
-        "风扇控制与低电量模式为什么需要额外授权？安全吗？",
-        "Gauge 默认 100% 零权限只读运行。仅当你主动开启手动风扇、自定义温控曲线或低电量一键开关时，才需要通过管理员授权安装白名单辅助服务。该服务仅开放受限的风扇转速与低电量控制，并内置多重保护：芯片 ≥95°C、系统休眠或退出 Gauge 时自动交还系统温控，随时可在设置中一键卸载。"
+        "风扇控制与低电量开关为什么需要管理员授权？安全吗？",
+        "Gauge 默认 100% 只读运行、不请求任何特权。只有在你主动启用手动转速、温控曲线或低电量开关时，才会安装白名单辅助服务；服务仅暴露受限的风扇与低电量接口，且芯片达到 95°C、进入休眠或退出 Gauge 时会自动交还系统温控，随时可在设置中一键卸载。"
       ],
       [
-        "监控数据会上传吗？天气与 IP 健康度如何保障隐私？",
-        "绝不上传任何监控与遥测数据，无需登录账号，30 天历史记录全部存在本机 SQLite 中。天气仅在你打开时钟页或启用状态栏天气时查询公开气象预报；实时 IP 健康度与延迟探测默认关闭，仅在手动点击或主动开启开关时才会发起 HTTPS 检测。"
+        "Gauge 会收集或上传我的设备信息吗？",
+        "不会。没有任何账号体系或遥测上报，30 天历史数据全部存在本机 SQLite。天气仅在查看时钟页或开启状态栏天气模块时请求公开预报；IP 健康度默认关闭，仅在手动点击或开启实时开关后才会发起检测。"
       ]
     ]
   },
   "zh-Hant": {
-    pageTitle: "Gauge for Mac · 一眼看懂 Mac 的狀態",
-    desc: "輕巧原生的 Mac 選單列系統監控工具。即時查看晶片頻率功耗、溫度風扇曲線、USB-C 功率流向、IP 健康度、天氣倒數計時、硬體檔案與 30 天本機歷史。",
+    pageTitle: "Gauge for Mac — 常駐選單列的系統監控",
+    desc: "原生輕巧的 Mac 選單列系統監控工具。即時查看 CPU/GPU 頻率與功耗、溫度風扇曲線、USB-C 功率流向、IP 健康度、即時天氣與 30 天本機歷史。",
     langLabel: "語言",
-    navHighlights: "亮點",
-    navCloser: "深入了解",
-    navCraft: "架構與細節",
+    navModules: "功能模組",
+    navMenuBar: "狀態列",
+    navSpecs: "技術規格",
     navFaq: "常見問題",
     navReleases: "版本記錄",
     navDownload: "下載",
-    heroTitle1: "一眼看懂",
-    heroTitle2: "Mac 的狀態。",
-    heroLead: "輕巧原生的 Mac 選單列系統監控。即時掌握晶片頻率、溫度風扇曲線、功率流向、IP 健康度、天氣倒數計時與 30 天本機歷史。",
-    download: "免費下載 Mac 版",
-    heroMeta: "Apple Silicon · macOS 26+ · 實測約 18 MB 常駐記憶體 · 零帳號與遙測",
-    themeDark: "深色外觀",
-    themeLight: "淺色外觀",
+    heroKicker: "Gauge for Mac · v0.6.0",
+    heroTitle: "常駐選單列的\nMac 系統監控。",
+    heroLead: "原生 Swift 編寫，常駐實體記憶體約 18 MB。一眼檢視 CPU/GPU 頻率功耗、溫度與風扇曲線、USB-C 功率流向、網路診斷、即時天氣與 30 天本機歷史。",
+    download: "免費下載 DMG",
+    heroReleases: "查看版本記錄 ↗",
+    fact1k: "Apple Silicon",
+    fact2k: "~18 MB",
+    fact2v: "常駐記憶體",
+    fact3k: "0",
+    fact3v: "帳號與雲端遙測",
+    themeDark: "深色",
+    themeLight: "淺色",
     barSig: "招牌狀態列",
     barMin: "極簡狀態列",
-    reelTitle: "亮點一覽。",
-    reelSub: "向下捲動，橫向瀏覽 Gauge 的每一項核心能力",
-    s0Tag: "即時趨勢",
-    s0Title: "八項核心指標，即時曲線與 30 天回顧。",
-    s0Desc: "同頁追蹤 CPU、記憶體、下載、上傳以及 GPU、電池與磁碟讀寫，一鍵切換即時、1 小時、24 小時、7 天與 30 天，隨時匯出 CSV。",
-    s1Tag: "系統、晶片與硬體檔案",
-    s1Title: "晶片頻率、分域功耗與完整硬體檔案。",
-    s1Desc: "即時呈現 P/E 核心與 GPU 頻率、分域功耗、各核負載與記憶體壓力；內建「關於本機」硬體檔案，直看記憶體顆粒廠商、顯示器、NVMe SMART 與外設清單。",
-    s2Tag: "電源、防休眠與功率流向",
-    s2Title: "USB-C 功率收支、防休眠與低耗電模式。",
-    s2Desc: "即時查看電源供應器輸入、整機負載、電池淨功率與各 USB-C 外設輸出功耗，內建定時防休眠、低耗電一鍵切換與電池健康度。",
-    s3Tag: "感測與自訂風扇曲線",
-    s3Title: "多區溫度、雙風扇控速與整機功耗。",
-    s3Desc: "唯讀監測 CPU 熱點、GPU、NAND 閃存與電池溫度；按需安裝白名單服務即可開啟 M3/M4 非同步控速與溫控曲線，晶片 ≥95°C 自動交還系統溫控。",
-    s4Tag: "網路、診斷與 IP 健康度",
-    s4Title: "Wi-Fi 射頻、代理路由與即時 IP 純淨度。",
-    s4Desc: "即時展示上下傳速率、Wi-Fi 訊號信噪比、路由/DNS/系統代理摘要一鍵複製；新增獨立開關「IP 健康度」，隨節點切換評估純淨評分與歸屬網路。",
-    s5Tag: "時鐘、即時天氣與倒數計時",
-    s5Title: "世界時鐘、即時天氣預報與番茄倒數。",
-    s5Desc: "滑塊換算全球時區、查看月相日出日落與月曆；內建免金鑰 6 小時/5 天天氣預報與全球城市搜尋，以及狀態列自動膠囊倒數與結束通知。",
-    closerTitle: "深入了解。",
-    closerSub: "點開任意一項，查看對應模組的 v0.6.0 實機介面與細節",
-    c0Title: "關於本機與硬體檔案",
-    c0Desc: "零權限按需讀取整機型號、記憶體顆粒廠商（如 Micron LPDDR5）、顯示器廠商與更新率、NVMe SMART、電池晶片、SIP/FileVault 及已連 USB 外設，支援序號遮罩與一鍵複製。",
-    c1Title: "晶片頻率、各核與記憶體明細",
-    c1Desc: "展示 P/E 核負載、Apple Silicon 即時頻率與 CPU/GPU/ANE/DRAM 分域功耗，並列呈現應用、聯動、壓縮、快取與頁面換入換出。",
-    c2Title: "功率流向、防休眠與低耗電",
-    c2Desc: "直觀檢視電源輸入、整機負載、電池淨功率及各 USB-C 外設輸出功率；提供定時防休眠、低耗電模式一鍵開關與藍牙外設電量。",
-    c3Title: "溫度感測、風扇曲線與功耗",
-    c3Desc: "唯讀讀取多區晶片溫度、雙風扇轉速與 DC 輸入電壓電流；可選白名單輔助服務支援 M3/M4 非同步解鎖與自訂溫控曲線，高溫或休眠自動交還系統。",
-    c4Title: "程序搜尋與依應用彙整",
-    c4Desc: "支援 CPU、記憶體、磁碟與網速排序，⌘F 即時檢索程序名或 PID，一鍵依應用彙整多程序輔助項，點開查看路徑與執行緒數並支援結束或強制退出。",
-    c5Title: "網路診斷與即時 IP 健康度",
-    c5Desc: "完整呈現 Wi-Fi 射頻、預設閘道、DNS 與系統代理並支援一鍵複製摘要；開啟即時 IP 健康度開關後隨代理/VPN 切換自動評估純淨評分。",
-    c6Title: "即時天氣、倒數計時與世界時鐘",
-    c6Desc: "免金鑰即時天氣（6 小時逐時與 5 天預報、全球城市搜尋）、一鍵番茄/自訂倒數計時與狀態列自動膠囊，搭配多時區滑塊與月曆行程。",
-    c7Title: "10 項狀態列模組、多語言與偏好設定",
-    c7Desc: "即時預覽頂部狀態列，自由開關排序 10 項模組，支援简体中文 / 繁體中文 / English 免重啟即時切換，設定 ⌥⌘G 全域快捷鍵、持續提醒與 JSON 備份。",
-    craftTitle: "為輕量與細節而生。",
-    craftSub: "把桌面工具該有的克制、速度與專業感，打磨到每一像素與每一毫瓦",
-    b1Tag: "狀態列美學",
-    b1Title: "招牌與極簡雙樣式，融入原生選單列。",
-    b1Desc: "全向量 Retina 點陣快取繪製，支援多彩語意與原生單色範本；可在「緊湊一體條」與「⌘ 自由拖動獨立圖示」間隨時切換。",
-    b1Sig: "招牌樣式",
-    b1Min: "極簡樣式",
-    b2Tag: "鍵盤優先",
-    b2Title: "免輔助使用權限的全域快捷鍵。",
-    b2Desc: "基於系統原生熱鍵介面，無需開啟隱私輔助使用即可在任意全螢幕應用中一鍵喚起或收起 Gauge，面板內全鍵盤直達。",
-    k1: "全域喚起",
-    k2: "快速切頁",
-    k3: "搜尋程序",
+    modHeading: "九個視圖，涵蓋一台 Mac 的全部日常讀數。",
+    modSub: "下方皆為 v0.6.0 實機截圖。點按標籤或使用鍵盤方向鍵切換，檢視每一項具體能力。",
+    modHint: "支援 ← / → 方向鍵切換",
+    modules: [
+      {
+        tab: "即時趨勢",
+        title: "八項核心指標，即時曲線與 30 天本機回顧。",
+        lead: "同頁掌握 CPU、記憶體、下載、上傳，以及 GPU、電池與磁碟讀寫；所有資料依分鐘粒度保存在本機 SQLite。",
+        points: [
+          "一鍵切換即時、1 小時、24 小時、7 天與 30 天視窗",
+          "支援釘選任意指標卡、顯示視窗峰值與分項佔比",
+          "單次點擊即可匯出標準 CSV 歷史資料供排查分析"
+        ]
+      },
+      {
+        tab: "系統與晶片",
+        title: "P/E 核負載、Apple Silicon 即時頻率與分域功耗。",
+        lead: "直讀晶片頻率與 CPU / GPU / ANE / DRAM 分域功率，並列呈現記憶體壓力與頁面換入換出明細。",
+        points: [
+          "各核展示效能核與節能核即時負載，壓力一目了然",
+          "查看應用程式、聯動、壓縮、快取與 Swap 記憶體",
+          "提供磁碟卷空間與讀寫吞吐概覽，快速定位 I/O 瓶頸"
+        ]
+      },
+      {
+        tab: "硬體檔案",
+        title: "零權限「關於本機」完整硬體與外設清單。",
+        lead: "按需讀取底層硬體資訊，驗機、整理規格或排查外設相容性時不需再查終端機指令。",
+        points: [
+          "直看記憶體顆粒廠商（如 Micron LPDDR5）、顯示器面板與更新率",
+          "讀取 NVMe SMART 健康度、通電時數與電池控制晶片資訊",
+          "支援序號自動遮罩與一鍵複製純文字硬體摘要"
+        ]
+      },
+      {
+        tab: "電源與功耗",
+        title: "USB-C 功率收支流向、定時防休眠與低耗電開關。",
+        lead: "將電源供應器輸入、整機負載、電池充放淨功率與各 USB-C 外設輸出功率拆解清楚。",
+        points: [
+          "逐埠檢視外接螢幕、硬碟或手機從 Mac 汲取的即時瓦數",
+          "內建 15 分鐘到不限時的防休眠開關，狀態列自動顯示提示",
+          "顯示電池循環次數、最大容量健康度、溫度與藍牙外設電量"
+        ]
+      },
+      {
+        tab: "感測與風扇",
+        title: "多區晶片溫度、雙風扇控速與自訂溫控曲線。",
+        lead: "預設 100% 零權限唯讀監測各區溫度與風扇轉速；按需授權後解鎖自訂風扇曲線。",
+        points: [
+          "即時讀數涵蓋 CPU 熱點、GPU、NAND 閃存、電池與 DC 輸入供電",
+          "支援 M3 / M4 非同步解鎖，自由編輯溫度-轉速階梯曲線",
+          "內建硬體級安全保護：晶片 ≥95°C、休眠或結束自動交還系統溫控"
+        ]
+      },
+      {
+        tab: "程序管理",
+        title: "依 CPU / 記憶體 / 磁碟 / 網速排序，支援依應用彙整。",
+        lead: "迅速找出吃滿 CPU 或背景占用流量的程序，不必每次開啟龐大的活動監視器。",
+        points: [
+          "面板內直接按 ⌘F 依程序名稱或 PID 即時過濾",
+          "一鍵切換「依應用彙整」，合併瀏覽器的數十個輔助程序",
+          "展開查看執行路徑與執行緒數，支援正常結束或強制退出"
+        ]
+      },
+      {
+        tab: "網路與 IP",
+        title: "Wi-Fi 射頻診斷、代理路由與按需即時 IP 健康度。",
+        lead: "將網卡速率、Wi-Fi 訊號信噪比、預設閘道、DNS 與系統代理整理在同一頁。",
+        points: [
+          "即時查看 Wi-Fi RSSI / SNR / 頻寬與實體協商速率",
+          "一鍵複製路由、DNS 與代理診斷摘要，方便排錯",
+          "獨立開關「IP 健康度」，預設關閉，開啟後隨代理/VPN 切換自動評估純淨評分"
+        ]
+      },
+      {
+        tab: "時鐘與天氣",
+        title: "世界時鐘滑塊、免金鑰即時天氣與番茄倒數。",
+        lead: "跨時區會議、查未來數小時降雨或專注倒數，點開選單列即可完成。",
+        points: [
+          "拖動時間滑塊即時換算全球城市時間，附月相、日出日落與月曆",
+          "內建免 API Key 的 6 小時逐時與 5 天天氣預報及全球城市搜尋",
+          "支援番茄與自訂倒數計時，執行時自動在選單列顯示輕量膠囊"
+        ]
+      },
+      {
+        tab: "偏好設定",
+        title: "10 項狀態列模組視覺化編排、多語言與 JSON 備份。",
+        lead: "頂部即時預覽狀態列變更效果，所有設定即時生效、無需重啟應用程式。",
+        points: [
+          "自由開關與拖曳排序 10 項狀態列模組，切換一體條或獨立圖示",
+          "內建简体中文 / 繁體中文 / English 三語免重啟即時切換",
+          "支援設定高負載持續提醒門檻，並匯出/匯入 JSON 備份整套設定"
+        ]
+      }
+    ],
+    barHeading: "兩種狀態列樣式，直接畫在原生選單列裡。",
+    barSub: "2× Retina 向量點陣快取繪製，支援多彩語意與系統單色範本；可在「緊湊一體條」與「按住 ⌘ 自由拖動獨立圖示」間隨時切換。",
+    barSigTitle: "招牌樣式",
+    barSigSub: "雙行標籤 + 進度條",
+    barSigDesc: "以分色進度條直觀區分使用者態與系統態 CPU、記憶體占用與即時上下傳網速，掃一眼便能判斷負載來源。",
+    barMinTitle: "極簡樣式",
+    barMinSub: "圓點 + 單行數字",
+    barMinDesc: "省去文字標籤與進度條，僅保留語意圓點與等寬數字，適合瀏海螢幕 MacBook 或選單列圖示較多的桌面。",
+    darkLabel: "深色選單列",
+    lightLabel: "淺色選單列",
+    rosterLabel: "10 項可自由開關排序的狀態列模組（另附防休眠與倒數自動膠囊）：",
+    roster: ["CPU", "記憶體", "GPU", "即時網速", "磁碟讀寫", "溫度與風扇", "整機功耗", "電池膠囊", "即時天氣", "雙行時鐘"],
+    specsHeading: "架構與技術規格。",
+    specsSub: "監控工具本身不應該成為系統負擔。以下是 Gauge 的實測開銷、權限邊界與運作方式。",
+    sp1k: "運行開銷",
+    sp1m1: "常駐實體記憶體",
+    sp1m2: "面板關閉時 CPU",
+    sp1m3: "離屏自動釋放視圖",
+    sp1d: "面板收起 15 秒後自動釋放 SwiftUI 視圖樹與重型採集器；晶片頻率、硬體檔案、程序、天氣與 IP 健康度皆嚴格按需採樣。",
+    sp2k: "介面與設計",
+    sp2d: "純原生 Swift / AppKit + SwiftUI 編寫。遵循 macOS 26 Liquid Glass 規範：僅於面板外框使用單層毛玻璃，內部卡片統一為平實無漸層表面與 0.5pt 細邊框，自動適配深淺外觀與三語免重啟切換。",
+    sp3k: "權限與風扇安全",
+    sp3d: "預設 100% 零權限唯讀運行，全域快捷鍵基於系統原生熱鍵介面，無需開啟輔助使用權限。僅在主動啟用手動風扇、溫控曲線或低耗電開關時，才按需安裝最小白名單輔助服務；晶片 ≥95°C、休眠或結束 Gauge 時自動交還系統溫控，並可於設定內一鍵卸載。",
+    sp4k: "本機資料與隱私",
+    sp4d: "無帳號、無統計埋點、無強制背景連線。8 項核心指標按分鐘彙整儲存於本機 SQLite，保留 30 天並支援隨時匯出 CSV；所有偏好設定可匯出 JSON 備份與遷移。",
+    sp5k: "鍵盤快捷鍵",
+    k1: "全域喚起/收起",
+    k2: "切換面板分頁",
+    k3: "檢索程序或 PID",
     k4: "偏好設定",
-    k5: "收起面板",
-    b3Tag: "極致省電",
-    b3Title: "關閉面板即靜默，幾乎零負擔。",
-    b3Desc: "離屏 15 秒自動釋放 SwiftUI 視圖樹，晶片頻率、硬體檔案、程序、天氣與 IP 健康度皆嚴格按需採集。",
-    b3Sub1: "常駐實體記憶體",
-    b3Sub2: "空載平均 CPU",
-    b4Tag: "安全溫控",
-    b4Title: "白名單風扇服務，多重硬體兜底。",
-    b4Desc: "預設 100% 零權限唯讀；按需授權後僅開放受限風扇與低耗電介面，晶片 ≥95°C、休眠或結束時自動交還系統溫控。",
-    b4Sub1: "強制回退門檻",
-    b5Tag: "隱私與遷移",
-    b5Title: "資料全留本機，設定一鍵帶走。",
-    b5Desc: "無帳號、無遙測、無強制背景連線；支援將狀態列排布、配色、溫控曲線、城市與提醒規則匯出為 JSON 隨時還原。",
-    b5Sub1: "設定匯入 / 匯出",
-    st1Label: "狀態列模組",
-    st1Desc: "CPU、記憶體、GPU、網速、磁碟、溫度、功耗、電池、天氣與時鐘自由組合，疊加防休眠與倒數膠囊。",
-    st2Label: "超低常駐記憶體",
-    st2Desc: "原生 Swift 深度調校，關閉面板自動釋放視圖，空載 CPU 占用接近 0.0%–0.2%。",
-    st3Num: "30 天",
-    st3Label: "本機歷史留存",
-    st3Desc: "八項核心指標按分鐘彙整保存在本機 SQLite，隨時回顧趨勢並匯出 CSV。",
-    st4Label: "帳號與雲端遙測",
-    st4Desc: "預設零權限唯讀執行，無需登入；天氣、IP 健康度與延遲探測皆按需觸發或可隨時關閉。",
+    k5: "關閉面板",
+    sp6k: "系統需求",
+    sp6d: "搭載 Apple Silicon（M1 / M2 / M3 / M4 系列）且執行 macOS 26 或更新版本的 Mac。",
     faqTitle: "常見問題",
+    faqSub: "關於首次安裝提示、權限邊界與隱私機制的直接說明。",
+    closeTitle: "下載 Gauge for Mac",
+    closeSub: "v0.6.0 · Apple Silicon · macOS 26+ · 免費使用，無需帳號",
     footReleases: "版本記錄",
     issues: "回報問題 ↗",
     questions: [
       [
-        "如何安裝？為什麼首次開啟可能被系統阻擋？",
-        "下載 DMG 後，將 Gauge 拖入「應用程式」資料夾即可。目前版本採用本機簽署，尚未經過 Apple 公證，macOS 可能會在首次啟動時阻擋開啟。請確認下載來源為官方 GitHub 發行頁面後，於「系統設定 → 隱私權與安全性」中允許開啟。"
+        "首次開啟為什麼會被 macOS 提示阻擋？",
+        "目前安裝檔採用本機簽署、尚未經過 Apple 公證，首次啟動時系統可能會提示無法驗證開發者。請確認來源為本頁面或官方 GitHub Releases，接著至「系統設定 → 隱私權與安全性」點選「仍要打開」即可。"
       ],
       [
-        "支援哪些 Mac 與系統版本？",
-        "支援搭載 Apple 晶片、執行 macOS 26 或更新版本的 Mac，原生 Swift 編寫，支援 ⌥⌘G 免輔助使用權限全域喚起，自動跟隨系統深淺色模式。"
+        "支援哪些 Mac 機型與系統版本？",
+        "支援所有搭載 Apple Silicon（M1 / M2 / M3 / M4 系列）晶片、執行 macOS 26 以上版本的 Mac。"
       ],
       [
-        "長時間常駐選單列會耗電或占用過多 CPU 嗎？",
-        "不會。關閉面板 15 秒後自動釋放視圖與重型採集器，實測常駐記憶體約 18 MB、空載 CPU 約 0.0%–0.2%。晶片頻率、硬體檔案、程序、天氣與 IP 健康度皆嚴格按需採集。"
+        "一直常駐選單列會耗電或拖慢電腦嗎？",
+        "不會。關閉面板 15 秒後會自動釋放 SwiftUI 視圖並停止重型採樣器，僅維持極輕量的狀態列更新。實測常駐記憶體約 18 MB、空載 CPU 占用 0.0%–0.2%。"
       ],
       [
-        "風扇控制與低耗電模式為什麼需要額外授權？安全嗎？",
-        "Gauge 預設 100% 零權限唯讀運行。僅在主動啟用手動風扇、自訂溫控曲線或低耗電開關時，才需授權安裝白名單輔助服務。晶片 ≥95°C、休眠或退出 Gauge 時均會自動交還系統溫控，並可隨時一鍵卸載。"
+        "風扇控制與低耗電開關為什麼需要管理員授權？安全嗎？",
+        "Gauge 預設 100% 唯讀運行、不要求任何特權。僅在主動啟用手動轉速、溫控曲線或低耗電開關時，才會安裝白名單輔助服務；晶片達到 95°C、進入休眠或結束 Gauge 時均自動交還系統溫控，並可隨時一鍵卸載。"
       ],
       [
-        "監控記錄會上傳嗎？天氣與 IP 健康度如何保障隱私？",
-        "絕不上傳任何遙測或監控記錄，無需登入，30 天歷史全部存在本機 SQLite。天氣僅在開啟時鐘頁或啟用狀態列天氣時請求公開氣象；即時 IP 健康度與延遲探測預設關閉，完全由你掌控。"
+        "Gauge 會收集或上傳我的裝置資訊嗎？",
+        "不會。沒有任何帳號機制或遙測上報，30 天歷史資料全數留在本機 SQLite。天氣僅於檢視時鐘頁或開啟狀態列天氣時請求公開預報；IP 健康度預設關閉，完全由你主動決定。"
       ]
     ]
   },
   "en": {
-    pageTitle: "Gauge for Mac · Your Mac, at a glance",
-    desc: "A lightweight native macOS menu bar monitor. Live Apple Silicon frequencies & watts, custom fan curves, USB-C power flow, opt-in IP health, weather & countdown timer, hardware profile, and 30 days of local history.",
+    pageTitle: "Gauge for Mac — Native Menu Bar System Monitor",
+    desc: "A lightweight native macOS menu bar monitor for Apple silicon. Live chip clocks & watts, custom fan curves, USB-C power flow, opt-in IP health, weather, and 30 days of local history.",
     langLabel: "Language",
-    navHighlights: "Highlights",
-    navCloser: "Closer Look",
-    navCraft: "Craft",
+    navModules: "Modules",
+    navMenuBar: "Menu Bar",
+    navSpecs: "Specs",
     navFaq: "FAQ",
     navReleases: "Releases",
     navDownload: "Download",
-    heroTitle1: "Your Mac,",
-    heroTitle2: "at a glance.",
-    heroLead: "A lightweight native system monitor for the Mac menu bar. Live chip frequencies, custom fan curves, USB-C power flow, IP health, weather, countdown timer, and 30-day local history.",
-    download: "Download for Mac",
-    heroMeta: "Apple Silicon · macOS 26+ · ~18 MB resident memory · Zero accounts or telemetry",
-    themeDark: "Dark Mode",
-    themeLight: "Light Mode",
+    heroKicker: "Gauge for Mac · v0.6.0",
+    heroTitle: "A native system monitor\nfor your Mac menu bar.",
+    heroLead: "Written in pure Swift with ~18 MB resident memory. Inspect Apple silicon clocks and watts, custom fan curves, USB-C power flow, network diagnostics, live weather, and 30 days of local SQLite history.",
+    download: "Download DMG",
+    heroReleases: "Release notes ↗",
+    fact1k: "Apple Silicon",
+    fact2k: "~18 MB",
+    fact2v: "resident memory",
+    fact3k: "0",
+    fact3v: "accounts or telemetry",
+    themeDark: "Dark",
+    themeLight: "Light",
     barSig: "Signature Bar",
     barMin: "Minimal Bar",
-    reelTitle: "Get the highlights.",
-    reelSub: "Scroll down to glide through every core capability horizontally",
-    s0Tag: "Live Trends",
-    s0Title: "Eight metrics. Live curves and 30-day history.",
-    s0Desc: "Track CPU, memory, download, upload, GPU, battery, and disk I/O together. Switch between Live, 1h, 24h, 7d, and 30d and export CSV anytime.",
-    s1Tag: "System, Silicon & Hardware Profile",
-    s1Title: "Live chip frequencies, domain watts & hardware profile.",
-    s1Desc: "Inspect P/E-core and GPU clocks, CPU/GPU/ANE/DRAM watts, per-core load, and memory pressure—plus an About This Mac profile with RAM vendor, displays, NVMe SMART, and USB peripherals.",
-    s2Tag: "Power Flow, Keep Awake & Low Power",
-    s2Title: "USB-C power flow, Keep Awake & Low Power Mode.",
-    s2Desc: "See adapter input, system load, net battery watts, and per-port USB-C peripheral draw alongside timed Keep Awake, a Low Power toggle, and battery health.",
-    s3Tag: "Thermals & Custom Fan Curves",
-    s3Title: "Multi-zone thermals, fan curves & live watts.",
-    s3Desc: "Read-only CPU hotspot, GPU, NAND, and battery thermals; opt-in allowlisted helper unlocks M3/M4 async fan control and custom temperature curves with automatic ≥95°C return.",
-    s4Tag: "Network, Diagnostics & IP Health",
-    s4Title: "Wi-Fi RF, routing & opt-in live IP purity.",
-    s4Desc: "Track live speeds, Wi-Fi RSSI/SNR/channel, and one-click gateway/DNS/proxy diagnostic summaries—plus an opt-in live IP Health switch with purity score and network tags.",
-    s5Tag: "Clocks, Live Weather & Countdown",
-    s5Title: "World clocks, live forecast & Pomodoro countdown.",
-    s5Desc: "Scrub global time zones with moon phase, solar times, and calendar—plus key-free 6h/5d weather forecast with global city search and an auto-appearing menu bar countdown pill.",
-    closerTitle: "Take a closer look.",
-    closerSub: "Expand any module to inspect its real v0.6.0 interface and details",
-    c0Title: "About This Mac hardware profile",
-    c0Desc: "On-demand zero-privilege profile showing model, RAM manufacturer (e.g. Micron LPDDR5), display panel vendor & refresh rate, NVMe SMART, battery IC, SIP/FileVault, and USB peripherals—with masked serial and one-click copy.",
-    c1Title: "Silicon clocks, cores & memory",
-    c1Desc: "Inspect P/E-core bars, live Apple Silicon frequencies and CPU/GPU/ANE/DRAM domain watts alongside app, wired, compressed, cached memory, and page-ins/outs.",
-    c2Title: "Power flow, Keep Awake & Low Power",
-    c2Desc: "Track adapter input, system load, battery watts, and USB-C peripheral output alongside timed Keep Awake presets, Low Power Mode toggle, and Bluetooth battery levels.",
-    c3Title: "Thermals, fan curves & power rails",
-    c3Desc: "Read-only multi-zone temperatures, dual fan RPM, and DC rails; optional allowlisted helper adds M3/M4 async fan unlock and custom curves with ≥95°C safety guard.",
-    c4Title: "Process search & app grouping",
-    c4Desc: "Sort by CPU, memory, disk, or bandwidth, filter with ⌘F, toggle app grouping for multi-process helpers, expand inline path/thread drawers, or terminate apps cleanly.",
-    c5Title: "Network diagnostics & live IP health",
-    c5Desc: "View Wi-Fi RF, gateway, DNS, and system proxies with one-click summary copy, plus an opt-in live IP Health switch that refreshes automatically on VPN or proxy changes.",
-    c6Title: "Live weather, countdown & clocks",
-    c6Desc: "Key-free live weather (hourly/5-day forecast & city search), Pomodoro & custom countdown with a menu bar pill, plus global time-zone slider and calendar.",
-    c7Title: "10 menu bar modules, languages & preferences",
-    c7Desc: "Preview and reorder 10 menu bar modules live, switch instantly between Simplified Chinese, Traditional Chinese & English with zero restart, set ⌥⌘G hotkey, alerts, and JSON backup.",
-    craftTitle: "Built for speed and restraint.",
-    craftSub: "Native craft tuned down to every pixel, every megabyte, and every milliwatt",
-    b1Tag: "Menu Bar Craft",
-    b1Title: "Signature & Minimal styles that belong on macOS.",
-    b1Desc: "Cached 2× Retina vector rendering in semantic color or native monochrome, switchable between Compact Strip and ⌘-draggable separate items.",
-    b1Sig: "Signature",
-    b1Min: "Minimal",
-    b2Tag: "Keyboard First",
-    b2Title: "Global hotkey with zero Accessibility permission.",
-    b2Desc: "Native Carbon hotkey summons or dismisses Gauge from any full-screen app without Accessibility prompts, with full keyboard shortcuts inside.",
-    k1: "Summon",
-    k2: "Switch Tabs",
-    k3: "Search Procs",
+    modHeading: "Nine views covering every daily Mac reading.",
+    modSub: "Every screenshot below is captured directly from v0.6.0. Pick a tab or press left/right arrow keys to inspect each module.",
+    modHint: "Use ← / → arrow keys",
+    modules: [
+      {
+        tab: "Trends",
+        title: "Eight core metrics with live curves and 30-day local history.",
+        lead: "Watch CPU, memory, download, upload, GPU, battery, and disk I/O together. Minute-level rollups stay locally in SQLite.",
+        points: [
+          "Switch seamlessly across Live, 1h, 24h, 7d, and 30d ranges",
+          "Pin favorite metric tiles with window peaks and user/system splits",
+          "Export clean CSV history in one click whenever you need a trace"
+        ]
+      },
+      {
+        tab: "System",
+        title: "Per-core P/E load, Apple silicon frequencies, and domain watts.",
+        lead: "Read live chip clocks and CPU / GPU / ANE / DRAM power domains alongside memory pressure and paging stats.",
+        points: [
+          "Per-core P-core and E-core utilization bars at a glance",
+          "App, wired, compressed, cached memory, and page-in/page-out breakdown",
+          "Volume free space and live read/write throughput in one view"
+        ]
+      },
+      {
+        tab: "Hardware",
+        title: "Zero-privilege About This Mac hardware profile.",
+        lead: "Inspect underlying hardware details on demand—handy for checking specs, RAM vendors, or external displays without terminal commands.",
+        points: [
+          "Shows RAM chip vendor (e.g. Micron LPDDR5), display panel, and refresh rate",
+          "Reads NVMe SMART health, power-on hours, and battery IC details",
+          "Masked serial numbers by default with one-click plain-text spec copy"
+        ]
+      },
+      {
+        tab: "Power",
+        title: "USB-C power flow, timed Keep Awake, and Low Power toggle.",
+        lead: "Breaks down adapter input, total system load, net battery watts, and per-port USB-C peripheral power draw.",
+        points: [
+          "See live wattage drawn by connected monitors, SSDs, or phones",
+          "Timed Keep Awake presets (15m to indefinite) with an automatic menu bar icon",
+          "Battery cycle count, health percentage, temperature, and Bluetooth device levels"
+        ]
+      },
+      {
+        tab: "Sensors",
+        title: "Multi-zone thermals, dual fan RPM, and custom fan curves.",
+        lead: "Runs 100% read-only with zero elevated privileges by default; install the optional helper only if you want active fan control.",
+        points: [
+          "Covers CPU hotspot, GPU, NAND, battery temperatures, and DC power rails",
+          "Supports M3/M4 async fan unlock and customizable temperature-to-RPM curves",
+          "Hardware fail-safe automatically returns control at ≥95°C, sleep, or quit"
+        ]
+      },
+      {
+        tab: "Processes",
+        title: "Sort by CPU, memory, disk, or bandwidth—with app grouping.",
+        lead: "Spot runaway background tasks or bandwidth hogs in seconds without launching Activity Monitor.",
+        points: [
+          "Press ⌘F inside the popover to filter live by process name or PID",
+          "Toggle app grouping to collapse dozens of browser helper processes",
+          "Expand rows for executable path & thread count, or terminate/force-quit cleanly"
+        ]
+      },
+      {
+        tab: "Network",
+        title: "Wi-Fi RF diagnostics, routing, and opt-in live IP health.",
+        lead: "Combines live throughput, Wi-Fi radio quality, gateway, DNS, and system proxies in one compact view.",
+        points: [
+          "Shows live Wi-Fi RSSI, SNR, channel width, and physical link rate",
+          "One-click diagnostic summary copy for gateway, DNS, and proxy troubleshooting",
+          "Opt-in IP Health switch (off by default) evaluates exit IP purity automatically on VPN/proxy changes"
+        ]
+      },
+      {
+        tab: "Clocks",
+        title: "World clock slider, key-free live weather, and countdown timer.",
+        lead: "Convert time zones, check hourly rain forecasts, or run a Pomodoro timer straight from the menu bar.",
+        points: [
+          "Scrub a timeline slider across global cities with moon phase, sunrise/sunset, and calendar",
+          "Built-in key-free 6-hour & 5-day weather forecast with global city search",
+          "One-click Pomodoro & custom timers that show an automatic menu bar countdown pill"
+        ]
+      },
+      {
+        tab: "Settings",
+        title: "Visual menu bar editor, instant language switching, and JSON backup.",
+        lead: "Preview menu bar changes live at the top of preferences; every change applies immediately without restarting.",
+        points: [
+          "Toggle and reorder 10 menu bar modules across Compact Strip or ⌘-draggable items",
+          "Switch between Simplified Chinese, Traditional Chinese, and English with zero restart",
+          "Configure sustained load alerts and export/import full JSON configuration backups"
+        ]
+      }
+    ],
+    barHeading: "Two menu bar styles, rendered natively in 2× Retina.",
+    barSub: "Cached vector bitmap rendering in semantic color or native monochrome template mode. Switch freely between a single Compact Strip and ⌘-draggable separate icons.",
+    barSigTitle: "Signature",
+    barSigSub: "Labels + progress bars",
+    barSigDesc: "Splits user and system CPU bars, memory pressure, and live download/upload speeds so you can read load at a single glance.",
+    barMinTitle: "Minimal",
+    barMinSub: "Dots + single-line digits",
+    barMinDesc: "Drops labels and bars for semantic dots and tabular numerals—ideal for notched MacBooks or crowded menu bars.",
+    darkLabel: "Dark menu bar",
+    lightLabel: "Light menu bar",
+    rosterLabel: "10 toggleable, reorderable menu bar modules (plus automatic Keep Awake & countdown pills):",
+    roster: ["CPU", "Memory", "GPU", "Network", "Disk I/O", "Temp & Fan", "System Watts", "Battery", "Weather", "Dual Clock"],
+    specsHeading: "Architecture & technical specs.",
+    specsSub: "A monitor should never become the workload. Here are Gauge's measured footprint, privilege boundaries, and design choices.",
+    sp1k: "Footprint",
+    sp1m1: "resident memory",
+    sp1m2: "idle CPU (closed)",
+    sp1m3: "off-screen view release",
+    sp1d: "Releases the SwiftUI view hierarchy and heavy samplers 15 seconds after closing the popover. Chip clocks, hardware profile, processes, weather, and IP health sample strictly on demand.",
+    sp2k: "Interface",
+    sp2d: "Built natively in Swift, AppKit, and SwiftUI. Follows macOS 26 Liquid Glass HIG: a single frosted glass layer on the outer popover frame, flat gradient-free interior surfaces with 0.5pt hairlines, automatic Light/Dark mode, and zero-restart trilingual UI.",
+    sp3k: "Privileges & safety",
+    sp3d: "100% read-only with zero elevated privileges by default. The ⌥⌘G global hotkey uses native Carbon APIs and needs no Accessibility permission. Manual fan curves and Low Power Mode use an optional allowlisted helper that automatically returns control at ≥95°C, sleep, or quit—uninstallable in one click.",
+    sp4k: "Local data & privacy",
+    sp4d: "No accounts, no analytics, and no forced background connections. 30 days of minute-level history stay in local SQLite with instant CSV export; all settings back up cleanly as portable JSON.",
+    sp5k: "Keyboard",
+    k1: "Global summon",
+    k2: "Switch tabs",
+    k3: "Search processes",
     k4: "Preferences",
     k5: "Dismiss",
-    b3Tag: "Whisper Light",
-    b3Title: "Silent when closed. Almost zero overhead.",
-    b3Desc: "Hidden views release automatically after 15 seconds. Chip clocks, hardware profile, processes, weather, and IP health only sample on demand.",
-    b3Sub1: "Resident memory",
-    b3Sub2: "Idle CPU avg",
-    b4Tag: "Safe Fan Guard",
-    b4Title: "Allowlisted helper with hardware fail-safes.",
-    b4Desc: "100% read-only by default. Opt-in helper only exposes bounded fan & Low Power commands, auto-returning control at ≥95°C, sleep, or quit.",
-    b4Sub1: "Thermal guard",
-    b5Tag: "Local & Portable",
-    b5Title: "All data stays local. Back up settings in one click.",
-    b5Desc: "No account, no telemetry, no forced background calls. Export your menu bar layout, palette, fan curve, city, and alert rules to JSON anytime.",
-    b5Sub1: "Settings backup",
-    st1Label: "Menu bar modules",
-    st1Desc: "Mix CPU, RAM, GPU, network, disk, thermals, watts, battery, weather, and clock—plus Keep Awake & timer pills.",
-    st2Label: "Tiny memory footprint",
-    st2Desc: "Deeply tuned native Swift. Auto-releases hidden views for ~18 MB memory and ~0.0%–0.2% idle CPU.",
-    st3Num: "30d",
-    st3Label: "Local history",
-    st3Desc: "Eight core metrics rolled up per minute in local SQLite with instant CSV export.",
-    st4Label: "Accounts or telemetry",
-    st4Desc: "Read-only by default with zero sign-in; weather, IP health, and latency probes are strictly opt-in or on-demand.",
-    faqTitle: "Frequently asked questions",
+    sp6k: "Requirements",
+    sp6d: "Apple silicon Mac (M1 / M2 / M3 / M4 series) running macOS 26 or later.",
+    faqTitle: "FAQ",
+    faqSub: "Straight answers on installation, permissions, and privacy.",
+    closeTitle: "Download Gauge for Mac",
+    closeSub: "v0.6.0 · Apple Silicon · macOS 26+ · Free, no account required",
     footReleases: "Releases",
     issues: "Report an issue ↗",
     questions: [
       [
-        "How do I install Gauge, and why might macOS warn on first launch?",
-        "Open the DMG and drag Gauge into Applications. Because this release is ad hoc signed and not notarized by Apple, macOS may block the first launch. Verify the download came from the official GitHub release page, then allow it in System Settings → Privacy & Security."
+        "Why does macOS show a warning on first launch?",
+        "This build is locally signed and not yet notarized by Apple, so Gatekeeper may block the first open. Confirm the DMG came from this page or official GitHub Releases, then click Open Anyway in System Settings → Privacy & Security."
       ],
       [
-        "What Macs and macOS versions are supported?",
-        "Gauge runs on Apple silicon Macs with macOS 26 or later. Built natively in Swift, it includes a zero-Accessibility-permission global hotkey (⌥⌘G) and adapts automatically to Light and Dark Mode."
+        "Which Macs and macOS versions are supported?",
+        "Any Apple silicon Mac (M1, M2, M3, or M4 series) running macOS 26 or newer."
       ],
       [
-        "Does keeping Gauge in the menu bar drain battery or CPU?",
-        "No. Hidden views are released automatically after 15 seconds, keeping resident memory around ~18 MB and idle CPU near 0.0%–0.2%. Chip clocks, hardware profile, processes, weather, and IP health only run on demand."
+        "Does keeping Gauge in the menu bar drain battery?",
+        "No. Fifteen seconds after closing the popover, Gauge tears down the SwiftUI view tree and pauses heavy collectors, leaving only a lightweight menu bar tick (~18 MB resident memory, 0.0%–0.2% idle CPU)."
       ],
       [
-        "Why do fan control and Low Power Mode ask for admin approval? Is it safe?",
-        "Gauge runs 100% read-only with zero elevated privileges by default. Only if you opt into manual fan speed, custom fan curves, or the Low Power Mode toggle does it install a minimal allowlisted helper. Control automatically returns to macOS at ≥95°C, on sleep, or on quit—and can be uninstalled in one click."
+        "Why do fan control and Low Power Mode ask for admin approval?",
+        "Gauge runs 100% read-only with zero elevated privileges out of the box. Only if you opt into manual fan speed, custom fan curves, or the Low Power toggle does it install a minimal allowlisted helper. Control automatically returns to macOS at ≥95°C, on sleep, or on quit, and can be uninstalled in one click."
       ],
       [
-        "Is any data uploaded? How do weather and IP health respect privacy?",
-        "Never. Gauge requires no account and sends zero telemetry; all 30 days of metrics stay locally in SQLite. Weather only fetches public forecasts when you open Clocks or enable the weather module, and IP health stays off by default until you flip the switch or tap a one-shot check."
+        "Does Gauge upload any data or telemetry?",
+        "Never. There are no accounts and zero telemetry. All 30 days of history live in local SQLite. Weather queries public forecasts only when you open Clocks or enable the weather module, and IP Health stays off until you explicitly trigger or enable it."
       ]
     ]
   }
 };
 
+const MEDIA_VER = "060r2";
 const $ = id => document.getElementById(id);
 const textNodes = [...document.querySelectorAll("[data-t]")];
 const langButton = $("lang");
 const langMenu = $("languages");
 const langItems = [...langMenu.children];
 const locale = langButton.parentElement;
+
+// Sync all secondary download buttons with #macPlatform so Release Desk updates every CTA automatically.
+const primaryHref = $("macPlatform").getAttribute("href");
+for (const a of document.querySelectorAll(".js-dl")) a.setAttribute("href", primaryHref);
 
 function detectLanguage() {
   try {
@@ -1328,201 +1443,105 @@ function detectLanguage() {
   }
   return "zh-Hans";
 }
-let lang = detectLanguage();
 
-/* ======================== HERO THEME & MENU BAR STYLE SWITCHER ======================== */
+let lang = detectLanguage();
 const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
 let heroTheme = (prefersDark && !prefersDark.matches) ? "light" : "dark";
 let heroBarStyle = "signature";
+let modIndex = 0;
 
-const MEDIA_VER = "060r1";
 function shotSuffix() {
   return lang === "zh-Hant" ? "-zh-Hant" : (lang === "en" ? "-en" : "");
 }
 
 function syncHeroMedia() {
   const sfx = shotSuffix();
+  $("macStage").classList.toggle("is-light", heroTheme === "light");
+  $("macStage").classList.toggle("is-dark", heroTheme === "dark");
   $("heroShot").src = `/media/Gauge-${heroTheme}${sfx}.png?v=${MEDIA_VER}`;
   $("heroMenuBarImg").src = `/media/Gauge-menubar-${heroBarStyle}-${heroTheme}.png?v=${MEDIA_VER}`;
   $("themeDarkBtn").classList.toggle("is-on", heroTheme === "dark");
   $("themeLightBtn").classList.toggle("is-on", heroTheme === "light");
   $("barSigBtn").classList.toggle("is-on", heroBarStyle === "signature");
   $("barMinBtn").classList.toggle("is-on", heroBarStyle === "minimal");
-  const bentoTheme = (prefersDark && !prefersDark.matches) ? "light" : "dark";
-  $("bentoSigImg").src = `/media/Gauge-menubar-signature-${bentoTheme}.png?v=${MEDIA_VER}`;
-  $("bentoMinImg").src = `/media/Gauge-menubar-minimal-${bentoTheme}.png?v=${MEDIA_VER}`;
 }
 
 function syncLocalizedMedia() {
   const sfx = shotSuffix();
   syncHeroMedia();
-  for (const img of document.querySelectorAll("img[data-shot]")) {
-    img.src = `/media/Gauge-${img.dataset.shot}${sfx}.png?v=${MEDIA_VER}`;
+  for (const img of document.querySelectorAll("#modShotStack img[data-shot]")) {
+    const shot = img.dataset.shot === "dark" ? heroTheme : img.dataset.shot;
+    img.src = `/media/Gauge-${shot}${sfx}.png?v=${MEDIA_VER}`;
   }
 }
-$("themeDarkBtn").addEventListener("click", () => { heroTheme = "dark"; syncHeroMedia(); });
-$("themeLightBtn").addEventListener("click", () => { heroTheme = "light"; syncHeroMedia(); });
+
+$("themeDarkBtn").addEventListener("click", () => { heroTheme = "dark"; syncLocalizedMedia(); });
+$("themeLightBtn").addEventListener("click", () => { heroTheme = "light"; syncLocalizedMedia(); });
 $("barSigBtn").addEventListener("click", () => { heroBarStyle = "signature"; syncHeroMedia(); });
 $("barMinBtn").addEventListener("click", () => { heroBarStyle = "minimal"; syncHeroMedia(); });
 if (prefersDark && prefersDark.addEventListener) {
   prefersDark.addEventListener("change", () => {
     heroTheme = prefersDark.matches ? "dark" : "light";
-    syncHeroMedia();
+    syncLocalizedMedia();
   });
 }
 
-/* ======================== HERO SUBTLE SCROLL PARALLAX ======================== */
-const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
-const heroShot = $("heroShot");
-function updateHeroMotion() {
-  if (reduceMotion && reduceMotion.matches) return;
-  const p = Math.max(0, Math.min(1, window.scrollY / 560));
-  const scale = (1 + p * 0.032).toFixed(4);
-  const y = (-p * 12).toFixed(1);
-  heroShot.style.transform = `translate3d(0,${y}px,0) scale(${scale})`;
-}
+/* Module Explorer */
+const modTabsEl = $("modTabs");
+const modShots = [...document.querySelectorAll("#modShotStack .mod-shot")];
+const modPrev = $("modPrev");
+const modNext = $("modNext");
+const checkIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>';
 
-/* ======================== SCROLL-DRIVEN HORIZONTAL REEL ======================== */
-const reelTrack = $("reelTrack");
-const reelWindow = $("reelWindow");
-const reelRail = $("reelRail");
-const reelCards = [...reelRail.querySelectorAll(".reel-card")];
-const reelDotsWrap = $("reelDots");
-const reelPrev = $("reelPrev");
-const reelNext = $("reelNext");
-let reelIndex = 0;
-let scrollRaf = 0;
-
-reelCards.forEach((_, i) => {
-  const dot = document.createElement("button");
-  dot.type = "button";
-  dot.className = "reel-dot" + (i === 0 ? " is-active" : "");
-  dot.setAttribute("aria-label", `Slide ${i + 1}`);
-  dot.innerHTML = '<span class="reel-dot-fill"></span>';
-  dot.addEventListener("click", () => scrollToSlide(i));
-  reelDotsWrap.appendChild(dot);
-});
-const reelDots = [...reelDotsWrap.children];
-
-function isDesktopReel() {
-  return window.innerWidth > 860 && !(reduceMotion && reduceMotion.matches);
-}
-function maxHorizontalShift() {
-  return Math.max(0, reelRail.scrollWidth - reelWindow.clientWidth);
-}
-function setActiveSlideUI(idx) {
-  reelIndex = idx;
-  reelCards.forEach((c, i) => c.classList.toggle("is-current", i === idx));
-  reelDots.forEach((d, i) => d.classList.toggle("is-active", i === idx));
-  reelPrev.disabled = idx <= 0;
-  reelNext.disabled = idx >= reelCards.length - 1;
-}
-function updateReelOnScroll() {
-  if (!isDesktopReel()) {
-    reelRail.style.transform = "";
-    return;
-  }
-  const rect = reelTrack.getBoundingClientRect();
-  const stickyH = window.innerHeight - 54;
-  const scrollable = Math.max(1, reelTrack.offsetHeight - stickyH);
-  const progress = Math.max(0, Math.min(1, (54 - rect.top) / scrollable));
-  const shift = progress * maxHorizontalShift();
-  reelRail.style.transform = `translate3d(${-shift.toFixed(1)}px,0,0)`;
-  const idx = Math.round(progress * (reelCards.length - 1));
-  if (idx !== reelIndex) setActiveSlideUI(idx);
-}
-function scrollToSlide(idx) {
-  const clamped = Math.max(0, Math.min(reelCards.length - 1, idx));
-  if (isDesktopReel()) {
-    const trackTop = reelTrack.getBoundingClientRect().top + window.scrollY - 54;
-    const stickyH = window.innerHeight - 54;
-    const scrollable = Math.max(1, reelTrack.offsetHeight - stickyH);
-    const targetY = trackTop + (clamped / (reelCards.length - 1)) * scrollable;
-    window.scrollTo({ top: targetY, behavior: "smooth" });
-  } else {
-    const card = reelCards[clamped];
-    if (card) card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    setActiveSlideUI(clamped);
-  }
-}
-
-reelPrev.addEventListener("click", () => scrollToSlide(reelIndex - 1));
-reelNext.addEventListener("click", () => scrollToSlide(reelIndex + 1));
-
-function onFrameScroll() {
-  scrollRaf = 0;
-  updateHeroMotion();
-  updateReelOnScroll();
-}
-window.addEventListener("scroll", () => {
-  if (!scrollRaf) scrollRaf = requestAnimationFrame(onFrameScroll);
-}, { passive: true });
-window.addEventListener("resize", () => { updateReelOnScroll(); });
-reelWindow.addEventListener("scroll", () => {
-  if (isDesktopReel()) return;
-  const center = reelWindow.scrollLeft + reelWindow.clientWidth / 2;
-  let best = 0, bestDist = Infinity;
-  reelCards.forEach((c, i) => {
-    const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - center);
-    if (d < bestDist) { bestDist = d; best = i; }
+function renderModuleTabs() {
+  const mods = copy[lang].modules;
+  modTabsEl.innerHTML = "";
+  mods.forEach((m, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.role = "tab";
+    btn.className = "mod-tab" + (i === modIndex ? " is-active" : "");
+    btn.setAttribute("aria-selected", String(i === modIndex));
+    btn.textContent = m.tab;
+    btn.addEventListener("click", () => selectModule(i));
+    modTabsEl.appendChild(btn);
   });
-  if (best !== reelIndex) setActiveSlideUI(best);
-}, { passive: true });
+}
 
-/* ======================== "CLOSER LOOK" 8-MODULE EXPLORER ======================== */
-const closerStage = $("closerStage");
-const closerItems = [...document.querySelectorAll("#closerList .closer-item")];
-const closerShots = [...document.querySelectorAll("#closerFrame .closer-shot")];
-const closerPrev = $("closerPrev");
-const closerNext = $("closerNext");
-let closerIndex = 0;
-
-function selectCloser(idx) {
-  const clamped = Math.max(0, Math.min(closerItems.length - 1, idx));
-  closerIndex = clamped;
-  closerItems.forEach((item, i) => {
-    const open = i === clamped;
-    item.classList.toggle("is-open", open);
-    item.querySelector(".closer-trigger").setAttribute("aria-expanded", String(open));
+function selectModule(idx) {
+  const mods = copy[lang].modules;
+  modIndex = Math.max(0, Math.min(mods.length - 1, idx));
+  const m = mods[modIndex];
+  const tabs = [...modTabsEl.children];
+  tabs.forEach((btn, i) => {
+    const on = i === modIndex;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-selected", String(on));
   });
-  closerShots.forEach((img, i) => img.classList.toggle("is-active", i === clamped));
-  closerPrev.disabled = clamped <= 0;
-  closerNext.disabled = clamped >= closerItems.length - 1;
+  modShots.forEach((img, i) => img.classList.toggle("is-active", i === modIndex));
+  $("modCounter").textContent = String(modIndex + 1).padStart(2, "0") + " / " + String(mods.length).padStart(2, "0");
+  $("modTitle").textContent = m.title;
+  $("modLead").textContent = m.lead;
+  $("modPoints").innerHTML = m.points.map(p => "<li>" + checkIcon + "<span>" + p + "</span></li>").join("");
+  modPrev.disabled = modIndex <= 0;
+  modNext.disabled = modIndex >= mods.length - 1;
 }
 
-closerItems.forEach((item, i) => {
-  item.querySelector(".closer-trigger").addEventListener("click", () => selectCloser(i));
-});
-closerPrev.addEventListener("click", () => selectCloser(closerIndex - 1));
-closerNext.addEventListener("click", () => selectCloser(closerIndex + 1));
-$("closerList").addEventListener("keydown", e => {
-  if (e.key === "ArrowDown") {
-    e.preventDefault();
-    selectCloser(closerIndex + 1);
-    closerItems[closerIndex].querySelector(".closer-trigger").focus();
-  } else if (e.key === "ArrowUp") {
-    e.preventDefault();
-    selectCloser(closerIndex - 1);
-    closerItems[closerIndex].querySelector(".closer-trigger").focus();
-  }
+modPrev.addEventListener("click", () => selectModule(modIndex - 1));
+modNext.addEventListener("click", () => selectModule(modIndex + 1));
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || !langMenu.hidden) return;
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  const sec = $("modules").getBoundingClientRect();
+  const inView = sec.top < window.innerHeight * 0.8 && sec.bottom > window.innerHeight * 0.2;
+  if (!inView && !modTabsEl.contains(document.activeElement)) return;
+  if (e.key === "ArrowRight") { e.preventDefault(); selectModule(modIndex + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); selectModule(modIndex - 1); }
 });
 
-/* ======================== SCROLL REVEAL ======================== */
-if ("IntersectionObserver" in window && !(reduceMotion && reduceMotion.matches)) {
-  const io = new IntersectionObserver(entries => {
-    for (const e of entries) {
-      if (e.isIntersecting) {
-        e.target.classList.add("is-in");
-        io.unobserve(e.target);
-      }
-    }
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-} else {
-  document.querySelectorAll(".reveal").forEach(el => el.classList.add("is-in"));
-}
+/* I18N */
+const plusIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
 
-/* ======================== I18N ======================== */
 function renderLanguage(code) {
   lang = Object.hasOwn(copy, code) ? code : "zh-Hans";
   const t = copy[lang];
@@ -1537,13 +1556,23 @@ function renderLanguage(code) {
 
   for (const el of textNodes) {
     const key = el.dataset.t;
-    if (Object.hasOwn(t, key)) el.textContent = t[key];
+    if (!Object.hasOwn(t, key)) continue;
+    if (key === "heroTitle") {
+      el.innerHTML = t[key].replace(/\n/g, "<br>");
+    } else {
+      el.textContent = t[key];
+    }
   }
+
+  $("rosterTags").innerHTML = t.roster.map(item => "<span>" + item + "</span>").join("");
 
   const openStates = [...$("answers").children].map(d => d.open);
   $("answers").innerHTML = t.questions.map(([q, a], i) =>
-    "<details" + (openStates[i] ? " open" : "") + "><summary>" + q + "</summary><p>" + a + "</p></details>"
+    "<details" + (openStates[i] ? " open" : "") + "><summary><span>" + q + "</span>" + plusIcon + "</summary><p>" + a + "</p></details>"
   ).join("");
+
+  renderModuleTabs();
+  selectModule(modIndex);
   syncLocalizedMedia();
 }
 
@@ -1588,12 +1617,8 @@ document.addEventListener("pointerdown", dismiss);
 document.addEventListener("focusin", dismiss);
 window.addEventListener("blur", () => closeLanguages(false));
 
-syncHeroMedia();
 renderLanguage(lang);
-setActiveSlideUI(0);
-selectCloser(0);
-updateHeroMotion();
-updateReelOnScroll();
+requestAnimationFrame(() => $("macStage").classList.add("is-ready"));
 </script>
 </body>
 </html>
